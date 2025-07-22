@@ -5,6 +5,12 @@ TextureImporter:
   - first:
       213: 4723107735738678597
     second: Idle_0
+  - first:
+      213: -7385789195546760866
+    second: Idle_1
+  - first:
+      213: 3234629978573100161
+    second: Idle_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -161,10 +167,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 9c73334fab92b264299055b27202cff9
-      internalID: 27911994
+      spriteID: e596485bbd7608990800000000000000
+      internalID: -7385789195546760866
       vertices: []
       indices: 
       edges: []
@@ -183,10 +189,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 58a78c11f90502a4da79477474b71e42
-      internalID: -618748888
+      spriteID: 184dda4e3d6b3ec20800000000000000
+      internalID: 3234629978573100161
       vertices: []
       indices: 
       edges: []
@@ -207,8 +213,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30357af1739064a4e9afae890b398e8a
-      internalID: -841931322
+      spriteID: 13bb2e6cbbe1adc44bb1ac707e9bcfd8
+      internalID: 1105670421
       vertices: []
       indices: 
       edges: []
@@ -217,7 +223,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 21bf7f48e7f1785489b1180240436f33
+    spriteID: 305812bf7630ed34dbf91e9176d66503
     internalID: 0
     vertices: []
     indices: 
@@ -230,9 +236,9 @@ TextureImporter:
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Idle_0: 4723107735738678597
-      Idle_1: 27911994
-      Idle_2: -618748888
-      Idle_3: -841931322
+      Idle_1: -7385789195546760866
+      Idle_2: 3234629978573100161
+      Idle_3: 1105670421
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
