@@ -1,0 +1,2246 @@
+fileFormatVersion: 2
+guid: d735a05928c04a9449c8778496b2e5da
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1943544895609798049
+    second: Bangunan Belanda 1_0
+  - first:
+      213: 4661431346083416972
+    second: Bangunan Belanda 1_1
+  - first:
+      213: -8477392438330384659
+    second: Bangunan Belanda 1_2
+  - first:
+      213: 4406726406555433690
+    second: Bangunan Belanda 1_3
+  - first:
+      213: -4170581293542794343
+    second: Bangunan Belanda 1_4
+  - first:
+      213: 2387940652481739997
+    second: Bangunan Belanda 1_5
+  - first:
+      213: -2078450185644242941
+    second: Bangunan Belanda 1_6
+  - first:
+      213: -7931481473690486916
+    second: Bangunan Belanda 1_7
+  - first:
+      213: 5222444945622763481
+    second: Bangunan Belanda 1_8
+  - first:
+      213: -3331520000406113153
+    second: Bangunan Belanda 1_9
+  - first:
+      213: 655109662636763963
+    second: Bangunan Belanda 1_10
+  - first:
+      213: -943387607163741192
+    second: Bangunan Belanda 1_11
+  - first:
+      213: 8106963366100062835
+    second: Bangunan Belanda 1_12
+  - first:
+      213: -5695588197400678789
+    second: Bangunan Belanda 1_13
+  - first:
+      213: -5067700778597214535
+    second: Bangunan Belanda 1_14
+  - first:
+      213: -5624072531304843420
+    second: Bangunan Belanda 1_15
+  - first:
+      213: -734975194394909400
+    second: Bangunan Belanda 1_16
+  - first:
+      213: 792062726396922877
+    second: Bangunan Belanda 1_17
+  - first:
+      213: -8599339749827629090
+    second: Bangunan Belanda 1_18
+  - first:
+      213: 1185859156667426426
+    second: Bangunan Belanda 1_19
+  - first:
+      213: 7969415316363263065
+    second: Bangunan Belanda 1_20
+  - first:
+      213: 6175138064696377459
+    second: Bangunan Belanda 1_21
+  - first:
+      213: 8344215769928141492
+    second: Bangunan Belanda 1_22
+  - first:
+      213: 2548768690674875497
+    second: Bangunan Belanda 1_23
+  - first:
+      213: -776911205997418225
+    second: Bangunan Belanda 1_24
+  - first:
+      213: -2565383451570659294
+    second: Bangunan Belanda 1_25
+  - first:
+      213: -7443490153797617789
+    second: Bangunan Belanda 1_26
+  - first:
+      213: 9108896009488571655
+    second: Bangunan Belanda 1_27
+  - first:
+      213: -8407349763136022238
+    second: Bangunan Belanda 1_28
+  - first:
+      213: -4167654653862856506
+    second: Bangunan Belanda 1_29
+  - first:
+      213: -6295188049976302473
+    second: Bangunan Belanda 1_30
+  - first:
+      213: 8101156809630518966
+    second: Bangunan Belanda 1_31
+  - first:
+      213: 5389813065922739523
+    second: Bangunan Belanda 1_32
+  - first:
+      213: -2351111043246818303
+    second: Bangunan Belanda 1_33
+  - first:
+      213: -7686402756894129023
+    second: Bangunan Belanda 1_34
+  - first:
+      213: 2234146624325003882
+    second: Bangunan Belanda 1_35
+  - first:
+      213: 383181330247995397
+    second: Bangunan Belanda 1_36
+  - first:
+      213: 3642871750823501363
+    second: Bangunan Belanda 1_37
+  - first:
+      213: -5014136501988674872
+    second: Bangunan Belanda 1_38
+  - first:
+      213: -2056362501434422114
+    second: Bangunan Belanda 1_39
+  - first:
+      213: -7954110185404831577
+    second: Bangunan Belanda 1_40
+  - first:
+      213: 3455124564691070861
+    second: Bangunan Belanda 1_41
+  - first:
+      213: 781960430564744247
+    second: Bangunan Belanda 1_42
+  - first:
+      213: 4072131395409521256
+    second: Bangunan Belanda 1_43
+  - first:
+      213: -7362439073795109952
+    second: Bangunan Belanda 1_44
+  - first:
+      213: 4045280312633812184
+    second: Bangunan Belanda 1_45
+  - first:
+      213: -4064116284901329851
+    second: Bangunan Belanda 1_46
+  - first:
+      213: 1365146511975336371
+    second: Bangunan Belanda 1_47
+  - first:
+      213: -8162217337917743882
+    second: Bangunan Belanda 1_48
+  - first:
+      213: 3570916271557677032
+    second: Bangunan Belanda 1_49
+  - first:
+      213: -577635410038638655
+    second: Bangunan Belanda 1_50
+  - first:
+      213: 7410519427922884885
+    second: Bangunan Belanda 1_51
+  - first:
+      213: -2832933436193389097
+    second: Bangunan Belanda 1_52
+  - first:
+      213: -5288301822345703851
+    second: Bangunan Belanda 1_53
+  - first:
+      213: -8764838530991306241
+    second: Bangunan Belanda 1_54
+  - first:
+      213: 6963488626098278829
+    second: Bangunan Belanda 1_55
+  - first:
+      213: 3584923076582811291
+    second: Bangunan Belanda 1_56
+  - first:
+      213: -4549157150742501483
+    second: Bangunan Belanda 1_57
+  - first:
+      213: -693051053552617814
+    second: Bangunan Belanda 1_58
+  - first:
+      213: 6452004518037353869
+    second: Bangunan Belanda 1_59
+  - first:
+      213: 9072991072006185168
+    second: Bangunan Belanda 1_60
+  - first:
+      213: -6066368280791263589
+    second: Bangunan Belanda 1_61
+  - first:
+      213: 5186475001348157991
+    second: Bangunan Belanda 1_62
+  - first:
+      213: -4880981954732589737
+    second: Bangunan Belanda 1_63
+  - first:
+      213: -4644036043668068700
+    second: Bangunan Belanda 1_64
+  - first:
+      213: -2106984418729357974
+    second: Bangunan Belanda 1_65
+  - first:
+      213: 1326233527971661910
+    second: Bangunan Belanda 1_66
+  - first:
+      213: -6941340715903128369
+    second: Bangunan Belanda 1_67
+  - first:
+      213: -954593043800087146
+    second: Bangunan Belanda 1_68
+  - first:
+      213: -2767028662748596391
+    second: Bangunan Belanda 1_69
+  - first:
+      213: 1484001003917388451
+    second: Bangunan Belanda 1_70
+  - first:
+      213: -4884582252628805454
+    second: Bangunan Belanda 1_71
+  - first:
+      213: -8616168451474677490
+    second: Bangunan Belanda 1_72
+  - first:
+      213: 7404242490653353789
+    second: Bangunan Belanda 1_73
+  - first:
+      213: 6766433363420008690
+    second: Bangunan Belanda 1_74
+  - first:
+      213: -293058550209865691
+    second: Bangunan Belanda 1_75
+  - first:
+      213: -6996938635350460080
+    second: Bangunan Belanda 1_76
+  - first:
+      213: -4833946540799899220
+    second: Bangunan Belanda 1_77
+  - first:
+      213: 4992979074465352777
+    second: Bangunan Belanda 1_78
+  - first:
+      213: 222974404750426719
+    second: Bangunan Belanda 1_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 738
+        width: 189
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52872cf6342705e0800000000000000
+      internalID: -1943544895609798049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 991
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b4c28ac1bb0b040800000000000000
+      internalID: 4661431346083416972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_2
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 1008
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee1cb31e704a5a80800000000000000
+      internalID: -8477392438330384659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_3
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 644
+        width: 804
+        height: 380
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adaf115a156d72d30800000000000000
+      internalID: 4406726406555433690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_4
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 743
+        width: 202
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b1e73096e1f16c0800000000000000
+      internalID: -4170581293542794343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_5
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 1000
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc73ef1f5ba32120800000000000000
+      internalID: 2387940652481739997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_6
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 949
+        width: 66
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3088459719cd723e0800000000000000
+      internalID: -2078450185644242941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_7
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 718
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c77361a5f97bde190800000000000000
+      internalID: -7931481473690486916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_8
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 710
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d701e2220ad97840800000000000000
+      internalID: 5222444945622763481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_9
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 610
+        width: 142
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f743fa5f53014c1d0800000000000000
+      internalID: -3331520000406113153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_10
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 714
+        width: 123
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3be36a64ca671900800000000000000
+      internalID: 655109662636763963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_11
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 649
+        width: 106
+        height: 290
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbdf7538f968e2f0800000000000000
+      internalID: -943387607163741192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_12
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 584
+        width: 93
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372df7b9a38b18070800000000000000
+      internalID: 8106963366100062835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_13
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 628
+        width: 136
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e660306b435f0b0800000000000000
+      internalID: -5695588197400678789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_14
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 629
+        width: 109
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b61ebfddf8eba9b0800000000000000
+      internalID: -5067700778597214535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_15
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 662
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467fa8494d743f1b0800000000000000
+      internalID: -5624072531304843420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_16
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 622
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8252e5b64f7dcc5f0800000000000000
+      internalID: -734975194394909400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_17
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 616
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb47b66ad8fdfa00800000000000000
+      internalID: 792062726396922877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_18
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 528
+        width: 156
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edfa0ac0f0209a880800000000000000
+      internalID: -8599339749827629090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_19
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 439
+        width: 63
+        height: 211
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a766ecabe94057010800000000000000
+      internalID: 1185859156667426426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_20
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 320
+        width: 62
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95cb367a10d099e60800000000000000
+      internalID: 7969415316363263065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_21
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 309
+        width: 251
+        height: 302
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37088314a5f72b550800000000000000
+      internalID: 6175138064696377459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_22
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 606
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba87cf780c9cc370800000000000000
+      internalID: 8344215769928141492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_23
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 531
+        width: 164
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c3056ce9b0f5320800000000000000
+      internalID: 2548768690674875497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_24
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 543
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09e088df5bd735f0800000000000000
+      internalID: -776911205997418225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_25
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 505
+        width: 66
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2202770c75de56cd0800000000000000
+      internalID: -2565383451570659294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_26
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 476
+        width: 163
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38776c5742963b890800000000000000
+      internalID: -7443490153797617789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_27
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 412
+        width: 114
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d1a8dd8ac496e70800000000000000
+      internalID: 9108896009488571655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_28
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 349
+        width: 88
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22910d93fe7135b80800000000000000
+      internalID: -8407349763136022238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_29
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 362
+        width: 116
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8300a6c248926c0800000000000000
+      internalID: -4167654653862856506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_30
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 327
+        width: 97
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774e0e662dff2a8a0800000000000000
+      internalID: -6295188049976302473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_31
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 400
+        width: 165
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be83c352371d6070800000000000000
+      internalID: 8101156809630518966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_32
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 329
+        width: 114
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d75105d667cca40800000000000000
+      internalID: 5389813065922739523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_33
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 325
+        width: 50
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c76cf76fc2f5fd0800000000000000
+      internalID: -2351111043246818303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_34
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 303
+        width: 116
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1840ebaba69645590800000000000000
+      internalID: -7686402756894129023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_35
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 360
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6aa70f8488410f10800000000000000
+      internalID: 2234146624325003882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_36
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 313
+        width: 75
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5005ef1c365515500800000000000000
+      internalID: 383181330247995397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_37
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 320
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ed32e7e841e8230800000000000000
+      internalID: 3642871750823501363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 37
+        width: 1536
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c235afda653a6ab0800000000000000
+      internalID: -5014136501988674872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_39
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 302
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c419433355673e0800000000000000
+      internalID: -2056362501434422114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_40
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 302
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a8e0a6dde25d9190800000000000000
+      internalID: -7954110185404831577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_41
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 190
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f232d4c7113ff20800000000000000
+      internalID: 3455124564691070861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_42
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 200
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c193c5ed41ada00800000000000000
+      internalID: 781960430564744247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_43
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 193
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86aa916dded138830800000000000000
+      internalID: 4072131395409521256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_44
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 200
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb8cf59bac53d990800000000000000
+      internalID: -7362439073795109952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_45
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 192
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d46b63f209b32830800000000000000
+      internalID: 4045280312633812184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_46
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 181
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544739085cb5997c0800000000000000
+      internalID: -4064116284901329851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_47
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 186
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b947a01589f1f210800000000000000
+      internalID: 1365146511975336371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_48
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 174
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fcd0e1939af9be80800000000000000
+      internalID: -8162217337917743882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_49
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 176
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef8bd0fd617e8130800000000000000
+      internalID: 3570916271557677032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_50
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 158
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7b5fea7a3dbf7f0800000000000000
+      internalID: -577635410038638655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_51
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 150
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5197976382477d660800000000000000
+      internalID: 7410519427922884885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_52
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 154
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5cd5f9c066fa8d0800000000000000
+      internalID: -2832933436193389097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_53
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 110
+        width: 59
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e880ed28d2c96b0800000000000000
+      internalID: -5288301822345703851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_54
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 147
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff94b9e4bc90d5680800000000000000
+      internalID: -8764838530991306241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_55
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 117
+        width: 84
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da19f04e20843a060800000000000000
+      internalID: 6963488626098278829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_56
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 127
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96a1de5b8430c130800000000000000
+      internalID: 3584923076582811291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_57
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 119
+        width: 68
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597a0928ca52ed0c0800000000000000
+      internalID: -4549157150742501483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_58
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 117
+        width: 69
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa639cd1db9c166f0800000000000000
+      internalID: -693051053552617814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_59
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 117
+        width: 63
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85f4daccef1a8950800000000000000
+      internalID: 6452004518037353869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_60
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 117
+        width: 67
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d028392f4db9ed70800000000000000
+      internalID: 9072991072006185168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_61
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 117
+        width: 70
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b965dba803eefcba0800000000000000
+      internalID: -6066368280791263589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_62
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 112
+        width: 74
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722fccbd88f0af740800000000000000
+      internalID: 5186475001348157991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_63
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 128
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d7211d5c4434cb0800000000000000
+      internalID: -4880981954732589737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_64
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 119
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6ed0dc2d11d8fb0800000000000000
+      internalID: -4644036043668068700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_65
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 129
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d8a5e95dc72c2e0800000000000000
+      internalID: -2106984418729357974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_66
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 117
+        width: 73
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658c6f3fd5ab76210800000000000000
+      internalID: 1326233527971661910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_67
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 119
+        width: 62
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc63ab45676baf90800000000000000
+      internalID: -6941340715903128369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_68
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 119
+        width: 70
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695ac3f2faa90c2f0800000000000000
+      internalID: -954593043800087146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_69
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 121
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957bb81771a8999d0800000000000000
+      internalID: -2767028662748596391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_70
+      rect:
+        serializedVersion: 2
+        x: 1495
+        y: 119
+        width: 41
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aaa1dcec0b389410800000000000000
+      internalID: 1484001003917388451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_71
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 54
+        width: 8
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8f1e3225a763cb0800000000000000
+      internalID: -4884582252628805454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_72
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 103
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e01acec91783d6880800000000000000
+      internalID: -8616168451474677490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_73
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 96
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d372f3ed05721c660800000000000000
+      internalID: 7404242490653353789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_74
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 95
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0500f3b4337ed50800000000000000
+      internalID: 6766433363420008690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_75
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 80
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52899502dc8deebf0800000000000000
+      internalID: -293058550209865691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_76
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 56
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 059babce161e5ee90800000000000000
+      internalID: -6996938635350460080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_77
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 64
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9c4648b3f5aecb0800000000000000
+      internalID: -4833946540799899220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_78
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1536
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c4778a300aa4540800000000000000
+      internalID: 4992979074465352777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_79
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 38
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52472d2a0a281300800000000000000
+      internalID: 222974404750426719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bangunan Belanda 1_80
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 966
+        width: 55
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb977f815ee79c47a0b9a68f8ecdf68
+      internalID: 1474342089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c10897dc0c1016a4aa84f1392400bddb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bangunan Belanda 1_0: -1943544895609798049
+      Bangunan Belanda 1_1: 4661431346083416972
+      Bangunan Belanda 1_10: 655109662636763963
+      Bangunan Belanda 1_11: -943387607163741192
+      Bangunan Belanda 1_12: 8106963366100062835
+      Bangunan Belanda 1_13: -5695588197400678789
+      Bangunan Belanda 1_14: -5067700778597214535
+      Bangunan Belanda 1_15: -5624072531304843420
+      Bangunan Belanda 1_16: -734975194394909400
+      Bangunan Belanda 1_17: 792062726396922877
+      Bangunan Belanda 1_18: -8599339749827629090
+      Bangunan Belanda 1_19: 1185859156667426426
+      Bangunan Belanda 1_2: -8477392438330384659
+      Bangunan Belanda 1_20: 7969415316363263065
+      Bangunan Belanda 1_21: 6175138064696377459
+      Bangunan Belanda 1_22: 8344215769928141492
+      Bangunan Belanda 1_23: 2548768690674875497
+      Bangunan Belanda 1_24: -776911205997418225
+      Bangunan Belanda 1_25: -2565383451570659294
+      Bangunan Belanda 1_26: -7443490153797617789
+      Bangunan Belanda 1_27: 9108896009488571655
+      Bangunan Belanda 1_28: -8407349763136022238
+      Bangunan Belanda 1_29: -4167654653862856506
+      Bangunan Belanda 1_3: 4406726406555433690
+      Bangunan Belanda 1_30: -6295188049976302473
+      Bangunan Belanda 1_31: 8101156809630518966
+      Bangunan Belanda 1_32: 5389813065922739523
+      Bangunan Belanda 1_33: -2351111043246818303
+      Bangunan Belanda 1_34: -7686402756894129023
+      Bangunan Belanda 1_35: 2234146624325003882
+      Bangunan Belanda 1_36: 383181330247995397
+      Bangunan Belanda 1_37: 3642871750823501363
+      Bangunan Belanda 1_38: -5014136501988674872
+      Bangunan Belanda 1_39: -2056362501434422114
+      Bangunan Belanda 1_4: -4170581293542794343
+      Bangunan Belanda 1_40: -7954110185404831577
+      Bangunan Belanda 1_41: 3455124564691070861
+      Bangunan Belanda 1_42: 781960430564744247
+      Bangunan Belanda 1_43: 4072131395409521256
+      Bangunan Belanda 1_44: -7362439073795109952
+      Bangunan Belanda 1_45: 4045280312633812184
+      Bangunan Belanda 1_46: -4064116284901329851
+      Bangunan Belanda 1_47: 1365146511975336371
+      Bangunan Belanda 1_48: -8162217337917743882
+      Bangunan Belanda 1_49: 3570916271557677032
+      Bangunan Belanda 1_5: 2387940652481739997
+      Bangunan Belanda 1_50: -577635410038638655
+      Bangunan Belanda 1_51: 7410519427922884885
+      Bangunan Belanda 1_52: -2832933436193389097
+      Bangunan Belanda 1_53: -5288301822345703851
+      Bangunan Belanda 1_54: -8764838530991306241
+      Bangunan Belanda 1_55: 6963488626098278829
+      Bangunan Belanda 1_56: 3584923076582811291
+      Bangunan Belanda 1_57: -4549157150742501483
+      Bangunan Belanda 1_58: -693051053552617814
+      Bangunan Belanda 1_59: 6452004518037353869
+      Bangunan Belanda 1_6: -2078450185644242941
+      Bangunan Belanda 1_60: 9072991072006185168
+      Bangunan Belanda 1_61: -6066368280791263589
+      Bangunan Belanda 1_62: 5186475001348157991
+      Bangunan Belanda 1_63: -4880981954732589737
+      Bangunan Belanda 1_64: -4644036043668068700
+      Bangunan Belanda 1_65: -2106984418729357974
+      Bangunan Belanda 1_66: 1326233527971661910
+      Bangunan Belanda 1_67: -6941340715903128369
+      Bangunan Belanda 1_68: -954593043800087146
+      Bangunan Belanda 1_69: -2767028662748596391
+      Bangunan Belanda 1_7: -7931481473690486916
+      Bangunan Belanda 1_70: 1484001003917388451
+      Bangunan Belanda 1_71: -4884582252628805454
+      Bangunan Belanda 1_72: -8616168451474677490
+      Bangunan Belanda 1_73: 7404242490653353789
+      Bangunan Belanda 1_74: 6766433363420008690
+      Bangunan Belanda 1_75: -293058550209865691
+      Bangunan Belanda 1_76: -6996938635350460080
+      Bangunan Belanda 1_77: -4833946540799899220
+      Bangunan Belanda 1_78: 4992979074465352777
+      Bangunan Belanda 1_79: 222974404750426719
+      Bangunan Belanda 1_8: 5222444945622763481
+      Bangunan Belanda 1_80: 1474342089
+      Bangunan Belanda 1_9: -3331520000406113153
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
