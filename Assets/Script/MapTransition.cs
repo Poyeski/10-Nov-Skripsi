@@ -1,0 +1,60 @@
+using Unity.Cinemachine;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class MapTransition : MonoBehaviour
+{
+    [SerializeField] BoxCollider2D mapBoundary; // Reference to the BoxCollider2D component that defines the map boundary  
+    CinemachineConfiner2D confiner; // Reference to the CinemachineConfiner2D component for camera confinement  
+    [SerializeField] Direction direction;
+    [SerializeField] float additivePos = 2f;
+    enum Direction
+    {
+        Up,
+        Down,
+        Left,
+        Right
+    }
+
+    private void Awake()
+    {
+        confiner = Object.FindFirstObjectByType<CinemachineConfiner2D>();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            // When the player enters the trigger, set the map boundary for the Cinemachine confiner  
+            confiner.BoundingShape2D = mapBoundary;
+            confiner.InvalidateCache(); // Corrected method name to invalidate the bounding shape cache  
+            UpdatePlayerPosition(collision.gameObject); // Update the player's position based on the direction of the transition  
+        }
+    }
+
+    private void UpdatePlayerPosition(GameObject player)
+    {
+        Vector3 newPos = player.transform.position;
+
+        switch (direction)
+        {
+            case Direction.Up:
+                newPos.y += additivePos; // 
+                break;
+
+            case Direction.Down:
+                newPos.y -= additivePos;
+                break;
+
+            case Direction.Left:
+                newPos.x -= additivePos;
+                break;
+
+            case Direction.Right:
+                newPos.x += additivePos;
+                break;
+        }
+
+        player.transform.position = newPos;
+    }
+}
