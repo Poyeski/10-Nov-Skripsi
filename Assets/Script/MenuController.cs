@@ -1,25 +1,43 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MenuController : MonoBehaviour
 {
-    public GameObject menuCanvas; // Reference to the menu canvas GameObject
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameObject menuCanvas;
+    // Start is called before the first frame update
     void Start()
     {
-        menuCanvas.SetActive(false); // Ensure the menu is hidden at the start
+        menuCanvas.SetActive(false);
     }
 
     // Update is called once per frame
-    void Update()
+    //void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.Tab))
+    //    {
+
+    //        menuCanvas.SetActive(!menuCanvas.activeSelf);
+    //    }
+    //}
+
+    public void OnOpenMenu(InputAction.CallbackContext context)
     {
-        if (Input.GetKeyDown(KeyCode.Tab))
+       
+
+        if (context.started)
         {
-            Debug.Log("Tab ditekan!");
-            menuCanvas.SetActive(!menuCanvas.activeSelf);
+            if (menuCanvas != null)
+            {
+                menuCanvas.SetActive(!menuCanvas.activeSelf);
+                Debug.Log("Tombol TAB ditekan - MenuCanvas toggle");
+            }
+            else
+            {
+                Debug.LogWarning("menuCanvas belum di-assign di Inspector!");
+            }
         }
     }
 }
-
 

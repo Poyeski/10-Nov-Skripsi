@@ -4,24 +4,57 @@ using UnityEngine.UI;
 public class TabController : MonoBehaviour
 {
     public Image[] tabImages; // Array of tab images to be controlled
-    public GameObject pages; // Reference to the pages GameObject
+    public GameObject pages;  // Reference to the pages GameObject
+    public GameObject menuCanvas; // Tambahan: referensi ke panel/tab menu UI yang ingin diaktifkan
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (menuCanvas != null)
+        {
+            menuCanvas.SetActive(false); // Sembunyikan UI saat start
+        }
+
         ActivateTab(0); // Activate the first tab by default
+    }
+
+    void Update()
+    {
+
+        // Menampilkan/menyembunyikan menu saat tombol TAB ditekan
+        if (Input.GetKeyDown(KeyCode.Tab) && menuCanvas != null)
+        {
+            if (menuCanvas != null)
+            {
+                menuCanvas.SetActive(!menuCanvas.activeSelf);
+                Debug.Log("Tombol TAB ditekan - MenuCanvas toggle");
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            Debug.Log("TAB ditekan");
+            if (menuCanvas != null)
+            {
+                menuCanvas.SetActive(!menuCanvas.activeSelf);
+            }
+            else
+            {
+                Debug.LogWarning("menuCanvas belum di-assign di Inspector!");
+            }
+        }
+
     }
 
     public void ActivateTab(int tabNo)
     {
-        for (int i = 0; i < pages.transform.childCount; i++) // Use childCount to iterate over child objects
+        for (int i = 0; i < pages.transform.childCount; i++)
         {
-            GameObject page = pages.transform.GetChild(i).gameObject; // Access each child GameObject
+            GameObject page = pages.transform.GetChild(i).gameObject;
             page.SetActive(false);
-            tabImages[i].color = Color.gray; // Change the color of inactive tab images to gray
+            tabImages[i].color = Color.gray;
         }
-        pages.transform.GetChild(tabNo).gameObject.SetActive(true); // Activate the selected tab page
-        tabImages[tabNo].color = Color.white; // Change the color of the active tab image to white
+
+        pages.transform.GetChild(tabNo).gameObject.SetActive(true);
+        tabImages[tabNo].color = Color.white;
     }
 }
