@@ -59,9 +59,31 @@ public class SaveController : MonoBehaviour
                 player.transform.position = saveData.playerPosition; // Set the player's position to the saved position
             }
             CinemachineConfiner2D confiner = FindFirstObjectByType<CinemachineConfiner2D>(); // Find the first CinemachineConfiner2D in the scene
-            if (confiner != null && confiner.BoundingShape2D != null)
+            
+            //if (confiner != null && confiner.BoundingShape2D != null)
+            //{
+            //    confiner.BoundingShape2D.name = saveData.mapBoundary; // Set the confiner's bounding shape to the saved map boundary
+            //}
+
+            if (confiner != null)
             {
-                confiner.BoundingShape2D.name = saveData.mapBoundary; // Set the confiner's bounding shape to the saved map boundary
+                GameObject boundaryObject = GameObject.Find(saveData.mapBoundary);
+                if (boundaryObject != null)
+                {
+                    Collider2D newBoundary = boundaryObject.GetComponent<Collider2D>();
+                    if (newBoundary != null)
+                    {
+                        confiner.BoundingShape2D = newBoundary;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Collider2D not found on boundary object: " + saveData.mapBoundary);
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("Boundary object not found: " + saveData.mapBoundary);
+                }
             }
         }
         else
