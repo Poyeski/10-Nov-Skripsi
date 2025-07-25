@@ -1,7 +1,11 @@
+using NUnit.Framework;
 using UnityEngine;
+using System.Collections.Generic;// Required for List<T>
 
 public class InventoryController : MonoBehaviour
 {
+    private ItemDictionary itemDictionary; // Reference to the item dictionary for managing items
+
     public GameObject inventoryPanel; // The UI panel for the inventory
     public GameObject slotPrefab; // The prefab for each inventory slot
     public int slotCount;// The number of slots in the inventory
@@ -10,20 +14,94 @@ public class InventoryController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for(int i = 0; i < slotCount; i++)// Loop through the number of slots
+        itemDictionary = FindObjectOfType<ItemDictionary>(); // Find the ItemDictionary in the scene
+
+        //for (int i = 0; i < slotCount; i++)// Loop through the number of slots
+        //{
+        //    Slot slot = Instantiate(slotPrefab, inventoryPanel.transform).GetComponent<Slot>();// Instantiate a new slot from the prefab
+        //    if (i < itemPrefabs.Length)
+        //    {
+        //        GameObject item = Instantiate(itemPrefabs[i], slot.transform); // Instantiate an item from the prefab
+        //        item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
+        //        slot.currentItem = item; // Assign the item to the slot
+        //    }
+        //    else
+        //    {
+        //        slot.currentItem = null; // No item for this slot
+        //    }
+        //}
+    }
+
+    public bool AddItem(GameObject itemPrefab)
+    {
+        //look for empty slot in the inventory
+        foreach (Transform slotTransform in inventoryPanel.transform) // Loop through each slot in the inventory panel
         {
-            Slot slot = Instantiate(slotPrefab, inventoryPanel.transform).GetComponent<Slot>();// Instantiate a new slot from the prefab
-            if (i < itemPrefabs.Length)
+            Slot slot = GetComponent<Slot>(); // Get the Slot component from the slot transform
+            if(slot != null && slot.currentItem == null) // Check if the slot is empty
             {
-                GameObject item = Instantiate(itemPrefabs[i], slot.transform); // Instantiate an item from the prefab
-                item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
-                slot.currentItem = item; // Assign the item to the slot
+                GameObject newItem = Instantiate(itemPrefab, slot.transform); // Instantiate the item prefab in the slot
+                newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
+                slot.currentItem = newItem; // Assign the instantiated item to the slot
+                return true; // Item added successfully
             }
-            else
+        }
+        Debug.Log("inventory is full!"); // Log a message if no empty slot is found
+        return false; // Return false if the inventory is full
+    }
+
+    public List<InventorySaveData> GetInventoryItems()
+    {
+        List<InventorySaveData> invData = new List<InventorySaveData>(); // Create a list to hold the inventory data
+
+        foreach (Transform slotTransform in inventoryPanel.transform) // Loop through each slot in the inventory panel
+        {
+            Slot slot = slotTransform.GetComponent<Slot>(); // Get the Slot component from the slot transform
+            if (slot.currentItem != null) // Check if there is an item in the slot
             {
-                slot.currentItem = null; // No item for this slot
+                Item item = slot.currentItem.GetComponent<Item>(); // Get the Item component from the current item
+
+                // Create a new InventorySaveData object and populate it with the item's ID and slot index
+                invData.Add(new InventorySaveData
+                {
+                    itemID = item.ID, // Get the item's ID
+                    slotIndex = slotTransform.GetSiblingIndex() // Get the index of the slot in the inventory
+
+                });
+            }
+        }
+        return invData; // Return the list of inventory data
+    }
+
+    public void SetInventoryItems(List<InventorySaveData> inventorySaveData)
+    {
+        //clear inventory panel to avoid duplicates
+        foreach (Transform child in inventoryPanel.transform)
+        {
+            Destroy(child.gameObject); // Destroy each child slot in the inventory panel
+        }
+
+        //create new slots based on the provided inventory data
+        for (int i = 0; i < slotCount; i++)
+        {
+            Instantiate(slotPrefab, inventoryPanel.transform); // Instantiate a new slot for each index
+        }
+
+        //populate the slots with items based on the provided inventory data
+        foreach (InventorySaveData data in inventorySaveData)
+        {
+            if (data.slotIndex < slotCount) // Check if the slot index is within the valid range
+            {
+                Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>(); // Get the slot at the specified index
+                GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID); // Get the item prefab from the dictionary using the item ID
+                if (itemPrefab != null)
+                {
+                    GameObject item = Instantiate(itemPrefab, slot.transform); // Instantiate the item prefab in the slot
+                    item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
+                    slot.currentItem = item; // Assign the instantiated item to the slot
+                }
+
             }
         }
     }
-
 }

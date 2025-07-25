@@ -32,7 +32,18 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
 
         // Check if the item was dropped on a slot
         Slot dropSlot = eventData.pointerEnter?.GetComponent<Slot>(); // Check if the item was dropped on a slot
+
+        if (dropSlot == null) // If the item was not dropped on a slot, check if the pointer is over an item
+        {
+            GameObject item = eventData.pointerEnter;// Get the item under the pointer if it exists
+            if (item != null) // Check if the pointer is over an item
+            {
+                dropSlot = item.GetComponentInParent<Slot>(); // If the pointer is over an item, get its slot
+            }
+        }
+        
         Slot originalSlot = originalParent.GetComponent<Slot>(); // Get the original slot where the item was before dragging
+
 
         if (dropSlot != null)           
         {

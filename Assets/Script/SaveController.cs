@@ -1,16 +1,19 @@
 using System.IO;
 using Unity.Cinemachine;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class SaveController : MonoBehaviour
 {
     private string saveLocation;// Location where the save data will be stored
+    private InventoryController inventoryController; // Reference to the InventoryController script
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //define the save location
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
+        inventoryController = FindObjectOfType<InventoryController>(); // Find the InventoryController in the scene
 
         LoadGame(); // Load the game state when the script starts
     }
@@ -35,7 +38,8 @@ public class SaveController : MonoBehaviour
             SaveData saveData = new SaveData// Create a new SaveData instance
             {
                 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position, // Get the player's position
-                mapBoundary = confiner.BoundingShape2D.name // Get the name of the current map boundary
+                mapBoundary = confiner.BoundingShape2D.name, // Get the name of the current map boundary
+                inventorySaveData = inventoryController.GetInventoryItems() // Get the current inventory items
             };
 
             File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true)); // Serialize the save data to JSON and write it to the file
@@ -85,6 +89,7 @@ public class SaveController : MonoBehaviour
                     Debug.LogWarning("Boundary object not found: " + saveData.mapBoundary);
                 }
             }
+            inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
         }
         else
         {
