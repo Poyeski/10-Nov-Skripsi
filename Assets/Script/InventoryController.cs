@@ -37,8 +37,11 @@ public class InventoryController : MonoBehaviour
         //look for empty slot in the inventory
         foreach (Transform slotTransform in inventoryPanel.transform) // Loop through each slot in the inventory panel
         {
-            Slot slot = GetComponent<Slot>(); // Get the Slot component from the slot transform
-            if(slot != null && slot.currentItem == null) // Check if the slot is empty
+            Slot slot = slotTransform.GetComponent<Slot>(); // Get the Slot component from the slot transform
+
+            //Slot slot = GetComponent<Slot>(); // Get the Slot component from the slot transform
+
+            if (slot != null && slot.currentItem == null) // Check if the slot is empty
             {
                 GameObject newItem = Instantiate(itemPrefab, slot.transform); // Instantiate the item prefab in the slot
                 newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
