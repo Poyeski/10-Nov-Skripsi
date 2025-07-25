@@ -1,0 +1,78 @@
+using System.IO;
+using Unity.Cinemachine;
+using UnityEngine;
+
+public class SaveController : MonoBehaviour
+{
+    private string saveLocation;// Location where the save data will be stored
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        //define the save location
+        saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
+
+        LoadGame(); // Load the game state when the script starts
+    }
+
+    //public void SaveGame()
+    //{
+    //    SaveData saveData = new SaveData
+    //    {
+    //        playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position, // Get the player's position
+    //        mapBoundary = FindObjectOfType<CinemachineConfiner2D>().m_BoundingShape2D.name // Get the name of the current map boundary
+
+    //    };
+    //}
+
+
+    // Save the current game state
+    public void SaveGame()
+    {
+        CinemachineConfiner2D confiner = FindFirstObjectByType<CinemachineConfiner2D>();// Find the first CinemachineConfiner2D in the scene
+        if (confiner != null && confiner.BoundingShape2D != null)
+        {
+            SaveData saveData = new SaveData// Create a new SaveData instance
+            {
+                playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position, // Get the player's position
+                mapBoundary = confiner.BoundingShape2D.name // Get the name of the current map boundary
+            };
+
+            File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true)); // Serialize the save data to JSON and write it to the file
+        }
+    }
+
+    public void LoadGame()
+    {
+        if (File.Exists(saveLocation)) // Check if the save file exists
+        {
+
+            //SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation)); // Read the JSON data from the file and deserialize it into a SaveData object
+            // playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position = saveData.playerPosition; // Set the player's position to the saved position
+            //FindObjectOfType<CinemachineConfiner2D>().m_BoundingShape2D = gameObject.find(saveData.mapBoundary).GetComponent<BoxCollider2D>(); // Set the confiner's bounding shape to the saved map boundary
+
+            string json = File.ReadAllText(saveLocation); // Read the JSON data from the file
+            SaveData saveData = JsonUtility.FromJson<SaveData>(json); // Deserialize the JSON data into a SaveData object
+            GameObject player = GameObject.FindGameObjectWithTag("Player"); // Find the player GameObject
+            if (player != null)
+            {
+                player.transform.position = saveData.playerPosition; // Set the player's position to the saved position
+            }
+            CinemachineConfiner2D confiner = FindFirstObjectByType<CinemachineConfiner2D>(); // Find the first CinemachineConfiner2D in the scene
+            if (confiner != null && confiner.BoundingShape2D != null)
+            {
+                confiner.BoundingShape2D.name = saveData.mapBoundary; // Set the confiner's bounding shape to the saved map boundary
+            }
+        }
+        else
+        {
+            SaveGame(); // If the save file does not exist, create a new save
+        }
+
+    }
+
+    public void PrintSaveLocation()
+    {
+        Debug.Log("Save file location: " + saveLocation);
+    }
+}
