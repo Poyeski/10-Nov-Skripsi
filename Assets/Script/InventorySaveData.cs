@@ -1,9 +1,13 @@
+using NUnit.Framework;
 using UnityEngine;
+using System.Collections.Generic;
 
 [System.Serializable]
 public class InventorySaveData
 {
     public int itemID; // Unique identifier for the item
     public int slotIndex; // Index of the slot in the inventory where the item is stored
-    
+    public List<InventorySaveData> inventorySaveData; // List to hold inventory save data for multiple items
+   
+
 }

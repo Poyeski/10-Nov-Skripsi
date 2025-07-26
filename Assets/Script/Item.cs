@@ -9,6 +9,11 @@ public class Item : MonoBehaviour
     public int ID; // Unique identifier for the item
     public string Name;
 
+    public virtual void UseItem()
+    {
+        // Default implementation for using the item
+        Debug.Log("Using item" + Name);
+    }
     public virtual void PickUp()
     {
         Sprite itemIcon = GetComponent<UnityEngine.UI.Image>().sprite;//    Get the item icon from the Image component

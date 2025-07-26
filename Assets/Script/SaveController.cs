@@ -7,6 +7,7 @@ public class SaveController : MonoBehaviour
 {
     private string saveLocation;// Location where the save data will be stored
     private InventoryController inventoryController; // Reference to the InventoryController script
+    private HotbarController hotbarController; // Reference to the HotbarController script
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,6 +15,7 @@ public class SaveController : MonoBehaviour
         //define the save location
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
         inventoryController = FindObjectOfType<InventoryController>(); // Find the InventoryController in the scene
+        hotbarController = FindObjectOfType<HotbarController>(); // Find the HotbarController in the scene
 
         LoadGame(); // Load the game state when the script starts
     }
@@ -39,7 +41,8 @@ public class SaveController : MonoBehaviour
             {
                 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position, // Get the player's position
                 mapBoundary = confiner.BoundingShape2D.name, // Get the name of the current map boundary
-                inventorySaveData = inventoryController.GetInventoryItems() // Get the current inventory items
+                inventorySaveData = inventoryController.GetInventoryItems(), // Get the current inventory items
+                hotbarSaveData = hotbarController.GetHotbarItems()
             };
 
             File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true)); // Serialize the save data to JSON and write it to the file
@@ -90,6 +93,7 @@ public class SaveController : MonoBehaviour
                 }
             }
             inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
+            hotbarController.SetHotbarItems(saveData.hotbarSaveData); // Set the hotbar items from the saved data
         }
         else
         {
