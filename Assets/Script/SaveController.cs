@@ -37,13 +37,14 @@ public class SaveController : MonoBehaviour
         CinemachineConfiner2D confiner = FindFirstObjectByType<CinemachineConfiner2D>();// Find the first CinemachineConfiner2D in the scene
         if (confiner != null && confiner.BoundingShape2D != null)
         {
-            SaveData saveData = new SaveData// Create a new SaveData instance
+            SaveData saveData = new SaveData
             {
-                playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position, // Get the player's position
-                mapBoundary = confiner.BoundingShape2D.name, // Get the name of the current map boundary
-                inventorySaveData = inventoryController.GetInventoryItems(), // Get the current inventory items
+                playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
+                mapBoundary = confiner.BoundingShape2D.name,
+                inventorySaveData = inventoryController.GetInventoryItems(),
                 hotbarSaveData = hotbarController.GetHotbarItems()
             };
+
 
             File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true)); // Serialize the save data to JSON and write it to the file
         }

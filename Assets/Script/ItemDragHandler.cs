@@ -4,7 +4,10 @@ using UnityEngine.EventSystems;
 public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
 {
     Transform originalParent;
-    CanvasGroup canvasGroup;    
+    CanvasGroup canvasGroup;
+
+    public float minDropDistance = 2f; // Minimum distance required to drop the item outside the inventory
+    public float maxDropDistance = 3f; // Maximum distance allowed to drop the item outside the inventory
 
     void Start()
     {
@@ -26,6 +29,7 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
     }
     public void OnEndDrag(PointerEventData eventData)
     {
+         
         // Reset the item's parent and properties after dragging
         canvasGroup.blocksRaycasts = true; // Re-enable raycast blocking after dragging
         canvasGroup.alpha = 1f; // Restore the item's opacity
@@ -67,10 +71,55 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         }
         else
         {
-            //no slot under drop point
-            transform.SetParent(originalParent); // Move the item back to its original parent if it was not dropped on a slot
+            // if where we/re dropping is not within inventory
+            if (!IsWithinInventory(eventData.position)) // Check if the drop position is outside the inventory bounds
+            {
+                //drop item
+                DropItem(originalSlot); // Call the method to drop the item at a random position near the player
+
+            }
+            else
+            {
+                
+                transform.SetParent(originalParent); // Move the item back to its original parent if it was not dropped on a slot
+            } 
         }
 
         GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in its new slot or original position
     }
+
+    bool IsWithinInventory(Vector2 mousePosition)
+    {
+        RectTransform inventoryRect =  originalParent.parent.GetComponent<RectTransform>(); // Get the RectTransform of the inventory panel 
+        return RectTransformUtility.RectangleContainsScreenPoint(inventoryRect, mousePosition); // Check if the mouse position is within the bounds of the inventory panel
+    }
+
+    void DropItem(Slot originalSlot)
+    {
+        originalSlot.currentItem = null; // Clear the current item in the original slot
+
+        //Find player
+        Transform playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform; // Find the player GameObject by its tag
+        if (playerTransform == null)
+        {
+            Debug.LogError("Missing 'Player' Tag");
+            return; // Exit if the player is not found
+        }
+
+        //Random drop position
+        Vector2 dropOffset = Random.insideUnitCircle.normalized * Random.Range(minDropDistance, maxDropDistance); // Generate a random drop position within the specified distance
+        Vector2 dropPosition = (Vector2)playerTransform.position + dropOffset; // Calculate the final drop position based on the player's position and the random offset
+
+        //Instantiate the item at the drop position              
+        GameObject dropItem =  Instantiate(gameObject, dropPosition, Quaternion.identity); // Instantiate a new instance of the item at the calculated drop position with no rotation
+        dropItem.GetComponent<BounceEffect>().StartBounce(); // Start the bounce effect on the dropped item
+
+
+        //Destroy the UI one
+        Destroy(gameObject); // Destroy the UI representation of the item after dropping it
+
+    }
+
+
+
 }

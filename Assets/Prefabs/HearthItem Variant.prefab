@@ -32,6 +32,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 2038909817, guid: ced532be411c42c41827715cb5522b79, type: 3}
+    - target: {fileID: 6206569261403305681, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: bounceCount
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206569261403305681, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: bounceHeight
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206569261403305681, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: bounceDuration
+      value: 0.3
+      objectReference: {fileID: 0}
     - target: {fileID: 6355980101524673158, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_Name
       value: HearthItem Variant

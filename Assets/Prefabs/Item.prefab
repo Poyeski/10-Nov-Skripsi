@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: -5787083353399144071}
   - component: {fileID: 2682363361178843927}
   - component: {fileID: -1458065471397210437}
+  - component: {fileID: 6206569261403305681}
   m_Layer: 5
   m_Name: Item
   m_TagString: Item
@@ -104,6 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 003940b4790f7f048b3763ece1900349, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemDragHandler
+  minDropDistance: 2
+  maxDropDistance: 3
 --- !u!114 &-5787083353399144071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,3 +215,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &6206569261403305681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6355980101524673158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25125c99793cd444db3c1367f7216321, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BounceEffect
+  bounceHeight: 0.3
+  bounceDuration: 0.5
+  bounceCount: 2
