@@ -18,6 +18,8 @@ public class SaveController : MonoBehaviour
         hotbarController = FindObjectOfType<HotbarController>(); // Find the HotbarController in the scene
 
         LoadGame(); // Load the game state when the script starts
+
+        PrintSaveLocation(); // Debug.Log the save file location
     }
 
     //public void SaveGame()
@@ -107,4 +109,4 @@ public class SaveController : MonoBehaviour
     {
         Debug.Log("Save file location: " + saveLocation);
     }
-}
+}s
