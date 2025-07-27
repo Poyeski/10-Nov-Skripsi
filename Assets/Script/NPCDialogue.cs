@@ -11,9 +11,23 @@ public class NPCDialogue : ScriptableObject
     public Sprite npcPortrait; // Portrait of the NPC
     public string[] dialogueLines; // Array of dialogue lines
     public bool[] autoProgressLines; // Array indicating if each line should auto-progress
+    public bool[] endDialogueLines; // Array indicating if each line ends the dialogue
     public float autoProgressDelay = 1.5f; // Delay before auto-progressing to the next line
     public float typingSpeed = 0.05f; // Speed at which dialogue is typed out
     public AudioClip voiceSound; // Sound effect played while typing out dialogue
     public float voicePitch = 1.0f; // Pitch of the voice sound effect
-    
+
+    public DialogueChoice[] choices; // Array of dialogue choices available to the player
+}
+
+[System.Serializable]
+public class  DialogueChoice
+{
+    //Dialogue line where this choice appear
+    public int dialogueIndex;// Index of the dialogue line that this choice corresponds to
+    //player response options
+    public string[] choices; // Array of choices for the dialogue
+   //where choices leads
+    public int[] nextDialogueIndexes; // Array of indices for the next dialogue lines corresponding to each choice
+
 }

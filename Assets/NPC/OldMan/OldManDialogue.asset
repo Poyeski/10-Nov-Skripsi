@@ -16,9 +16,20 @@ MonoBehaviour:
   npcPortrait: {fileID: -7527145504033472756, guid: 53fb8857d2ecd514598fde753102333d, type: 3}
   dialogueLines:
   - Hello Young Man
-  - I'm gonna need your help in the future
-  autoProgressLines: 0100
+  - Can You Help??
+  - Thanks!! :D
+  - I Know You'd Help!!! :)
+  - Oh... Ok... :(
+  - Maybe Next Time ;)
+  autoProgressLines: 010000000000
+  endDialogueLines: 000000010001
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: fe1fb9543d2fd694898e1c36c6edb26d, type: 3}
   voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Yes
+    - No
+    nextDialogueIndexes: 0200000004000000
