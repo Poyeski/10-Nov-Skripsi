@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class SoundEffectManager : MonoBehaviour
 {
@@ -7,6 +9,7 @@ public class SoundEffectManager : MonoBehaviour
 
     private static AudioSource audioSource;
     private static AudioSource randomPitchAudioSource;
+    private static AudioSource voiceAudioSource;
     private static SoundEffectLibrary soundEffectLibrary;
     [SerializeField] private Slider sfxSlider;
 
@@ -16,8 +19,12 @@ public class SoundEffectManager : MonoBehaviour
         {
             instance = this;
             AudioSource[] audioSources = GetComponents<AudioSource>();
+
+            // Ensure we have at least three AudioSources: one for normal sounds, one for random pitch sounds, and one for voice sounds
             audioSource = audioSources[0];
-            randomPitchAudioSource = audioSources[1]; // Assuming the second AudioSource is for random pitch sounds
+            randomPitchAudioSource = audioSources[1];// Assuming the second AudioSource is for random pitch sounds
+            voiceAudioSource = audioSources[2];
+            
             soundEffectLibrary = GetComponent<SoundEffectLibrary>(); // Find the SoundEffectLibrary in the scene
             DontDestroyOnLoad(gameObject); // Keep this object across scenes
         }
@@ -37,10 +44,11 @@ public class SoundEffectManager : MonoBehaviour
             {
                 randomPitchAudioSource.pitch = Random.Range(1f, 1.5f); // Set a random pitch between 0.8 and 1.2
                 randomPitchAudioSource.PlayOneShot(audioClip); // Play the audio clip using the random pitch AudioSource
+                
             }
             else 
             {
-            audioSource.PlayOneShot(audioClip); // Play the audio clip using the AudioSource component
+                audioSource.PlayOneShot(audioClip); // Play the audio clip using the AudioSource component
             }
         }
         else
@@ -48,6 +56,13 @@ public class SoundEffectManager : MonoBehaviour
             Debug.LogWarning($"Sound effect '{soundName}' not found in library.");
         }
     }
+
+    public static void PlayVoice(AudioClip audioClip, float pitch = 1.0f)
+    {
+        voiceAudioSource.pitch = pitch; // Set the pitch for the voice audio source
+        voiceAudioSource.PlayOneShot(audioClip); // Play the voice audio clip
+    }
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -64,7 +79,8 @@ public class SoundEffectManager : MonoBehaviour
     public static void SetVolume(float volume)
     {
         audioSource.volume = volume; // Set the volume of the AudioSource
-        randomPitchAudioSource.volume = volume;
+        randomPitchAudioSource.volume = volume; // Set the volume of the random pitch AudioSource
+        voiceAudioSource.volume = volume;
     }
 
     public void OnValueChanged()
