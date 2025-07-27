@@ -31,6 +31,9 @@ public class MapTransition : MonoBehaviour
             UpdatePlayerPosition(collision.gameObject); // Update the player's position based on the direction of the transition  
         
             MapController_Manual.Instance?.HighlighArea(mapBoundary.name); // Highlight the area on the map based on the map boundary name
+            MapController_Dynamic.Instance?.UpdateCurrentArea(mapBoundary.name); // Generate the map based on the current area
+
+
         }
     }
 

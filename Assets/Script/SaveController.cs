@@ -78,6 +78,11 @@ public class SaveController : MonoBehaviour
             if (confiner != null)
             {
                 GameObject boundaryObject = GameObject.Find(saveData.mapBoundary);
+
+                // Check if the boundary object exists
+                BoxCollider2D savedMapBoundary = GameObject.Find(saveData.mapBoundary)?.GetComponent<BoxCollider2D>(); // Find the saved map boundary by name and get its BoxCollider2D component
+                MapController_Dynamic.Instance?.GenerateMap(savedMapBoundary); // Generate the map based on the current area
+               
                 if (boundaryObject != null)
                 {
                     Collider2D newBoundary = boundaryObject.GetComponent<Collider2D>();
@@ -97,12 +102,16 @@ public class SaveController : MonoBehaviour
             }
 
             MapController_Manual.Instance?.HighlighArea(saveData.mapBoundary); // Highlight the area on the map based on the saved map boundary name
+            
+
             inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
             hotbarController.SetHotbarItems(saveData.hotbarSaveData); // Set the hotbar items from the saved data
         }
         else
         {
             SaveGame(); // If the save file does not exist, create a new save
+        
+            MapController_Dynamic.Instance?.GenerateMap();
         }
 
     }
