@@ -32,6 +32,7 @@ public class Chest : MonoBehaviour, IInteractable
     {
         //SetOpened
         SetOpened(true); // Mark the chest as opened
+        SoundEffectManager.Play("Chest");// Play the chest opening sound effect
 
         //DropItem
         if (itemPrefab)

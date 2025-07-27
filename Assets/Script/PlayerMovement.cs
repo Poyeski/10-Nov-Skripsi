@@ -9,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb; // Reference to the Rigidbody2D component
     private Vector2 moveInput; // Input vector for movement
     private Animator animator; // Reference to the Animator component for animations
+    private bool playingFootsteps = false; // Flag to check if footsteps sound is playing
+    public float footstepSpeed = 0.5f; // Speed at which footsteps sound plays
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,10 +27,23 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocity = Vector2.zero; // Stop movement if the game is paused
             animator.SetBool("isWalking", false);// Stop walking animation if the game is paused
+            //StopFootsteps
+            StopFootsteps(); // Stop playing footsteps sound if the game is paused
+
             return; // Exit the update method if the game is paused
         }
         rb.linearVelocity = moveInput * moveSpeed; // Set the velocity based on input and speed
         animator.SetBool("isWalking", rb.linearVelocity.magnitude >0); // Check if the player is walking based on velocity magnitude
+
+        //StartFootsteps
+        if (rb.linearVelocity.magnitude > 0 && !playingFootsteps)
+        {
+            StartFootsteps();  //
+        }
+        else if (rb.linearVelocity.magnitude == 0)
+        {
+            StopFootsteps(); // Stop playing footsteps sound if the player is not moving
+        }
     }
 
     public void Move(InputAction.CallbackContext context)
@@ -50,5 +65,22 @@ public class PlayerMovement : MonoBehaviour
 
         animator.SetFloat("InputX", moveInput.x); // Set the horizontal input for animation
         animator.SetFloat("InputY", moveInput.y); // Set the vertical input for animation
+    }
+    void StartFootsteps()
+    {
+        playingFootsteps = true; // Set the flag to true to start playing footsteps
+        InvokeRepeating(nameof(PlayFootstep), 0f, footstepSpeed); // Start invoking the PlayFootstep method at regular intervals
+
+    }
+
+    void StopFootsteps()
+    {
+        playingFootsteps = false; // Set the flag to false to stop playing footsteps
+        CancelInvoke(nameof(PlayFootstep)); // Stop invoking the PlayFootstep method
+    }
+
+    void PlayFootstep()
+    {
+        SoundEffectManager.Play("Footstep", true); // Play the footstep sound effect
     }
 }
