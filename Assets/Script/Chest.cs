@@ -25,6 +25,7 @@ public class Chest : MonoBehaviour, IInteractable
     {
         if (!CanInteract()) return; // If the chest is already opened, do nothing
         //OpenChest
+        OpenChest(); // Open the chest and drop the item
     }
 
     private void OpenChest()

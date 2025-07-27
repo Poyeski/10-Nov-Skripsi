@@ -28,6 +28,8 @@ public class InteractionDetector : MonoBehaviour
                 interactionIcon.SetActive(false); // Hide the interaction icon if the interactable cannot be interacted with
             }
         }
+
+        Debug.Log("Interaction Detected"); // Log interaction detection for debugging purposes
     }
     
     
