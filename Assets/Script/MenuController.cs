@@ -30,7 +30,13 @@ public class MenuController : MonoBehaviour
         {
             if (menuCanvas != null)
             {
+                if(!menuCanvas.activeSelf && PauseController.IsGamePaused)
+                {
+                    Debug.LogWarning("MenuCanvas tidak bisa dibuka saat game sedang pause!");
+                    return; // Prevent opening the menu if the game is paused
+                }
                 menuCanvas.SetActive(!menuCanvas.activeSelf);
+                PauseController.SetPause(menuCanvas.activeSelf); // Set the game pause state based on the menu visibility
                 Debug.Log("Tombol TAB ditekan - MenuCanvas toggle");
             }
             else
