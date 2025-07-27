@@ -95,6 +95,8 @@ public class SaveController : MonoBehaviour
                     Debug.LogWarning("Boundary object not found: " + saveData.mapBoundary);
                 }
             }
+
+            MapController_Manual.Instance?.HighlighArea(saveData.mapBoundary); // Highlight the area on the map based on the saved map boundary name
             inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
             hotbarController.SetHotbarItems(saveData.hotbarSaveData); // Set the hotbar items from the saved data
         }

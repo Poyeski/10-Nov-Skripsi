@@ -29,6 +29,8 @@ public class MapTransition : MonoBehaviour
             confiner.BoundingShape2D = mapBoundary;
             confiner.InvalidateCache(); // Corrected method name to invalidate the bounding shape cache  
             UpdatePlayerPosition(collision.gameObject); // Update the player's position based on the direction of the transition  
+        
+            MapController_Manual.Instance?.HighlighArea(mapBoundary.name); // Highlight the area on the map based on the map boundary name
         }
     }
 
