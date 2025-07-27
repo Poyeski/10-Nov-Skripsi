@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class InteractionDetector : MonoBehaviour
 {
     // The interactable object currently in range
-    private IInteractable interactableInRange; //closest interactable
+    private IInteractable interactableInRange = null; //closest interactable
     public GameObject interactionIcon; // Icon to show when an interactable is in range
 
 
@@ -23,6 +23,10 @@ public class InteractionDetector : MonoBehaviour
         if (context.performed)
         {
             interactableInRange?.Interact(); // Call the Interact method on the interactable
+            if (!interactableInRange.CanInteract())
+            {
+                interactionIcon.SetActive(false); // Hide the interaction icon if the interactable cannot be interacted with
+            }
         }
     }
     

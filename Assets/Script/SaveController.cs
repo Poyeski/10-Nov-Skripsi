@@ -2,24 +2,34 @@ using System.IO;
 using Unity.Cinemachine;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.Overlays;
 
 public class SaveController : MonoBehaviour
 {
     private string saveLocation;// Location where the save data will be stored
     private InventoryController inventoryController; // Reference to the InventoryController script
     private HotbarController hotbarController; // Reference to the HotbarController script
+    private Chest[] chests; // Array to hold all chests in the scene
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
+    {
+        InitialiseComponents(); // Initialize components and set up save location
+        LoadGame(); // Load the game state when the script starts
+
+        PrintSaveLocation(); // Debug.Log the save file location
+    }
+
+    // This method initializes the components and sets the save location
+    private void InitialiseComponents()
     {
         //define the save location
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
         inventoryController = FindObjectOfType<InventoryController>(); // Find the InventoryController in the scene
         hotbarController = FindObjectOfType<HotbarController>(); // Find the HotbarController in the scene
+        chests = FindObjectsOfType<Chest>(); // Find all chests in the scene
 
-        LoadGame(); // Load the game state when the script starts
-
-        PrintSaveLocation(); // Debug.Log the save file location
     }
 
     //public void SaveGame()
@@ -44,7 +54,8 @@ public class SaveController : MonoBehaviour
                 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
                 mapBoundary = confiner.BoundingShape2D.name,
                 inventorySaveData = inventoryController.GetInventoryItems(),
-                hotbarSaveData = hotbarController.GetHotbarItems()
+                hotbarSaveData = hotbarController.GetHotbarItems(), 
+                chestSaveData = GetChestsState() // Get the state of all chests in the scene
             };
 
 
@@ -52,6 +63,25 @@ public class SaveController : MonoBehaviour
         }
     }
 
+    // Get the state of all chests in the scene
+    private List<ChestSaveData> GetChestsState()
+    {
+        List<ChestSaveData> chestStates = new List<ChestSaveData>(); // Create a list to hold the states of all chests
+
+        foreach (Chest chest in chests) // Loop through each chest in the scene
+        {
+            ChestSaveData chestSaveData = new ChestSaveData
+            {
+                chestID = chest.ChestID, // Get the unique identifier for the chest
+                isOpened = chest.IsOpened // Check if the chest has been opened
+            };
+            chestStates.Add(chestSaveData); // Add the chest state to the list
+        }
+
+        return chestStates;// Return the list of chest states
+    }
+
+    // Load the saved game state from the file
     public void LoadGame()
     {
         if (File.Exists(saveLocation)) // Check if the save file exists
@@ -106,14 +136,33 @@ public class SaveController : MonoBehaviour
 
             inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
             hotbarController.SetHotbarItems(saveData.hotbarSaveData); // Set the hotbar items from the saved data
+
+            //Load chests state
+            LoadChestStates(saveData.chestSaveData); // Load the states of all chests from the saved data
         }
         else
         {
             SaveGame(); // If the save file does not exist, create a new save
-        
+
+            inventoryController.SetInventoryItems(new List<InventorySaveData>()); // Set the inventory items from the saved data
+            hotbarController.SetHotbarItems(new List<InventorySaveData>()); // Set the hotbar items from the saved data
+
             MapController_Dynamic.Instance?.GenerateMap();
         }
+    }
 
+    // Load the states of all chests from the saved data
+    private void LoadChestStates(List<ChestSaveData> chestStates)
+    { 
+        foreach (Chest chest in chests)
+        {
+            ChestSaveData chestSaveData = chestStates.FirstOrDefault(c => c.chestID == chest.ChestID); // Find the chest state by its ID
+        
+            if(chestSaveData != null)
+            {
+                chest.SetOpened(chestSaveData.isOpened); // Set the chest's opened state based on the saved data
+            }
+        }
     }
 
     public void PrintSaveLocation()
