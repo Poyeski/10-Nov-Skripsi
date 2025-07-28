@@ -21,7 +21,7 @@ MonoBehaviour:
   - I Know You'd Help!!! :)
   - Oh... Ok... :(
   - Maybe Next Time ;)
-  autoProgressLines: 010000000000
+  autoProgressLines: 000000000000
   endDialogueLines: 000000010001
   autoProgressDelay: 1.5
   typingSpeed: 0.05
