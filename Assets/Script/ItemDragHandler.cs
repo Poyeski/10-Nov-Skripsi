@@ -48,7 +48,7 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
                 dropSlot = item.GetComponentInParent<Slot>(); // If the pointer is over an item, get its slot
             }
         }
-        
+
         Slot originalSlot = originalParent.GetComponent<Slot>(); // Get the original slot where the item was before dragging
 
 
@@ -64,6 +64,8 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
                 {
                     targetItem.AddToStack(draggedItem.quantity); // Add the quantity of the dragged item to the item in the drop slot
                     originalSlot.currentItem = null; // Clear the original slot since the item was stacked
+                    dropSlot.currentItem.transform.SetParent(dropSlot.transform); // Move the item currently in the drop slot to its own slot
+                    GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in its new slot or original position
                     Destroy(gameObject); // Destroy the UI representation of the dragged item
                     return; // Exit the method after stacking
                 }
@@ -83,9 +85,9 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             }
             else
             {
-                originalSlot.currentItem = null; // Clear the original slot if it was empty
-                dropSlot.currentItem.transform.SetParent(originalSlot.transform);// Move the item currently in the drop slot back to the original slot
-                originalSlot.currentItem = dropSlot.currentItem; // Move the item from the drop slot back to the original slot
+                originalSlot.currentItem.transform.SetParent(dropSlot.transform);// Move the item currently in the drop slot back to the original slot
+                dropSlot.currentItem = null; // Clear the original slot if it was empty
+                dropSlot.currentItem = originalSlot.currentItem; // Move the item from the drop slot back to the original slot
                 GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in its new slot or original position
             }
         }
@@ -151,7 +153,6 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         droppedItem.quantity = 1; // Set the quantity of the dropped item to 1
 
         dropItem.GetComponent<BounceEffect>().StartBounce(); // Start the bounce effect on the dropped item
-
 
         //Destroy the UI one
         if(quantity <= 1 && originalSlot.currentItem == null)
