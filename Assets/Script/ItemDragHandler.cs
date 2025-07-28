@@ -158,8 +158,6 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         {
             Destroy(gameObject); // Destroy the UI representation of the item after dropping it
         }
-       
-
     }
 
     public void OnPointerClick(PointerEventData eventData)
