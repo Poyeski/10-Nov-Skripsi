@@ -70,6 +70,7 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
                 else 
                 {
                     //slot has an item - swap items
+                    //transform.SetParent(originalParent); // Move the dragged item back to its original parent slot
                     dropSlot.currentItem.transform.SetParent(originalSlot.transform);// Move the item currently in the drop slot back to the original slot
                     originalSlot.currentItem = dropSlot.currentItem; // Move the item from the drop slot back to the original slot
                     dropSlot.currentItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the original slot
