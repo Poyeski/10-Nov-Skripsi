@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
-using System.Collections.Generic;// Required for List<T>
+using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;// Required for List<T>
 
 public class InventoryController : MonoBehaviour
 {
@@ -10,6 +11,20 @@ public class InventoryController : MonoBehaviour
     public GameObject slotPrefab; // The prefab for each inventory slot
     public int slotCount;// The number of slots in the inventory
     public GameObject[] itemPrefabs;// The prefabs for the items that can be placed in the inventory
+
+
+    public static InventoryController Instance { get; private set; } // Singleton instance of the InventoryController
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // Ensure only one instance of InventoryController exists
+            return;
+        }
+
+        Instance = this; // Set the current instance as the singleton instance
+    }     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,13 +49,30 @@ public class InventoryController : MonoBehaviour
 
     public bool AddItem(GameObject itemPrefab)
     {
+        Item itemToAdd = itemPrefab.GetComponent<Item>(); // Get the Item component from the item prefab
+        if (itemToAdd == null) return false;// Return false if the item prefab does not have an Item component
+
+        //check if the item is already in the inventory
+        foreach (Transform slotTransform in inventoryPanel.transform) // Loop through each slot in the inventory panel
+        {
+            Slot slot = slotTransform.GetComponent<Slot>(); // Get the Slot component from the slot transform
+            if (slot != null && slot.currentItem != null) // Check if the slot is empty
+            {
+                Item slotItem = slot.currentItem.GetComponent<Item>(); // Get the Item component from the current item in the slot
+                if (slotItem != null && slotItem.ID == itemToAdd.ID)
+                {
+                    //if same item, stack them
+                    slotItem.AddToStack(); // Increase the quantity of the item in the slot
+                    return true; // Item added successfully by stacking
+                }
+
+            }
+        }
+
         //look for empty slot in the inventory
         foreach (Transform slotTransform in inventoryPanel.transform) // Loop through each slot in the inventory panel
         {
             Slot slot = slotTransform.GetComponent<Slot>(); // Get the Slot component from the slot transform
-
-            //Slot slot = GetComponent<Slot>(); // Get the Slot component from the slot transform
-
             if (slot != null && slot.currentItem == null) // Check if the slot is empty
             {
                 GameObject newItem = Instantiate(itemPrefab, slot.transform); // Instantiate the item prefab in the slot
@@ -68,8 +100,8 @@ public class InventoryController : MonoBehaviour
                 invData.Add(new InventorySaveData
                 {
                     itemID = item.ID, // Get the item's ID
-                    slotIndex = slotTransform.GetSiblingIndex() // Get the index of the slot in the inventory
-
+                    slotIndex = slotTransform.GetSiblingIndex(), // Get the index of the slot in the inventory
+                    quantity = item.quantity // Get the quantity of the item in the slot
                 });
             }
         }
@@ -101,6 +133,14 @@ public class InventoryController : MonoBehaviour
                 {
                     GameObject item = Instantiate(itemPrefab, slot.transform); // Instantiate the item prefab in the slot
                     item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
+                    
+                    Item itemComponent = item.GetComponent<Item>(); // Get the Item component from the instantiated item
+                    if (itemComponent != null && data.quantity > 1)
+                    {
+                        itemComponent.quantity = data.quantity;
+                        itemComponent.UpdateQuantityDisplay(); // Update the quantity display for the item
+                    }
+
                     slot.currentItem = item; // Assign the instantiated item to the slot
                 }
 

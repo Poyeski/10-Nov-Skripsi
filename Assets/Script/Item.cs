@@ -3,11 +3,56 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 
 public class Item : MonoBehaviour
 {
     public int ID; // Unique identifier for the item
     public string Name;
+    public int quantity = 1; // Quantity of the item
+
+    private TMP_Text quantityText; // Reference to the TextMeshPro text component for displaying quantity
+
+    public void Awake()
+    {
+       
+        // Get the TextMeshPro text component for displaying quantity
+       quantityText = GetComponentInChildren<TMP_Text>();
+       UpdateQuantityDisplay(); // Initialize the quantity display
+    }
+
+    public void AddToStack(int amount = 1)
+    {
+        quantity += amount; // Increase the quantity of the item by the specified amount
+        UpdateQuantityDisplay(); // Update the quantity display
+    }
+
+    public int RemoveFromStack(int amount = 1)
+    {
+        int removed = Mathf.Min(amount, quantity); // Determine how much to remove, ensuring it doesn't exceed the current quantity
+        quantity -= removed; // Decrease the quantity of the item
+        UpdateQuantityDisplay(); // Update the quantity display
+        return removed; // Return the amount removed
+    }
+    public GameObject CloneItem(int newQuantity)
+    {
+        GameObject clone = Instantiate(gameObject); // Create a clone of the item GameObject
+        Item cloneItem = clone.GetComponent<Item>(); // Get the Item component from the cloned GameObject
+        cloneItem.quantity = newQuantity;// Set the quantity of the cloned item to the specified new quantity
+        cloneItem.UpdateQuantityDisplay(); // Update the quantity display for the cloned item
+        return clone; // Return the cloned GameObject
+    }
+
+    public void UpdateQuantityDisplay()
+    {
+        if (quantityText != null)
+        {
+            quantityText.text = quantity > 1 ? quantity.ToString() : ""; // Update the quantity display, hide if quantity is 1
+        }
+        
+    }
+    
+
 
     public virtual void UseItem()
     {

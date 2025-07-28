@@ -69,7 +69,7 @@ public class NPC : MonoBehaviour, IInteractable
         dialogueUI.ClearChoices(); // Clear any existing choices in the dialogue UI
 
         //Check endDialogueLines
-        if (dialogueData.endDialogueLines.Length > dialogueIndex && dialogueData.autoProgressLines[dialogueIndex]) ; //// Check if the current line is an end dialogue line
+        if (dialogueData.endDialogueLines.Length > dialogueIndex && dialogueData.endDialogueLines[dialogueIndex])  //// Check if the current line is an end dialogue line
         {
             EndDialogue(); // End the dialogue if the current line is an end dialogue line
             return; // Exit the method to prevent further processing
