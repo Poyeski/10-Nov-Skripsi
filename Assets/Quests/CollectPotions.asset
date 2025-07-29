@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
+  m_Name: CollectPotions
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  questID: Collect Potionsae1a5e5c-3c4c-4122-9cb3-ca80e1cecd1c
+  questName: Collect Potions
+  description: We must collect 5 potions to Help!
+  objectives:
+  - objectiveID: 1
+    description: Collect 5 potions
+    type: 0
+    requiredAmount: 5
+    currentAmount: 0
