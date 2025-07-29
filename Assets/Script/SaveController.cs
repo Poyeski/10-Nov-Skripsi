@@ -56,7 +56,9 @@ public class SaveController : MonoBehaviour
                 inventorySaveData = inventoryController.GetInventoryItems(),
                 hotbarSaveData = hotbarController.GetHotbarItems(),
                 chestSaveData = GetChestsState(), // Get the state of all chests in the scene
-                questProgressData = QuestController.Instance.activateQuests
+                questProgressData = QuestController.Instance.activateQuests,
+                handinQuestIDs = QuestController.Instance.handinQuestIDs // Get the list of quest IDs that can be handed in
+
             };
 
 
@@ -142,6 +144,7 @@ public class SaveController : MonoBehaviour
             LoadChestStates(saveData.chestSaveData); // Load the states of all chests from the saved data
 
             QuestController.Instance.LoadQuestProgress(saveData.questProgressData); // Load the quest progress from the saved data
+            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs; // Set the list of quest IDs that can be handed in
         }
         else
         {

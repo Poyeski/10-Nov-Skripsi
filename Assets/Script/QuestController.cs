@@ -127,6 +127,8 @@ public class QuestController : MonoBehaviour
     {
         activateQuests = savedQuests ?? new();// Initialize the active quests with the saved quests or an empty list if null
 
+
+
         CheckInventoryForQuests(); // Check the inventory for any quests that may have been loaded
         questUI.UpdateQuestUI(); // Update the quest UI to reflect the loaded quests
     }
