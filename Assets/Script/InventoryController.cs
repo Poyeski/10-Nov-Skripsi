@@ -162,4 +162,31 @@ public class InventoryController : MonoBehaviour
 
         RebuildItemCounts(); // Rebuild the item counts cache after setting the inventory items
     }
+
+    public void RemoveItemsFromInventory(int itemID, int amountToRemove)
+    {
+        foreach(Transform slotTransform in inventoryPanel.transform)
+        {
+            if (amountToRemove <= 0) break; // Exit if no more items need to be removed
+
+            Slot slot = slotTransform.GetComponent<Slot>(); // Get the Slot component from the slot transform
+            
+            // Check if the slot has a current item
+            if (slot?.currentItem?.GetComponent<Item>() is Item item && item.ID == itemID)
+            {
+                int removed = Mathf.Min(amountToRemove, item.quantity); // Determine how much to remove, ensuring it doesn't exceed the current quantity
+                item.RemoveFromStack(removed); // Remove the specified amount from the item's stack
+                amountToRemove -= removed; // Decrease the amount to remove by the amount removed
+            
+                if(item.quantity == 0)
+                {
+                    Destroy(slot.currentItem); // Destroy the item GameObject if its quantity reaches zero
+                    slot.currentItem = null; // Clear the current item reference in the slot
+                }
+            }
+        }
+
+        RebuildItemCounts();
+    }
+
 }

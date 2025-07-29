@@ -85,14 +85,15 @@ public class NPC : MonoBehaviour, IInteractable
         if(dialogueData.quest == null) return; // If no quest is associated, exit the method
         
         string questID = dialogueData.quest.questID; // Get the quest ID from the dialogue data
-        
-        //future update add completing quest and Handing in!
-        //.....
 
-        if(QuestController.Instance.IsQuestActive(questID))
+        //future update add completing quest and Handing in!
+        if (QuestController.Instance.IsQuestCompleted(questID) || QuestController.Instance.IsQuestHandedIn(questID))
+        {
+            questState = QuestState.Completed; // Set quest state to Completed if the quest is completed or handed in
+        }
+        else if (QuestController.Instance.IsQuestActive(questID))
         {
             questState = QuestState.InProgress; // Set quest state to InProgress if the quest is active
-
         }
         else
         {
@@ -169,7 +170,8 @@ public class NPC : MonoBehaviour, IInteractable
         isTyping = false; // Set typing state to false
 
         
-        if (dialogueData.autoProgressLines.Length > dialogueIndex && dialogueData.autoProgressLines[dialogueIndex]) //
+        if (dialogueData.autoProgressLines.Length > dialogueIndex && 
+            dialogueData.autoProgressLines[dialogueIndex]) //
         {
             yield return new WaitForSeconds(dialogueData.autoProgressDelay); // Wait for auto-progress delay
            //DisplayNextLine
@@ -209,12 +211,22 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void EndDialogue()
     {
+        if(questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
+        {
+            //HandleQuestCompletion
+            HandleQuestCompletion(dialogueData.quest); // Handle quest completion if the quest is handed in
+        }
+
         StopAllCoroutines(); // Stop all coroutines to ensure no typing is ongoing
                             
         isDialogueActive = false; // Set dialogue as inactive
         dialogueUI.SetDialogueText(""); // Clear the dialogue text
         dialogueUI.ShowDialogueUI(false); // Hide the dialogue panel
         PauseController.SetPause(false); // Resume the game
-       
+    }
+
+    void HandleQuestCompletion(Quest quest)
+    {
+        QuestController.Instance.HandInQuest(quest.questID); // Hand in the quest to the QuestController
     }
 }
