@@ -7,13 +7,15 @@ public class MapTransition : MonoBehaviour
     [SerializeField] BoxCollider2D mapBoundary; // Reference to the BoxCollider2D component that defines the map boundary  
     CinemachineConfiner2D confiner; // Reference to the CinemachineConfiner2D component for camera confinement  
     [SerializeField] Direction direction;
+    [SerializeField] Transform TeleportTargetPosition; //
     [SerializeField] float additivePos = 2f;
     enum Direction
     {
         Up,
         Down,
         Left,
-        Right
+        Right,
+        Teleport
     }
 
     private void Awake()
@@ -39,6 +41,13 @@ public class MapTransition : MonoBehaviour
 
     private void UpdatePlayerPosition(GameObject player)
     {
+        if(direction == Direction.Teleport)
+        {
+            player.transform.position = TeleportTargetPosition.position; // Teleport the player to the target position
+            return;
+        }
+
+
         Vector3 newPos = player.transform.position;
 
         switch (direction)
