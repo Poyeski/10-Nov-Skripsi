@@ -9,17 +9,19 @@ public class QuestUI : MonoBehaviour
     public GameObject questEntryPrefab; // Prefab for each quest entry in the UI
     public GameObject objectiveTextPrefab; // Prefab for each objective text in the UI
 
-    public Quest testQuest;// Reference to a test quest for demonstration purposes
-    public int testQuestAmount;// Amount of test quests to display in the UI
-    private List<QuestProgress> testQuests = new();// List to hold the quest progress instances
+    //USE THIS CODE ONLY WHEN YOU WANT TO TEST QUEST UI WITH TEST QUESTS
+    //public Quest testQuest;// Reference to a test quest for demonstration purposes
+    //public int testQuestAmount;// Amount of test quests to display in the UI
+    //private List<QuestProgress> testQuests = new();// List to hold the quest progress instances
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for (int i = 0; i < testQuestAmount; i++)
-        {
-            testQuests.Add(new QuestProgress(testQuest)); // Create a new instance of QuestProgress for each test quest
-        }
+        //USE THIS CODE ONLY WHEN YOU WANT TO TEST QUEST UI WITH TEST QUESTS
+        //for (int i = 0; i < testQuestAmount; i++)
+        //{
+        //    testQuests.Add(new QuestProgress(testQuest)); // Create a new instance of QuestProgress for each test quest
+        //}
 
         UpdateQuestUI(); // Call the method to update the quest UI with the test quests
     }
@@ -33,7 +35,7 @@ public class QuestUI : MonoBehaviour
         }
 
         //build quest entries in the UI
-        foreach (var quest in testQuests)
+        foreach (var quest in QuestController.Instance.activateQuests)
         {
             GameObject entry = Instantiate(questEntryPrefab, questListContent);
             TMP_Text questNameText = entry.transform.Find("QuestNameText").GetComponent<TMP_Text>();

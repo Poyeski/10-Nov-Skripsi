@@ -14,10 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Quest
   questID: Collect Potionsae1a5e5c-3c4c-4122-9cb3-ca80e1cecd1c
   questName: Collect Potions
-  description: We must collect 5 potions to Help!
+  description: We must collect potions to Help!
   objectives:
   - objectiveID: 1
     description: Collect 5 potions
     type: 0
     requiredAmount: 5
+    currentAmount: 0
+  - objectiveID: 2
+    description: Collect 2 hearth potions
+    type: 0
+    requiredAmount: 2
     currentAmount: 0

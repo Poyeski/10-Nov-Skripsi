@@ -14878,7 +14878,7 @@ MonoBehaviour:
   questEntryPrefab: {fileID: 1318534410743534630, guid: e3eb1747ee21e2d41b6401e042968866, type: 3}
   objectiveTextPrefab: {fileID: 2806708731333239843, guid: 8abeee0281a084343bb36cb11e1773f6, type: 3}
   testQuest: {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}
-  testQuestAmount: 4
+  testQuestAmount: 0
 --- !u!1 &771058298
 GameObject:
   m_ObjectHideFlags: 0
@@ -19419,6 +19419,7 @@ GameObject:
   - component: {fileID: 1589791179}
   - component: {fileID: 1589791181}
   - component: {fileID: 1589791182}
+  - component: {fileID: 1589791183}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -19488,6 +19489,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51d1de60c8565e646b50a1b02a9da9fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1589791183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1589791178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23984c58baf8a8b42ba9de5ccef7dee3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  activateQuests: []
 --- !u!1 &1657944175
 GameObject:
   m_ObjectHideFlags: 0

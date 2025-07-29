@@ -18,6 +18,13 @@ public class NPCDialogue : ScriptableObject
     public float voicePitch = 1.0f; // Pitch of the voice sound effect
 
     public DialogueChoice[] choices; // Array of dialogue choices available to the player
+
+    // What does he say while quest is in progress
+    public int questInProgressIndex;// Index of the dialogue line that is in progress for a quest, if applicable
+    // What does he say when quest is completed
+    public int questCompletedIndex; // Index of the dialogue line that indicates quest completion, if applicable
+    //quest NPC gives
+    public Quest quest; // Reference to the quest associated with this dialogue
 }
 
 [System.Serializable]
@@ -27,7 +34,8 @@ public class  DialogueChoice
     public int dialogueIndex;// Index of the dialogue line that this choice corresponds to
     //player response options
     public string[] choices; // Array of choices for the dialogue
-   //where choices leads
+    //where choices leads
     public int[] nextDialogueIndexes; // Array of indices for the next dialogue lines corresponding to each choice
-
+    // If choice gives quest
+    public bool[] givesQuest; // Array indicating if each choice gives a quest
 }

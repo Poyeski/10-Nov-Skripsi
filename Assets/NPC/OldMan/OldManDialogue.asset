@@ -21,8 +21,11 @@ MonoBehaviour:
   - I Know You'd Help!!! :)
   - Oh... Ok... :(
   - Maybe Next Time ;)
-  autoProgressLines: 000000000000
-  endDialogueLines: 000000010001
+  - Good Luck Finding Those Potions! ;)
+  - Thank You For The Potions! :D
+  - Maybel I'll Open a Shop....  >_<
+  autoProgressLines: 010000000000000100
+  endDialogueLines: 000000010001010001
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: fe1fb9543d2fd694898e1c36c6edb26d, type: 3}
@@ -33,3 +36,7 @@ MonoBehaviour:
     - Yes
     - No
     nextDialogueIndexes: 0200000004000000
+    givesQuest: 0100
+  questInProgressIndex: 6
+  questCompletedIndex: 7
+  quest: {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}

@@ -10,6 +10,14 @@ public class NPC : MonoBehaviour, IInteractable
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
 
+    private enum QuestState
+    {
+        NotStarted,
+        InProgress,
+        Completed
+    }
+    private QuestState questState = QuestState.NotStarted; // State of the quest associated with this NPC
+
     private void Start()
     {
         dialogueUI = DialogueController.Instance; // Get the instance of DialogueController
@@ -40,8 +48,27 @@ public class NPC : MonoBehaviour, IInteractable
 
     void StartDialogue()
     {
+        //Sync with quest data
+        SyncQuestState(); // Synchronize the quest state with the dialogue data
+        
+        
+        //Set Dialogue line based on questState 
+        if(questState == QuestState.NotStarted)
+        {
+            dialogueIndex = 0; // Start from the first dialogue line if the quest is not started
+
+        }
+        else if(questState == QuestState.InProgress) 
+        {
+            dialogueIndex = dialogueData.questInProgressIndex; // Set the dialogue index to the in-progress index if the quest is active
+        }
+        else if (questState == QuestState.Completed)
+        {
+            dialogueIndex = dialogueData.questCompletedIndex; // Set the dialogue index to the completed index if the quest is completed
+        }
+
         isDialogueActive = true; // Set dialogue as active
-        dialogueIndex = 0; // Reset dialogue index      
+        
        
         dialogueUI.SetNPCInfo(dialogueData.npcName, dialogueData.npcPortrait); // Set NPC info in the dialogue UI
         dialogueUI.ShowDialogueUI(true); // Show the dialogue UI
@@ -51,6 +78,26 @@ public class NPC : MonoBehaviour, IInteractable
         //Type Line
         DisplayCurrentLine(); // Display the first line of dialogue
         
+    }
+
+    private void SyncQuestState()
+    {
+        if(dialogueData.quest == null) return; // If no quest is associated, exit the method
+        
+        string questID = dialogueData.quest.questID; // Get the quest ID from the dialogue data
+        
+        //future update add completing quest and Handing in!
+        //.....
+
+        if(QuestController.Instance.IsQuestActive(questID))
+        {
+            questState = QuestState.InProgress; // Set quest state to InProgress if the quest is active
+
+        }
+        else
+        {
+            questState = QuestState.NotStarted; // Set quest state to NotStarted if the quest is not active
+        }
     }
 
     // Method to display the next line of dialogue
@@ -135,12 +182,20 @@ public class NPC : MonoBehaviour, IInteractable
         for(int i=0; i < choice.choices.Length; i++) // Iterate through each choice
         {
             int nextIndex = choice.nextDialogueIndexes[i]; // Get the next dialogue index for the choice
-            dialogueUI.CreateChoiceButton(choice.choices[i], () => ChoiceOption(nextIndex)); // Create a choice button and set its action to progress to the next index
+            bool givesQuest = choice.givesQuest[i]; // Check if the choice gives a quest
+            dialogueUI.CreateChoiceButton(choice.choices[i], () => ChoiceOption(nextIndex, givesQuest)); // Create a choice button and set its action to progress to the next index
         }
     }
 
-    void ChoiceOption(int nextIndex)
+    void ChoiceOption(int nextIndex, bool givesQuest)
     {
+        if (givesQuest)
+        {
+            QuestController.Instance.AcceptQuest(dialogueData.quest); // Accept the quest if the choice gives a quest
+            questState = QuestState.InProgress; // Update the quest state to InProgress
+
+        }
+
         dialogueIndex = nextIndex; // Set the dialogue index to the next index from the choice
         dialogueUI.ClearChoices(); // Clear any existing choices in the dialogue UI
         DisplayCurrentLine(); // Display the current line of dialogue
