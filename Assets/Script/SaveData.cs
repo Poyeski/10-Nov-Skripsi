@@ -11,6 +11,7 @@ public class SaveData
     public List<InventorySaveData> inventorySaveData; // Data related to the player's inventory
     public List<InventorySaveData> hotbarSaveData; // List to hold hotbar save data for multiple items
     public List<ChestSaveData> chestSaveData; // List to hold chest save data for multiple chests
+    public List<QuestProgress> questProgressData; // List to hold quest progress data for multiple quests
 }
 
 [System.Serializable]

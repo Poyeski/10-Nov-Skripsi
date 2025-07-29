@@ -54,8 +54,9 @@ public class SaveController : MonoBehaviour
                 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
                 mapBoundary = confiner.BoundingShape2D.name,
                 inventorySaveData = inventoryController.GetInventoryItems(),
-                hotbarSaveData = hotbarController.GetHotbarItems(), 
-                chestSaveData = GetChestsState() // Get the state of all chests in the scene
+                hotbarSaveData = hotbarController.GetHotbarItems(),
+                chestSaveData = GetChestsState(), // Get the state of all chests in the scene
+                questProgressData = QuestController.Instance.activateQuests
             };
 
 
@@ -139,6 +140,8 @@ public class SaveController : MonoBehaviour
 
             //Load chests state
             LoadChestStates(saveData.chestSaveData); // Load the states of all chests from the saved data
+
+            QuestController.Instance.LoadQuestProgress(saveData.questProgressData); // Load the quest progress from the saved data
         }
         else
         {

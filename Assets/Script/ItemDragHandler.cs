@@ -159,6 +159,8 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         {
             Destroy(gameObject); // Destroy the UI representation of the item after dropping it
         }
+
+        InventoryController.Instance.RebuildItemCounts(); // Rebuild the item counts in the inventory after dropping the item
     }
 
     public void OnPointerClick(PointerEventData eventData)

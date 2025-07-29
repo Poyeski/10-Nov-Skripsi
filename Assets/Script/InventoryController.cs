@@ -1,7 +1,8 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
-using System.Runtime.InteropServices.WindowsRuntime;// Required for List<T>
+using System.Runtime.InteropServices.WindowsRuntime;
+using System;// Required for List<T>
 
 public class InventoryController : MonoBehaviour
 {
@@ -14,6 +15,10 @@ public class InventoryController : MonoBehaviour
 
 
     public static InventoryController Instance { get; private set; } // Singleton instance of the InventoryController
+    Dictionary<int, int> itemsCountCache = new();
+    public event Action OnInventoryChanged; // Event to notify when the inventory changes
+
+
 
     private void Awake()
     {
@@ -30,29 +35,37 @@ public class InventoryController : MonoBehaviour
     void Start()
     {
         itemDictionary = FindObjectOfType<ItemDictionary>(); // Find the ItemDictionary in the scene
-
-        //for (int i = 0; i < slotCount; i++)// Loop through the number of slots
-        //{
-        //    Slot slot = Instantiate(slotPrefab, inventoryPanel.transform).GetComponent<Slot>();// Instantiate a new slot from the prefab
-        //    if (i < itemPrefabs.Length)
-        //    {
-        //        GameObject item = Instantiate(itemPrefabs[i], slot.transform); // Instantiate an item from the prefab
-        //        item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
-        //        slot.currentItem = item; // Assign the item to the slot
-        //    }
-        //    else
-        //    {
-        //        slot.currentItem = null; // No item for this slot
-        //    }
-        //}
+        RebuildItemCounts();// Rebuild the item counts cache at the start
     }
+
+    public void RebuildItemCounts()
+    {
+        itemsCountCache.Clear(); // Clear the cache before rebuilding it
+
+        foreach (Transform slotTransform in inventoryPanel.transform)// Loop through each slot in the inventory panel
+        {
+            Slot slot = slotTransform.GetComponent<Slot>(); // Get the Slot component from the slot transform
+            if (slot.currentItem != null)
+            {
+                Item item = slot.currentItem.GetComponent<Item>(); // Get the Item component from the current item in the slot
+                if (item != null)
+                {
+                    itemsCountCache[item.ID] = itemsCountCache.GetValueOrDefault(item.ID, 0) + item.quantity; // Increment the count for the item ID
+                }
+            }
+        }
+
+        OnInventoryChanged?.Invoke(); // Notify subscribers that the inventory has changed
+    }
+
+    public Dictionary<int, int> GetItemCounts() => itemsCountCache; // Return the cache of item counts
 
     public bool AddItem(GameObject itemPrefab)
     {
         Item itemToAdd = itemPrefab.GetComponent<Item>(); // Get the Item component from the item prefab
         if (itemToAdd == null) return false;// Return false if the item prefab does not have an Item component
 
-        //check if the item is already in the inventory
+        //check if we have this item type in the inventory
         foreach (Transform slotTransform in inventoryPanel.transform) // Loop through each slot in the inventory panel
         {
             Slot slot = slotTransform.GetComponent<Slot>(); // Get the Slot component from the slot transform
@@ -63,9 +76,9 @@ public class InventoryController : MonoBehaviour
                 {
                     //if same item, stack them
                     slotItem.AddToStack(); // Increase the quantity of the item in the slot
+                    RebuildItemCounts(); // Rebuild the item counts cache
                     return true; // Item added successfully by stacking
                 }
-
             }
         }
 
@@ -146,5 +159,7 @@ public class InventoryController : MonoBehaviour
 
             }
         }
+
+        RebuildItemCounts(); // Rebuild the item counts cache after setting the inventory items
     }
 }
