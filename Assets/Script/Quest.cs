@@ -8,7 +8,9 @@ public class Quest : ScriptableObject
     public string questID;
     public string questName;
     public string description;
-    public List<QuestObjective> objectives;
+    public List<QuestObjective> objectives; // List of objectives for the quest
+    public List<QuestReward> questRewards; // List of rewards for completing the quest
+
 
     //Called when scriptable object is edited in the inspector
     private void OnValidate()
@@ -70,4 +72,20 @@ public class QuestProgress
     public bool IsCompleted => objectives.TrueForAll(o => o.isCompleted); //Check if all objectives are completed
 
     public string QuestID => quest.questID; //Get the quest ID
+}
+
+[System.Serializable]
+public class QuestReward
+{
+    public RewardType type;
+    public int rewardID; //ID of the item, experience, gold, etc
+    public int amount = 1; //Amount of the reward, ex: 100 gold, 1 item, etc
+}
+
+public enum RewardType
+{
+    Item, //Reward is an item
+    Experience, //Reward is experience points
+    Gold, //Reward is gold
+    Custom //Custom reward type, can be used for any other purpose
 }

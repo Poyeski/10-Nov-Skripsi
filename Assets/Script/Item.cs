@@ -59,7 +59,7 @@ public class Item : MonoBehaviour
         // Default implementation for using the item
         Debug.Log("Using item" + Name);
     }
-    public virtual void PickUp()
+    public virtual void ShowPopUp()
     {
         Sprite itemIcon = GetComponent<UnityEngine.UI.Image>().sprite;//    Get the item icon from the Image component
 
@@ -72,7 +72,5 @@ public class Item : MonoBehaviour
         //{
         //    Debug.LogWarning("ItemPickupUIController instance is not set. Cannot show item pickup UI.");
         //}
-
-
     }
 }

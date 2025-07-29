@@ -28,7 +28,7 @@ public class PlayerItemCollector : MonoBehaviour
                 //// If the item was successfully added to the inventory, call the PickUp method and destroy the item GameObject
                 if (itemAdded)
                 {
-                    item.PickUp(); // Call the PickUp method on the item to handle any additional logic
+                    item.ShowPopUp(); // Show the item pickup UI pop-up
                     Destroy(collision.gameObject); // Destroy the item GameObject if added successfully
                 }
             }

@@ -227,6 +227,9 @@ public class NPC : MonoBehaviour, IInteractable
 
     void HandleQuestCompletion(Quest quest)
     {
+        //GiveReward
+        RewardsController.Instance.GiveQuestReward(quest); // Give the quest reward using the RewardsController
         QuestController.Instance.HandInQuest(quest.questID); // Hand in the quest to the QuestController
+        
     }
 }
