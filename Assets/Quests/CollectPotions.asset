@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: CollectPotions
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questID: Collect Potionsae1a5e5c-3c4c-4122-9cb3-ca80e1cecd1c
+  questID: CollectPotionsae1a5e5c-3c4c-4122-9cb3-ca80e1cecd1c
   questName: Collect Potions
   description: We must collect potions to Help!
   objectives:

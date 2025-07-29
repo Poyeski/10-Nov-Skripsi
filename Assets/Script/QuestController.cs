@@ -27,6 +27,7 @@ public class QuestController : MonoBehaviour
         CheckInventoryForQuests();        
         questUI.UpdateQuestUI(); // Update the quest UI to reflect the new quest
 
+
     }
     
     public bool IsQuestActive(string questID) =>activateQuests.Exists(q => q.QuestID == questID); // Check if a quest with the given ID is active
@@ -57,8 +58,11 @@ public class QuestController : MonoBehaviour
 
     public bool IsQuestCompleted(string questID)
     {
+        Debug.Log(activateQuests.Count);
         QuestProgress quest = activateQuests.Find(q => q.QuestID == questID); // Find the quest with the given ID
         return quest != null && quest.objectives.TrueForAll(o => o.isCompleted); // Check if all objectives of the quest are completed
+        
+
     }
 
     public void HandInQuest(string questID)
@@ -126,8 +130,6 @@ public class QuestController : MonoBehaviour
     public void LoadQuestProgress(List<QuestProgress> savedQuests)
     {
         activateQuests = savedQuests ?? new();// Initialize the active quests with the saved quests or an empty list if null
-
-
 
         CheckInventoryForQuests(); // Check the inventory for any quests that may have been loaded
         questUI.UpdateQuestUI(); // Update the quest UI to reflect the loaded quests
