@@ -37,7 +37,7 @@ public class QuestUI : MonoBehaviour
         {
             GameObject entry = Instantiate(questEntryPrefab, questListContent);
             TMP_Text questNameText = entry.transform.Find("QuestNameText").GetComponent<TMP_Text>();
-            Transform objectivesList = entry.transform.Find("ObjectivesList");
+            Transform objectivesList = entry.transform.Find("ObjectiveList").transform;
 
             questNameText.text = quest.quest.name; // Set the quest name in the UI
 
@@ -49,8 +49,6 @@ public class QuestUI : MonoBehaviour
                 
                 //TMP_Text objText = objTextGO.GetComponent<TMP_Text>();
                 TMP_Text objText = objTextGO.GetComponentInChildren<TMP_Text>();
-
-
 
                 objText.text = $"{objective.description} ({objective.currentAmount} / {objective.requiredAmount})"; // Set the objective text in the UI, ex: "Collect 5 potions (3 / 5)"
 
