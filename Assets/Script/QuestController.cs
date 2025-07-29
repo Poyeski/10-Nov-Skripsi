@@ -7,6 +7,8 @@ public class QuestController : MonoBehaviour
     public List<QuestProgress> activateQuests = new(); // List to hold active quest progress instances
     private QuestUI questUI; // Reference to the QuestUI component
 
+    public List<string> handinQuestIDs = new(); // List to hold quest IDs that can be handed in
+   
     private void Awake()
     {
         if (Instance == null)Instance = this; // Set the singleton instance
@@ -51,6 +53,25 @@ public class QuestController : MonoBehaviour
         }
 
         questUI.UpdateQuestUI();
+    }
+
+    public bool IsQuestCompleted(string questID)
+    {
+        QuestProgress quest = activateQuests.Find(q => q.QuestID == questID); // Find the quest with the given ID
+        return quest != null && quest.objectives.TrueForAll(o => o.isCompleted); // Check if all objectives of the quest are completed
+    }
+
+    public void HandInQuest(string questID)
+    {
+        //Try remove required items
+
+        //Remove quest from quest log
+
+    }
+
+    public bool RemoveRequiredItemsFromInventory(string questID)
+    {
+
     }
 
     public void LoadQuestProgress(List<QuestProgress> savedQuests)
