@@ -14878,7 +14878,7 @@ MonoBehaviour:
   questEntryPrefab: {fileID: 1318534410743534630, guid: e3eb1747ee21e2d41b6401e042968866, type: 3}
   objectiveTextPrefab: {fileID: 2806708731333239843, guid: 8abeee0281a084343bb36cb11e1773f6, type: 3}
   testQuest: {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}
-  testQuestAmount: 5
+  testQuestAmount: 4
 --- !u!1 &771058298
 GameObject:
   m_ObjectHideFlags: 0
