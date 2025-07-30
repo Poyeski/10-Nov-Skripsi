@@ -1,15 +1,20 @@
-using Microsoft.Unity.VisualStudio.Editor;
+//using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.EventSystems; // Tambahan ini
 
-public class Item : MonoBehaviour
+public class Item : MonoBehaviour, IPointerClickHandler
 {
     public int ID; // Unique identifier for the item
     public string Name;
     public int quantity = 1; // Quantity of the item
+
+    public string Description; // Tambahan: deskripsi item
+    public Sprite Icon;        // Tambahan: sprite/icon item
+
 
     private TMP_Text quantityText; // Reference to the TextMeshPro text component for displaying quantity
 
@@ -73,4 +78,20 @@ public class Item : MonoBehaviour
         //    Debug.LogWarning("ItemPickupUIController instance is not set. Cannot show item pickup UI.");
         //}
     }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        // Pastikan komponen deskripsi ada
+        if (UIInventoryDescription.Instance != null)
+        {
+            UIInventoryDescription.Instance.SetDescription(
+                Icon != null ? Icon : GetComponent<Image>().sprite,
+                Name,
+                Description
+            );
+        }
+    }
+
+
+
 }

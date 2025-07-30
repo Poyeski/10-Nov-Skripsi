@@ -1,21 +1,24 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UIInventoryDescription : MonoBehaviour
 {
-    [SerializeField]
-    private Image itemImage;
-    [SerializeField]
-    private TMP_Text title;
-    [SerializeField]
-    private TMP_Text description;
+    public static UIInventoryDescription Instance { get; private set; }
 
+    [SerializeField] private Image itemImage;
+    [SerializeField] private TMP_Text title;
+    [SerializeField] private TMP_Text description;
 
-    public void Awake()
+    private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
         ResetDescription();
     }
 
@@ -26,8 +29,7 @@ public class UIInventoryDescription : MonoBehaviour
         this.description.text = "";
     }
 
-    public void SetDescription(Sprite sprite, string itemName,
-        string itemDescription)
+    public void SetDescription(Sprite sprite, string itemName, string itemDescription)
     {
         this.itemImage.gameObject.SetActive(true);
         this.itemImage.sprite = sprite;
@@ -35,3 +37,4 @@ public class UIInventoryDescription : MonoBehaviour
         this.description.text = itemDescription;
     }
 }
+

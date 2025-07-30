@@ -10,11 +10,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: ID
-      value: 99
+      value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: Icon
+      value: 
+      objectReference: {fileID: 482499827933125320, guid: 78050e1a2e03d1645bf0293141e1123a, type: 3}
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: Name
       value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: Description
+      value: Ini Coin 500-an
       objectReference: {fileID: 0}
     - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_Sprite
