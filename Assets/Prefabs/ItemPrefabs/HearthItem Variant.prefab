@@ -13,8 +13,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: Icon
+      value: 
+      objectReference: {fileID: 2038909817, guid: ced532be411c42c41827715cb5522b79, type: 3}
+    - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: Name
-      value: Heart
+      value: Heart potion
+      objectReference: {fileID: 0}
+    - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: Description
+      value: Ini Potion Merah
       objectReference: {fileID: 0}
     - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_Sprite

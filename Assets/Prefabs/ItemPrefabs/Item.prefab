@@ -257,7 +257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ID: 1
-  Name: Potion
+  Name: Green Potion
   quantity: 1
   Description: Ini potion hijau
   Icon: {fileID: -1051162504, guid: ced532be411c42c41827715cb5522b79, type: 3}
