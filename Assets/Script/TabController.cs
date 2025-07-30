@@ -8,15 +8,16 @@ public class TabController : MonoBehaviour
     //public GameObject menuCanvas; // Tambahan: referensi ke panel/tab menu UI yang ingin diaktifkan
 
     [System.Serializable]
-    public class TabPagePair
+    // Kelas untuk pasangan halaman kiri dan kanan
+    public class TabPagePair 
     {
         public GameObject leftPage;
         public GameObject rightPage;
     }
 
-    public Image[] tabImages;
-    public TabPagePair[] tabPages;
-    public GameObject menuCanvas;
+    public Image[] tabImages; // Array of tab images to be controlled
+    public TabPagePair[] tabPages; // Array of tab pages, each containing a left and right page
+    public GameObject menuCanvas; // Tambahan: referensi ke panel/tab menu UI yang ingin diaktifkan
 
     void Start()
     {
