@@ -3,9 +3,20 @@ using UnityEngine.UI;
 
 public class TabController : MonoBehaviour
 {
-    public Image[] tabImages; // Array of tab images to be controlled
-    public GameObject[] pages;  // Reference to the pages GameObject
-    public GameObject menuCanvas; // Tambahan: referensi ke panel/tab menu UI yang ingin diaktifkan
+    //public Image[] tabImages; // Array of tab images to be controlled
+    //public GameObject[] pages;  // Reference to the pages GameObject
+    //public GameObject menuCanvas; // Tambahan: referensi ke panel/tab menu UI yang ingin diaktifkan
+
+    [System.Serializable]
+    public class TabPagePair
+    {
+        public GameObject leftPage;
+        public GameObject rightPage;
+    }
+
+    public Image[] tabImages;
+    public TabPagePair[] tabPages;
+    public GameObject menuCanvas;
 
     void Start()
     {
@@ -45,22 +56,45 @@ public class TabController : MonoBehaviour
 
     }
 
+    //public void ActivateTab(int tabNo)
+    //{
+    //    //for (int i = 0; i < pages.transform.childCount; i++)
+    //    //{
+    //    //    GameObject page = pages.transform.GetChild(i).gameObject;
+    //    //    page.SetActive(false);
+    //    //    tabImages[i].color = Color.gray;
+    //    //}
+
+    //    for (int i = 0; i < pages.Length; i++)
+    //    {
+    //        pages[i].SetActive(false); // Deactivate all pages
+    //        tabImages[i].color = Color.gray; // Set all tab images to gray
+    //    }
+    //    pages[tabNo].SetActive(true); // Activate the selected tab's page
+    //    //pages.transform.GetChild(tabNo).gameObject.SetActive(true);
+    //    tabImages[tabNo].color = Color.white;
+    //}
+
     public void ActivateTab(int tabNo)
     {
-        //for (int i = 0; i < pages.transform.childCount; i++)
-        //{
-        //    GameObject page = pages.transform.GetChild(i).gameObject;
-        //    page.SetActive(false);
-        //    tabImages[i].color = Color.gray;
-        //}
-
-        for (int i = 0; i < pages.Length; i++)
+        // Deactivate semua page dulu
+        for (int i = 0; i < tabPages.Length; i++)
         {
-            pages[i].SetActive(false); // Deactivate all pages
-            tabImages[i].color = Color.gray; // Set all tab images to gray
+            if (tabPages[i].leftPage != null) tabPages[i].leftPage.SetActive(false);
+            if (tabPages[i].rightPage != null) tabPages[i].rightPage.SetActive(false);
+
+            if (i < tabImages.Length)
+                tabImages[i].color = Color.gray;
         }
-        pages[tabNo].SetActive(true); // Activate the selected tab's page
-        //pages.transform.GetChild(tabNo).gameObject.SetActive(true);
-        tabImages[tabNo].color = Color.white;
+
+        // Aktifkan hanya yang dipilih
+        if (tabPages[tabNo].leftPage != null)
+            tabPages[tabNo].leftPage.SetActive(true);
+
+        if (tabPages[tabNo].rightPage != null)
+            tabPages[tabNo].rightPage.SetActive(true);
+
+        if (tabNo < tabImages.Length)
+            tabImages[tabNo].color = Color.white;
     }
 }
