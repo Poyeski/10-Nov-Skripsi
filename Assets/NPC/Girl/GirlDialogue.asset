@@ -19,7 +19,14 @@ MonoBehaviour:
   - Sorry can't talk to you rn...
   - bye !!
   autoProgressLines: 010101
+  endDialogueLines: 
   autoProgressDelay: 0.5
   typingSpeed: 0.025
   voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
   voicePitch: 1
+  choices: []
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}
+  displayMode: 0
+  npcBiography: Anak Perempuan dari Le Jing Ho

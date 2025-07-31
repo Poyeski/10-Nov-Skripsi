@@ -40,3 +40,5 @@ MonoBehaviour:
   questInProgressIndex: 6
   questCompletedIndex: 7
   quest: {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}
+  displayMode: 0
+  npcBiography: Pejuang Nasi Padang

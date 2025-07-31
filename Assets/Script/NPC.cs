@@ -5,21 +5,10 @@ using UnityEngine.UI;
 
 public class NPC : MonoBehaviour, IInteractable
 {
-    public enum DisplayMode
-    {
-        OnInteract,
-        OnVisible
-    }
-
-    [Header("UI Display Settings")]
-    public bool showUIOnInteract = true;
-    public bool showUIOnVisible = false; // Bisa diganti jadi true kalau mau aktif lewat kamera
-
-
     [Header("NPC Display Settings")]
-    public DisplayMode displayMode = DisplayMode.OnInteract;
     public string npcName = "Default Name";
     public Sprite npcPortrait;
+
 
     [Header("Dialogue & Quest")]
     public NPCDialogue dialogueData;
@@ -34,10 +23,11 @@ public class NPC : MonoBehaviour, IInteractable
     {
         dialogueUI = DialogueController.Instance;
 
-        if (showUIOnVisible)
+        if (dialogueData != null && dialogueData.displayMode == CharacterUIDisplayMode.OnVisible)
         {
-            CharacterUIController.Instance.ShowNPC(npcName, npcPortrait);
+            CharacterUIController.Instance.ShowNPC(dialogueData.npcName, dialogueData.npcPortrait, dialogueData);
         }
+
     }
 
     public bool CanInteract()
@@ -47,9 +37,9 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (showUIOnInteract && CharacterUIController.Instance != null)
+        if (dialogueData != null && dialogueData.displayMode == CharacterUIDisplayMode.OnInteract)
         {
-            CharacterUIController.Instance?.ShowNPC(npcName, npcPortrait);
+            CharacterUIController.Instance?.ShowNPC(dialogueData.npcName, dialogueData.npcPortrait, dialogueData); 
         }
 
         // Jalankan dialog & quest seperti biasa
@@ -64,7 +54,7 @@ public class NPC : MonoBehaviour, IInteractable
 
     private void OnBecameVisible()
     {
-        if (displayMode == DisplayMode.OnVisible)
+        if (dialogueData != null && dialogueData.displayMode == CharacterUIDisplayMode.OnVisible)
         {
             ShowNPCInfo();
         }
@@ -72,7 +62,7 @@ public class NPC : MonoBehaviour, IInteractable
 
     private void OnBecameInvisible()
     {
-        if (displayMode == DisplayMode.OnVisible)
+        if (dialogueData != null && dialogueData.displayMode == CharacterUIDisplayMode.OnVisible)
         {
             CharacterUIController charUI = FindObjectOfType<CharacterUIController>();
             if (charUI != null) charUI.Hide();
@@ -84,7 +74,8 @@ public class NPC : MonoBehaviour, IInteractable
         CharacterUIController charUI = FindObjectOfType<CharacterUIController>();
         if (charUI != null)
         {
-            charUI.ShowNPC(npcName, npcPortrait);
+            charUI.ShowNPC(dialogueData.npcName, dialogueData.npcPortrait, dialogueData);
+
         }
     }
 

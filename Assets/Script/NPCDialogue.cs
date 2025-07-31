@@ -25,6 +25,18 @@ public class NPCDialogue : ScriptableObject
     public int questCompletedIndex; // Index of the dialogue line that indicates quest completion, if applicable
     //quest NPC gives
     public Quest quest; // Reference to the quest associated with this dialogue
+
+    // NEW: How to display character UI
+    public CharacterUIDisplayMode displayMode = CharacterUIDisplayMode.OnVisible;
+
+    [TextArea(3, 10)]
+    public string npcBiography; // Biografi NPC untuk halaman deskripsi karakter
+}
+
+public enum CharacterUIDisplayMode
+{
+    OnInteract,
+    OnVisible
 }
 
 [System.Serializable]
@@ -38,4 +50,14 @@ public class  DialogueChoice
     public int[] nextDialogueIndexes; // Array of indices for the next dialogue lines corresponding to each choice
     // If choice gives quest
     public bool[] givesQuest; // Array indicating if each choice gives a quest
+
+    public enum CharacterUIDisplayMode
+    {
+        [Tooltip("Show character UI when interacted with")]
+        OnInteract,
+
+        [Tooltip("Show character UI when visible on camera")]
+        OnVisible
+    }
+
 }
