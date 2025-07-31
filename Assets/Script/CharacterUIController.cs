@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Linq;
 
 public class CharacterUIController : MonoBehaviour
 {
@@ -15,7 +16,14 @@ public class CharacterUIController : MonoBehaviour
 
     private HashSet<string> shownNPCNames = new(); // Supaya nama tidak ditampilkan dua kali
 
+
     public static CharacterUIController Instance { get; private set; }
+
+    public List<string> GetKnownNPCNames()
+    {
+        return shownNPCNames.ToList();
+    }
+
 
     private void Awake()
     {

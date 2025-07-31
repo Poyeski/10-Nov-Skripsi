@@ -1,7 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI; // ← Tambahkan ini
+
 
 public class QuestUI : MonoBehaviour
 {
@@ -41,24 +43,34 @@ public class QuestUI : MonoBehaviour
             TMP_Text questNameText = entry.transform.Find("QuestNameText").GetComponent<TMP_Text>();
             Transform objectivesList = entry.transform.Find("ObjectiveList").transform;
 
-            questNameText.text = quest.quest.name; // Set the quest name in the UI
+            questNameText.text = quest.quest.name;
 
             foreach (var objective in quest.objectives)
             {
-                Debug.Log($"Objective: {objective.description}, {objective.currentAmount}/{objective.requiredAmount}");
-
                 GameObject objTextGO = Instantiate(objectiveTextPrefab, objectivesList);
-                
-                //TMP_Text objText = objTextGO.GetComponent<TMP_Text>();
                 TMP_Text objText = objTextGO.GetComponentInChildren<TMP_Text>();
-
-                objText.text = $"{objective.description} ({objective.currentAmount} / {objective.requiredAmount})"; // Set the objective text in the UI, ex: "Collect 5 potions (3 / 5)"
-
-                if (objText == null)
-                {
-                    Debug.LogError("TMP_Text not found in objectiveTextPrefab!");
-                }
+                objText.text = $"{objective.description} ({objective.currentAmount} / {objective.requiredAmount})";
             }
+
+            // ← Taruh di sini, setelah semua objektif dimuat, cukup sekali
+            Button entryButton = entry.GetComponent<Button>();
+            if (entryButton == null)
+            {
+                entryButton = entry.AddComponent<Button>();
+            }
+
+            Quest questData = quest.quest;
+            entryButton.onClick.AddListener(() =>
+            {
+                QuestDescriptionUI.Instance.SetQuestDetail(questData);
+                QuestDescriptionUI.Instance.ShowImage();
+            });
+        }
+
+        // Jika tidak ada quest aktif, bersihkan QuestDescriptionPage
+        if (QuestController.Instance.activateQuests.Count == 0)
+        {
+            QuestDescriptionUI.Instance?.Clear();
         }
     }
 }

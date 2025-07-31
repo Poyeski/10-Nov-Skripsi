@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +8,8 @@ public class Quest : ScriptableObject
     public string questID;
     public string questName;
     public string description;
+    public Sprite questImage; // ← Tambahkan ini untuk gambar
+
     public List<QuestObjective> objectives; // List of objectives for the quest
     public List<QuestReward> questRewards; // List of rewards for completing the quest
 

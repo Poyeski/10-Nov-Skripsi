@@ -4,6 +4,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor.Overlays;
+using System.Collections;
 
 public class SaveController : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class SaveController : MonoBehaviour
     private InventoryController inventoryController; // Reference to the InventoryController script
     private HotbarController hotbarController; // Reference to the HotbarController script
     private Chest[] chests; // Array to hold all chests in the scene
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -57,8 +60,10 @@ public class SaveController : MonoBehaviour
                 hotbarSaveData = hotbarController.GetHotbarItems(),
                 chestSaveData = GetChestsState(), // Get the state of all chests in the scene
                 questProgressData = QuestController.Instance.activateQuests,
-                handinQuestIDs = QuestController.Instance.handinQuestIDs // Get the list of quest IDs that can be handed in
+                handinQuestIDs = QuestController.Instance.handinQuestIDs, // Get the list of quest IDs that can be handed in
 
+
+                knownNPCNames = CharacterUIController.Instance.GetKnownNPCNames() // <-- ini ditambahkan
             };
 
 
@@ -145,6 +150,10 @@ public class SaveController : MonoBehaviour
 
             QuestController.Instance.LoadQuestProgress(saveData.questProgressData); // Load the quest progress from the saved data
             QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs; // Set the list of quest IDs that can be handed in
+
+            //  add pengecekan null biar aman
+            StartCoroutine(RestoreCharacterList(saveData.knownNPCNames));
+
         }
         else
         {
@@ -154,7 +163,13 @@ public class SaveController : MonoBehaviour
             hotbarController.SetHotbarItems(new List<InventorySaveData>()); // Set the hotbar items from the saved data
 
             MapController_Dynamic.Instance?.GenerateMap();
+
+            // Tambahan opsional untuk keamanan
+            CharacterUIController.Instance?.ClearNPCList();
         }
+
+       
+
     }
 
     // Load the states of all chests from the saved data
@@ -175,4 +190,32 @@ public class SaveController : MonoBehaviour
     {
         Debug.Log("Save file location: " + saveLocation);
     }
+
+    private IEnumerator RestoreCharacterList(List<string> npcNames)
+    {
+        // Tunggu satu frame agar NPC-NPC di scene sudah aktif
+        yield return new WaitForEndOfFrame();
+
+        // Refresh NPCDatabase agar mendaftarkan ulang semua NPC yang aktif di scene
+        NPCDatabase.Instance.Refresh();
+
+        if (npcNames == null) yield break;
+
+        foreach (string npcName in npcNames)
+        {
+            Debug.Log($"[SaveController] Trying to restore: {npcName}");
+            NPCDialogue data = NPCDatabase.Instance.GetDialogueByName(npcName);
+            if (data != null)
+            {
+                CharacterUIController.Instance.ShowNPC(data.npcName, data.npcPortrait, data);
+                Debug.Log($"[SaveController] Restored NPC: {npcName}");
+            }
+            else
+            {
+                Debug.LogWarning($"NPC '{npcName}' tidak ditemukan di NPCDatabase saat restore!");
+            }
+        }
+    }
+
+
 }

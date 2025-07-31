@@ -13,6 +13,9 @@ public class SaveData
     public List<ChestSaveData> chestSaveData; // List to hold chest save data for multiple chests
     public List<QuestProgress> questProgressData; // List to hold quest progress data for multiple quests
     public List<string> handinQuestIDs; // List of quest IDs that can be handed in
+
+    // Tambahan untuk sistem karakter
+    public List<string> knownNPCNames = new(); // Nama-nama NPC yang pernah dikenali
 }
 
 [System.Serializable]
