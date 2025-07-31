@@ -22,8 +22,11 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         // This method is called when the user starts dragging the item
         originalParent = transform.parent;// Store the original parent of the item being dragged
         transform.SetParent(transform.root);// Move the item to the root of the canvas to avoid being blocked by other UI elements
-        canvasGroup.blocksRaycasts = false; // Disable raycast blocking to allow other UI elements to receive events while dragging
-        canvasGroup.alpha = 0.6f; // Make the item semi-transparent while dragging
+        if (canvasGroup != null)
+        {
+            canvasGroup.blocksRaycasts = false; // Disable raycast blocking to allow other UI elements to receive events while dragging
+            canvasGroup.alpha = 0.6f;// Make the item semi-transparent while dragging
+        }
     }
         
     public void OnDrag(PointerEventData eventData)
@@ -49,8 +52,9 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             }
         }
 
-        Slot originalSlot = originalParent.GetComponent<Slot>(); // Get the original slot where the item was before dragging
+        Slot originalSlot = originalParent.gameObject.GetComponent<Slot>(); // Get the original slot where the item was before dragging
 
+        Debug.Log(originalParent.gameObject.name); // Log the name of the original parent slot for debugging purposes
 
         if (dropSlot != null)           
         {
@@ -64,7 +68,7 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
                 {
                     targetItem.AddToStack(draggedItem.quantity); // Add the quantity of the dragged item to the item in the drop slot
                     originalSlot.currentItem = null; // Clear the original slot since the item was stacked
-                    dropSlot.currentItem.transform.SetParent(dropSlot.transform); // Move the item currently in the drop slot to its own slot
+                    dropSlot.currentItem.transform.SetParent(dropSlot.transform); // Move the item currently in the drop slot to its own slot // problem
                     GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in its new slot or original position
                     Destroy(gameObject); // Destroy the UI representation of the dragged item
                     return; // Exit the method after stacking
@@ -72,7 +76,7 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
                 else 
                 {
                     //slot has an item - swap items
-                    //transform.SetParent(originalParent); // Move the dragged item back to its original parent slot
+                    transform.SetParent(originalParent); // Move the dragged item back to its original parent slot
                     dropSlot.currentItem.transform.SetParent(originalSlot.transform);// Move the item currently in the drop slot back to the original slot
                     originalSlot.currentItem = dropSlot.currentItem; // Move the item from the drop slot back to the original slot
                     dropSlot.currentItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the original slot
@@ -85,10 +89,16 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             }
             else
             {
-                originalSlot.currentItem.transform.SetParent(dropSlot.transform);// Move the item currently in the drop slot back to the original slot
-                dropSlot.currentItem = null; // Clear the original slot if it was empty
-                dropSlot.currentItem = originalSlot.currentItem; // Move the item from the drop slot back to the original slot
-                GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in its new slot or original position
+                // move item to empty dropSlot
+                transform.SetParent(dropSlot.transform);
+                dropSlot.currentItem = gameObject;
+                originalSlot.currentItem = null;
+                GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+                //originalSlot.currentItem.transform.SetParent(dropSlot.transform);// Move the item currently in the drop slot back to the original slot //
+                //dropSlot.currentItem = null; // Clear the original slot if it was empty
+                //dropSlot.currentItem = originalSlot.currentItem; // Move the item from the drop slot back to the original slot
+                //GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in its new slot or original position
             }
         }
         else
@@ -111,8 +121,15 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
 
     bool IsWithinInventory(Vector2 mousePosition)
     {
-        RectTransform inventoryRect =  originalParent.parent.GetComponent<RectTransform>(); // Get the RectTransform of the inventory panel 
-        return RectTransformUtility.RectangleContainsScreenPoint(inventoryRect, mousePosition); // Check if the mouse position is within the bounds of the inventory panel
+        if (originalParent == null || originalParent.parent == null)
+            return false;
+
+        RectTransform inventoryRect = originalParent.parent.GetComponent<RectTransform>();
+        return inventoryRect != null && RectTransformUtility.RectangleContainsScreenPoint(inventoryRect, mousePosition);
+
+
+        //RectTransform inventoryRect =  originalParent.parent.GetComponent<RectTransform>(); // Get the RectTransform of the inventory panel 
+        //return RectTransformUtility.RectangleContainsScreenPoint(inventoryRect, mousePosition); // Check if the mouse position is within the bounds of the inventory panel
     }
 
     void DropItem(Slot originalSlot)
@@ -175,11 +192,17 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
     private void SplitStack()
     {
         Item item = GetComponent<Item>();// Get the Item component from the dragged item
-        if(item == null || item.quantity <= 1) // Check if the item is null or has a quantity of 1 or less
+        if (item == null)
         {
-            Debug.LogWarning("Cannot split stack: Item is null or has a quantity of 1 or less.");
-            return; // Exit if the item cannot be split
+            Debug.LogWarning("SplitStack gagal: item null");
+            return;
         }
+        if (item.quantity <= 1)
+        {
+            Debug.LogWarning("SplitStack gagal: jumlah terlalu kecil");
+            return;
+        }
+
 
         int splitAmount = item.quantity / 2; // Calculate the amount to split from the stack
         if (splitAmount < 0) return; // Exit if the split amount is negative
