@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCDatabase : MonoBehaviour
@@ -7,10 +7,11 @@ public class NPCDatabase : MonoBehaviour
 
     private Dictionary<string, NPCDialogue> npcDict = new();
 
+    [Header("Manual List of NPC Dialogues (ScriptableObjects)")]
+    public List<NPCDialogue> npcDialogueAssets; // 🆕 ← Drag semua ScriptableObject NPC ke sini lewat Inspector
 
     private void Awake()
     {
-        // Singleton
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -21,25 +22,35 @@ public class NPCDatabase : MonoBehaviour
         RegisterAllNPCs();
     }
 
-    // Daftarkan semua NPCDialogue yang ditemukan di scene
     private void RegisterAllNPCs()
     {
-        NPCDialogue[] allNPCs = FindObjectsOfType<NPCDialogue>(true); // true: termasuk inactive
-        foreach (NPCDialogue npc in allNPCs)
+        // Daftarkan dari scene
+        NPCDialogue[] sceneNPCs = FindObjectsOfType<NPCDialogue>(true);
+        foreach (var npc in sceneNPCs)
         {
-            Debug.Log($"[NPCDatabase] Trying to register: {npc.npcName}");
-            if (!string.IsNullOrEmpty(npc.npcName) && !npcDict.ContainsKey(npc.npcName))
-            {
-                npcDict.Add(npc.npcName, npc);
-                Debug.Log($"[NPCDatabase] Registered: {npc.npcName}");
-            }
+            Register(npc);
+        }
+
+        // 🆕 Daftarkan dari ScriptableObject manual
+        foreach (var npc in npcDialogueAssets)
+        {
+            Register(npc);
         }
 
         Debug.Log($"[NPCDatabase] Total NPC registered: {npcDict.Count}");
     }
 
+    private void Register(NPCDialogue npc)
+    {
+        if (npc == null || string.IsNullOrEmpty(npc.npcName)) return;
 
-    // Ambil data NPC berdasarkan nama
+        if (!npcDict.ContainsKey(npc.npcName))
+        {
+            npcDict[npc.npcName] = npc;
+            Debug.Log($"[NPCDatabase] Registered: {npc.npcName}");
+        }
+    }
+
     public NPCDialogue GetDialogueByName(string name)
     {
         npcDict.TryGetValue(name, out NPCDialogue data);
@@ -48,10 +59,7 @@ public class NPCDatabase : MonoBehaviour
 
     public void Refresh()
     {
-        npcDict.Clear(); // buang data lama
-        RegisterAllNPCs(); // daftar ulang NPC
+        npcDict.Clear();
+        RegisterAllNPCs();
     }
-
-
 }
-

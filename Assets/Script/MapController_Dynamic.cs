@@ -53,18 +53,34 @@ public class MapController_Dynamic : MonoBehaviour
 
         //move player icon
         MovePlayerIcon(currentArea.name); // Move the player icon to the current area position
+
+        // Pastikan ikon pemain berada di atas semua area map (layer paling atas)
+        playerIcon.SetAsLastSibling();
     }
 
     //ClearMap
+    //private void ClearMap()
+    //{
+    //    foreach (Transform child in mapParent)
+    //    {
+    //        Destroy(child.gameObject); // Destroy all child UI elements in the map parent
+    //    }
+
+    //    uiAreas.Clear(); // Clear the dictionary mapping area names to UI RectTransforms
+    //}
     private void ClearMap()
     {
         foreach (Transform child in mapParent)
         {
-            Destroy(child.gameObject); // Destroy all child UI elements in the map parent
+            if (child.name != "PlayerIcon") // <-- jangan hapus PlayerIcon
+            {
+                Destroy(child.gameObject);
+            }
         }
 
-        uiAreas.Clear(); // Clear the dictionary mapping area names to UI RectTransforms
+        uiAreas.Clear();
     }
+
 
     //CreateAreaUI
     private void CreateAreaUI(BoxCollider2D area, bool isCurrent)
@@ -107,10 +123,13 @@ public class MapController_Dynamic : MonoBehaviour
     {
         if (uiAreas.TryGetValue(newCurrentArea, out RectTransform areaUI))
         {
-            //if current area was found set the icon position to center of area
-            playerIcon.anchoredPosition = areaUI.anchoredPosition; // Set the player's icon position to the center of the current area UI element
-
-
+            // Jangan update posisi jika sudah sama (hindari reset posisi scroll)
+            if ((playerIcon.anchoredPosition - areaUI.anchoredPosition).sqrMagnitude > 0.1f)
+            {
+                playerIcon.anchoredPosition = areaUI.anchoredPosition;
+                Debug.Log($"MovePlayerIcon: Setting icon pos to {areaUI.anchoredPosition}");
+            }
         }
     }
+
 }
