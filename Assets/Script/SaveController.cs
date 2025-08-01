@@ -168,8 +168,6 @@ public class SaveController : MonoBehaviour
             CharacterUIController.Instance?.ClearNPCList();
         }
 
-       
-
     }
 
     // Load the states of all chests from the saved data
