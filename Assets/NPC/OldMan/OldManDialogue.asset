@@ -24,6 +24,8 @@ MonoBehaviour:
   - Good Luck Finding Those Potions! ;)
   - Thank You For The Potions! :D
   - Maybel I'll Open a Shop....  >_<
+  - Wait, did you meet her?
+  - Thank you anyway!
   autoProgressLines: 010000000000000100
   endDialogueLines: 000000010001010001
   autoProgressDelay: 1.5
@@ -35,8 +37,11 @@ MonoBehaviour:
     choices:
     - Yes
     - No
-    nextDialogueIndexes: 0200000004000000
-    givesQuest: 0100
+    nextDialogueIndexes: 1300000025000000
+    givesQuest: 0000
+    requiredQuestIDPerChoice:
+    - 
+    - 
   questInProgressIndex: 6
   questCompletedIndex: 7
   quest: {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}

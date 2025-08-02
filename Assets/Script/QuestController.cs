@@ -134,5 +134,19 @@ public class QuestController : MonoBehaviour
         CheckInventoryForQuests(); // Check the inventory for any quests that may have been loaded
         questUI.UpdateQuestUI(); // Update the quest UI to reflect the loaded quests
     }
+
+    public bool CanAcceptQuest(Quest quest)
+    {
+        if (quest.prerequisiteQuests == null || quest.prerequisiteQuests.Count == 0)
+            return true;
+
+        foreach (var pre in quest.prerequisiteQuests)
+        {
+            if (!IsQuestHandedIn(pre.questID)) return false;
+        }
+
+        return true;
+    }
+
 }
 

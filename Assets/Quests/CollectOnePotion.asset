@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
+  m_Name: CollectOnePotion
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  questID: OnePotionC080897ee-eb2d-49c9-9266-b207ea3eea0c
+  questName: Collect One Potion
+  description: Help This Little Girl Collect 1 Potion
+  questImage: {fileID: 1068845815, guid: ced532be411c42c41827715cb5522b79, type: 3}
+  objectives:
+  - objectiveID: 3
+    description: Collect Potion
+    type: 0
+    requiredAmount: 1
+    currentAmount: 0
+  questRewards:
+  - type: 0
+    rewardID: 3
+    amount: 1
+  - type: 0
+    rewardID: 1
+    amount: 1
+  prerequisiteQuests: []
+  isSecret: 1

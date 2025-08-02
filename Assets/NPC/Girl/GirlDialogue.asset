@@ -16,15 +16,24 @@ MonoBehaviour:
   npcPortrait: {fileID: -7527145504033472756, guid: 66a3ad61b80dca74bacd65db2f1a8e25, type: 3}
   dialogueLines:
   - Hiii!
-  - Sorry can't talk to you rn...
-  - bye !!
-  autoProgressLines: 010101
-  endDialogueLines: 
+  - Can You Help Me?
+  - Give me 1 potion
+  - Thank You!
+  - Ah.. I See
+  - Fine, See you next time!
+  autoProgressLines: 010100
+  endDialogueLines: 000000010001
   autoProgressDelay: 0.5
   typingSpeed: 0.025
   voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
   voicePitch: 1
-  choices: []
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - 
+    nextDialogueIndexes: 
+    givesQuest: 
+    requiredQuestIDPerChoice: []
   questInProgressIndex: 0
   questCompletedIndex: 0
   quest: {fileID: 0}

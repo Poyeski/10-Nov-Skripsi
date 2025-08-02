@@ -177,9 +177,18 @@ public class NPC : MonoBehaviour, IInteractable
     {
         for (int i = 0; i < choice.choices.Length; i++)
         {
-            int nextIndex = choice.nextDialogueIndexes[i];
-            bool givesQuest = choice.givesQuest[i];
-            dialogueUI.CreateChoiceButton(choice.choices[i], () => ChoiceOption(nextIndex, givesQuest));
+            string requiredQuestID = (choice.requiredQuestIDPerChoice != null && i < choice.requiredQuestIDPerChoice.Length)
+                ? choice.requiredQuestIDPerChoice[i]
+                : "";
+
+            bool show = string.IsNullOrEmpty(requiredQuestID) || QuestController.Instance.IsQuestCompleted(requiredQuestID);
+
+            if (show)
+            {
+                int nextIndex = choice.nextDialogueIndexes[i];
+                bool givesQuest = choice.givesQuest[i];
+                dialogueUI.CreateChoiceButton(choice.choices[i], () => ChoiceOption(nextIndex, givesQuest));
+            }
         }
     }
 
@@ -194,6 +203,17 @@ public class NPC : MonoBehaviour, IInteractable
         dialogueIndex = nextIndex;
         dialogueUI.ClearChoices();
         DisplayCurrentLine();
+
+        if (QuestController.Instance.CanAcceptQuest(dialogueData.quest))
+        {
+            QuestController.Instance.AcceptQuest(dialogueData.quest);
+            questState = QuestState.InProgress;
+        }
+        else
+        {
+            Debug.Log("Tidak bisa ambil quest karena prerequisite belum selesai.");
+        }
+
     }
 
     void DisplayCurrentLine()

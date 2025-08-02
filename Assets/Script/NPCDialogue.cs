@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 using System.Collections.Generic;
@@ -50,6 +50,12 @@ public class  DialogueChoice
     public int[] nextDialogueIndexes; // Array of indices for the next dialogue lines corresponding to each choice
     // If choice gives quest
     public bool[] givesQuest; // Array indicating if each choice gives a quest
+
+    //[HideInInspector]
+    //public string[] requiredQuestIDPerChoice; // Disembunyikan dari Inspector, nanti kita tampilkan pakai custom drawer
+
+    // ⬇️ Tambahan untuk syarat kemunculan tiap pilihan
+    public string[] requiredQuestIDPerChoice;
 
     public enum CharacterUIDisplayMode
     {

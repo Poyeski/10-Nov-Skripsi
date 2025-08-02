@@ -13,6 +13,10 @@ public class Quest : ScriptableObject
     public List<QuestObjective> objectives; // List of objectives for the quest
     public List<QuestReward> questRewards; // List of rewards for completing the quest
 
+    public List<Quest> prerequisiteQuests; // ← Quest yang harus diselesaikan dulu sebelum bisa ambil quest ini
+
+    public bool isSecret; // Kalau true, tidak ditampilkan di quest log sampai di-trigger
+
 
     //Called when scriptable object is edited in the inspector
     private void OnValidate()
