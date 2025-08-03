@@ -19,10 +19,13 @@ MonoBehaviour:
   - Can You Help Me?
   - Give me 1 potion
   - Thank You!
+  - Hope yo have good day!
   - Ah.. I See
   - Fine, See you next time!
-  autoProgressLines: 010100
-  endDialogueLines: 000000010001
+  - Fast, don't kept me waiting!
+  - Oh hi! Thanks for the potion!
+  autoProgressLines: 010100000000000000
+  endDialogueLines: 000000000100010101
   autoProgressDelay: 0.5
   typingSpeed: 0.025
   voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
@@ -30,12 +33,16 @@ MonoBehaviour:
   choices:
   - dialogueIndex: 1
     choices:
-    - 
-    nextDialogueIndexes: 
-    givesQuest: 
+    - Yes
+    - No
+    nextDialogueIndexes: 0300000005000000
+    givesQuest: 0100
+    questPerChoice:
+    - {fileID: 11400000, guid: c37feffdc3f822542b22287af8e7cc00, type: 2}
+    - {fileID: 0}
     requiredQuestIDPerChoice: []
-  questInProgressIndex: 0
-  questCompletedIndex: 0
-  quest: {fileID: 0}
+  questInProgressIndex: 7
+  questCompletedIndex: 8
+  quest: {fileID: 11400000, guid: c37feffdc3f822542b22287af8e7cc00, type: 2}
   displayMode: 0
   npcBiography: Anak Perempuan dari Le Jing Ho

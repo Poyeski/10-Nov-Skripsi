@@ -26,8 +26,8 @@ MonoBehaviour:
   - Maybel I'll Open a Shop....  >_<
   - Wait, did you meet her?
   - Thank you anyway!
-  autoProgressLines: 010000000000000100
-  endDialogueLines: 000000010001010001
+  autoProgressLines: 0100000000000001000100
+  endDialogueLines: 0000000100010100010001
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: fe1fb9543d2fd694898e1c36c6edb26d, type: 3}
@@ -37,11 +37,17 @@ MonoBehaviour:
     choices:
     - Yes
     - No
-    nextDialogueIndexes: 1300000025000000
-    givesQuest: 0000
+    - Yes, btw i met the Girl
+    nextDialogueIndexes: 020000000400000009000000
+    givesQuest: 010001
+    questPerChoice:
+    - {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}
+    - {fileID: 0}
+    - {fileID: 11400000, guid: 3c425780436e8ce41a4b6e1842ad93d6, type: 2}
     requiredQuestIDPerChoice:
     - 
     - 
+    - OnePotionC080897ee-eb2d-49c9-9266-b207ea3eea0c
   questInProgressIndex: 6
   questCompletedIndex: 7
   quest: {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}

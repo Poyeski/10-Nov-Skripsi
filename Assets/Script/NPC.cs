@@ -16,6 +16,7 @@ public class NPC : MonoBehaviour, IInteractable
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
 
+
     private enum QuestState { NotStarted, InProgress, Completed }
     private QuestState questState = QuestState.NotStarted;
 
@@ -173,48 +174,60 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
+    // … di dalam class NPC …
+
     void DisplayChoices(DialogueChoice choice)
     {
         for (int i = 0; i < choice.choices.Length; i++)
         {
+            // ambil quest khusus per pilihan
+            Quest selectedQuest = (choice.questPerChoice != null && i < choice.questPerChoice.Length)
+                ? choice.questPerChoice[i]
+                : null;
+
+            // cek syarat quest sebelumnya
             string requiredQuestID = (choice.requiredQuestIDPerChoice != null && i < choice.requiredQuestIDPerChoice.Length)
                 ? choice.requiredQuestIDPerChoice[i]
                 : "";
 
-            bool show = string.IsNullOrEmpty(requiredQuestID) || QuestController.Instance.IsQuestCompleted(requiredQuestID);
+            bool show = string.IsNullOrEmpty(requiredQuestID)
+                || QuestController.Instance.IsQuestCompleted(requiredQuestID)
+                || QuestController.Instance.IsQuestHandedIn(requiredQuestID);
 
             if (show)
             {
                 int nextIndex = choice.nextDialogueIndexes[i];
                 bool givesQuest = choice.givesQuest[i];
-                dialogueUI.CreateChoiceButton(choice.choices[i], () => ChoiceOption(nextIndex, givesQuest));
+                dialogueUI.CreateChoiceButton(choice.choices[i], () => ChoiceOption(nextIndex, givesQuest, selectedQuest));
             }
         }
     }
 
-    void ChoiceOption(int nextIndex, bool givesQuest)
+    /// <summary>
+    /// Dipanggil ketika player memilih salah satu opsi.
+    /// </summary>
+    void ChoiceOption(int nextIndex, bool givesQuest, Quest quest)
     {
-        if (givesQuest)
+        // jika opsi ingin memberikan quest tertentu
+        if (givesQuest && quest != null)
         {
-            QuestController.Instance.AcceptQuest(dialogueData.quest);
-            questState = QuestState.InProgress;
+            if (QuestController.Instance.CanAcceptQuest(quest))
+            {
+                QuestController.Instance.AcceptQuest(quest);
+                questState = QuestState.InProgress;
+            }
+            else
+            {
+                Debug.Log("Tidak bisa ambil quest karena prerequisite belum selesai.");
+            }
         }
 
+        // pindah ke indeks dialog berikutnya
         dialogueIndex = nextIndex;
         dialogueUI.ClearChoices();
         DisplayCurrentLine();
-
-        if (QuestController.Instance.CanAcceptQuest(dialogueData.quest))
-        {
-            QuestController.Instance.AcceptQuest(dialogueData.quest);
-            questState = QuestState.InProgress;
-        }
-        else
-        {
-            Debug.Log("Tidak bisa ambil quest karena prerequisite belum selesai.");
-        }
-
     }
+
 
     void DisplayCurrentLine()
     {

@@ -34,3 +34,6 @@ MonoBehaviour:
   - type: 0
     rewardID: 3
     amount: 2
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: c37feffdc3f822542b22287af8e7cc00, type: 2}
+  isSecret: 0

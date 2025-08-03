@@ -51,6 +51,8 @@ public class  DialogueChoice
     // If choice gives quest
     public bool[] givesQuest; // Array indicating if each choice gives a quest
 
+    public Quest[] questPerChoice; // Quest spesifik yang diberikan untuk setiap pilihan
+
     //[HideInInspector]
     //public string[] requiredQuestIDPerChoice; // Disembunyikan dari Inspector, nanti kita tampilkan pakai custom drawer
 

@@ -17,7 +17,7 @@ MonoBehaviour:
   description: Help This Little Girl Collect 1 Potion
   questImage: {fileID: 1068845815, guid: ced532be411c42c41827715cb5522b79, type: 3}
   objectives:
-  - objectiveID: 3
+  - objectiveID: 1
     description: Collect Potion
     type: 0
     requiredAmount: 1
@@ -30,4 +30,4 @@ MonoBehaviour:
     rewardID: 1
     amount: 1
   prerequisiteQuests: []
-  isSecret: 1
+  isSecret: 0
