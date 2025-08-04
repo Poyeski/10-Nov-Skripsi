@@ -152,7 +152,8 @@ public class SaveController : MonoBehaviour
             QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs; // Set the list of quest IDs that can be handed in
 
             //  add pengecekan null biar aman
-            StartCoroutine(RestoreCharacterList(saveData.knownNPCNames));
+            //StartCoroutine(RestoreCharacterList(saveData.knownNPCNames));
+            StartCoroutine(RestoreCharacterList(saveData.knownNPCNames ?? new List<string>()));
 
         }
         else
