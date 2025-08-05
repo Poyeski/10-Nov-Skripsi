@@ -1,6 +1,7 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerAimWeapon : MonoBehaviour
 {
@@ -12,6 +13,11 @@ public class PlayerAimWeapon : MonoBehaviour
     [SerializeField] private Camera mainCamera;
     [SerializeField] private SpriteRenderer gunSpriteRenderer; // referensi ke gun
 
+    [Header("Health")]
+    public float maxHealth = 100f;
+    public Image healthBarImage;
+    private float currentHealth;
+
     [Header("Settings")]
     [SerializeField] private float bulletSpeed = 20f;
     [SerializeField] private float aimDepth = 10f;
@@ -21,6 +27,7 @@ public class PlayerAimWeapon : MonoBehaviour
 
     public event EventHandler<ShootEventArgs> OnShoot;
 
+
     [Serializable]
     public class ShootEventArgs : EventArgs
     {
@@ -28,9 +35,41 @@ public class PlayerAimWeapon : MonoBehaviour
         public Vector3 shootPosition;
     }
 
+    public float CurrentHealth => currentHealth; // Properti publik untuk currentHealth
+    public float MaxHealth => maxHealth; // Properti publik untuk maxHealth
+
+    private void Start()
+    {
+        currentHealth = maxHealth;
+        UpdateHealthBar();
+
+        if (firePoint == null)
+        {
+            GameObject firePointObj = new GameObject("FirePoint");
+            firePointObj.transform.SetParent(transform);
+            firePointObj.transform.localPosition = Vector3.right * 0.5f;
+            firePoint = firePointObj.transform;
+        }
+
+    }
+
     private void Update()
     {
         if (mainCamera == null || aimTransform == null) return;
+
+        // --- Tes HP ---
+        if (Keyboard.current.hKey.wasPressedThisFrame)
+        {
+            Debug.Log("Mengurangi HP 10");
+            TakeDamage(10f); // tekan H untuk self damage 10
+        }
+
+        if (Keyboard.current.jKey.wasPressedThisFrame)
+        {
+            Debug.Log("Menyembuhkan HP 10");
+            Heal(10f); // tekan J untuk heal 10
+        }
+
 
         // --- Aiming ---
         Vector3 mousePos = Mouse.current.position.ReadValue();
@@ -49,12 +88,7 @@ public class PlayerAimWeapon : MonoBehaviour
         // --- Sorting Order (layer depan/belakang berdasarkan arah vertikal) ---
         if (playerMovement != null)
         {
-            //Vector2 moveDir = playerMovement.MoveInput;
-
-            //if (moveDir.y > 0.1f) // ke atas
-            //    gunSpriteRenderer.sortingOrder = -1;
-            //else
-            //    gunSpriteRenderer.sortingOrder = 1;
+           
             if (aimTransform.position.y > transform.position.y)
                 gunSpriteRenderer.sortingOrder = -1; // di belakang
             else
@@ -96,6 +130,56 @@ public class PlayerAimWeapon : MonoBehaviour
             gunEndPointPosition = firePoint.position,
             shootPosition = worldMouse
         });
+    }
+    void UpdateHealthBar()
+    {
+        if (healthBarImage != null)
+        {
+            float healthPercentage = Mathf.Clamp01(currentHealth / maxHealth);
+            healthBarImage.fillAmount = healthPercentage;
+
+            // Change color based on health
+            if (healthPercentage > 0.6f)
+                healthBarImage.color = Color.green;
+            else if (healthPercentage > 0.3f)
+                healthBarImage.color = Color.yellow;
+            else
+                healthBarImage.color = Color.red;
+        }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        currentHealth -= damage;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+        UpdateHealthBar();
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    public void Heal(float amount)
+    {
+        currentHealth += amount;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+        UpdateHealthBar();
+    }
+
+    void Die()
+    {
+        // Trigger game over
+        //GameManager gm = Object.FindAnyObjectByType<GameManager>();
+        //if (gm != null)
+        //{
+        //    gm.GameOver();
+        //}
+
+        // Disable player
+        gameObject.SetActive(false);
     }
 
 
