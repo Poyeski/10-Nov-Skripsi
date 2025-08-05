@@ -172,7 +172,8 @@ public class PlayerAimWeapon : MonoBehaviour
     void Die()
     {
         // Trigger game over
-        //GameManager gm = Object.FindAnyObjectByType<GameManager>();
+
+        //GameController gm = Object.FindAnyObjectByType<GameController>();
         //if (gm != null)
         //{
         //    gm.GameOver();
