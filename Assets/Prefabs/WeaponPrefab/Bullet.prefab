@@ -178,3 +178,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323d516e7fed3c041b0f9fff4106f0f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  damage: 10
+  isEnemyBullet: 0
+  showDebug: 0

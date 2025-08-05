@@ -12,6 +12,9 @@ public class PlayerMovement : MonoBehaviour
     private bool playingFootsteps = false; // Flag to check if footsteps sound is playing
     public float footstepSpeed = 0.5f; // Speed at which footsteps sound plays
 
+    public Vector2 MoveInput => moveInput;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -83,4 +86,10 @@ public class PlayerMovement : MonoBehaviour
     {
         SoundEffectManager.Play("Footstep", true); // Play the footstep sound effect
     }
+
+    public Vector2 GetVelocity()
+    {
+        return rb != null ? rb.linearVelocity : Vector2.zero;
+    }
+
 }
