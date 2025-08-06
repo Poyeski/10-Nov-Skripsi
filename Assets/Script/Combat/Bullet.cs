@@ -46,29 +46,29 @@ public class Bullet : MonoBehaviour
         {
             if (showDebug) Debug.Log("Bullet enemy mengenai player!");
             PlayerAimWeapon player = collision.GetComponent<PlayerAimWeapon>();
-            //if (player != null)
-            //{
-            //    player.TakeDamage(damage);
-            //    // PERBAIKAN: Kurangi Debug.Log
-            //    if (showDebug) Debug.Log($"Damage {damage} diberikan ke player. Health sekarang: {player.CurrentHealth}");
-            //    Destroy(gameObject);
-            //}
-            //else
-            //{
-            //    // PERBAIKAN: Gunakan LogWarning bukan LogError
-            //    Debug.LogWarning("PlayerController tidak ditemukan pada objek dengan tag Player!");
-            //}
+            if (player != null)
+            {
+                player.TakeDamage(damage);
+                // PERBAIKAN: Kurangi Debug.Log
+                if (showDebug) Debug.Log($"Damage {damage} diberikan ke player. Health sekarang: {player.CurrentHealth}");
+                Destroy(gameObject);
+            }
+            else
+            {
+                // PERBAIKAN: Gunakan LogWarning bukan LogError
+                Debug.LogWarning("PlayerController tidak ditemukan pada objek dengan tag Player!");
+            }
         }
-        //else if (!isEnemyBullet && collision.CompareTag("Enemy"))
-        //{
-        //    if (showDebug) Debug.Log("Bullet player mengenai enemy!");
-        //    EnemyController enemy = collision.GetComponent<EnemyController>();
-        //    if (enemy != null)
-        //    {
-        //        enemy.TakeDamage(damage);
-        //        Destroy(gameObject);
-        //    }
-        //}
+        else if (!isEnemyBullet && collision.CompareTag("Enemy"))
+        {
+            if (showDebug) Debug.Log("Bullet player mengenai enemy!");
+            EnemyController enemy = collision.GetComponent<EnemyController>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(damage);
+                Destroy(gameObject);
+            }
+        }
         else if (collision.CompareTag("Wall"))
         {
             Destroy(gameObject);
