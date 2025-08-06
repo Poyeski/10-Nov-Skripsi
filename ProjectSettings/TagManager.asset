@@ -7,11 +7,12 @@ TagManager:
   - Item
   - Enemy
   - Wall
+  - Obstacle
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Obstacle
   - Water
   - UI
   - 

@@ -80,16 +80,17 @@ public class EnemyController : MonoBehaviour
             Debug.Log("Animator ditemukan pada " + gameObject.name);
         }
 
-       
+
 
         if (gunTransform == null)
-            gunTransform = transform.Find("Visual/Gun");
+            gunTransform = transform.Find("Aim/Visual/Gun");
 
         if (gunEndPoint == null)
-            gunEndPoint = transform.Find("Visual/GunEndPosition");
+            gunEndPoint = transform.Find("Aim/Visual/GunEndPosition");
 
         if (gunTransform != null && gunSpriteRenderer == null)
             gunSpriteRenderer = gunTransform.GetComponent<SpriteRenderer>();
+
 
 
     }
@@ -170,8 +171,8 @@ public class EnemyController : MonoBehaviour
         {
             animator.SetBool("isMoving", isMoving);
             animator.SetBool("isInRange", isInRange);
-            animator.SetFloat("moveX", direction.x);
-            animator.SetFloat("moveY", direction.y);
+            animator.SetFloat("InputX", direction.x); //seblmnya MoveX
+            animator.SetFloat("InputY", direction.y); //seblmnya MoveY
 
             // PERBAIKAN: Batasi debug message per frame
             if (showDebug && Time.frameCount % 30 == 0) // Hanya log setiap 30 frame
@@ -183,7 +184,7 @@ public class EnemyController : MonoBehaviour
 
         if (animator != null)
         {
-            animator.SetBool("isWalking", isMoving);
+            animator.SetBool("IsWalking", isMoving);
 
             if (isMoving)
             {
@@ -230,6 +231,8 @@ public class EnemyController : MonoBehaviour
 
     void RangedAttack()
     {
+        Debug.Log("Enemy menembak!");
+
         if (bulletPrefab == null || firePoint == null) return;
 
         nextAttackTime = Time.time + rangedRate;
@@ -254,7 +257,7 @@ public class EnemyController : MonoBehaviour
 
         Destroy(bullet, 3f);
 
-
+        Debug.Log("Enemy menembak!");
     }
 
     public void TakeDamage(float damage)
