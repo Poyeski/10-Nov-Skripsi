@@ -68,6 +68,14 @@ public class Bullet : MonoBehaviour
                 enemy.TakeDamage(damage);
                 Destroy(gameObject);
             }
+
+            // Untuk NewEnemyController
+            NewEnemyController newEnemy = collision.GetComponent<NewEnemyController>();
+            if (newEnemy != null)
+            {
+                newEnemy.TakeDamage(damage);
+                Destroy(gameObject);
+            }
         }
         else if (collision.CompareTag("Wall"))
         {

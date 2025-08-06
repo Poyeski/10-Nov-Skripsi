@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class NewEnemyController : MonoBehaviour
 {
@@ -21,6 +22,10 @@ public class NewEnemyController : MonoBehaviour
 
     [Header("Boundaries")]
     [SerializeField] private GameObject mapBound; // Parent of T1, F1 (BoxCollider2D trigger)
+    private BoxCollider2D currentArea;
+
+    [Header("Obstacle Detection")]
+    public LayerMask obstacleLayer;
 
     private Rigidbody2D rb;
     private float fireCooldown;
@@ -29,9 +34,16 @@ public class NewEnemyController : MonoBehaviour
     public enum WeaponType { Rifle, SMG, Shotgun }
     public WeaponType weaponType;
 
+    private SpriteRenderer spriteRenderer;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.gravityScale = 0f;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>(); // Ambil child renderer
+
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
 
         if (gunTransform == null)
@@ -44,6 +56,21 @@ public class NewEnemyController : MonoBehaviour
             animator = GetComponent<Animator>();
 
         fireCooldown = 0f;
+
+        // Deteksi area tempat musuh spawn (T1 atau F1)
+        if (mapBound != null)
+        {
+            foreach (BoxCollider2D area in mapBound.GetComponentsInChildren<BoxCollider2D>())
+            {
+                if (area.OverlapPoint(transform.position))
+                {
+                    currentArea = area;
+                    if (showDebug)
+                        Debug.Log("Enemy spawn di area: " + area.gameObject.name);
+                    break;
+                }
+            }
+        }
     }
 
     void Update()
@@ -51,15 +78,15 @@ public class NewEnemyController : MonoBehaviour
         if (player == null || health <= 0) return;
 
         Vector2 direction = (player.position - transform.position).normalized;
-
-        // Cek apakah gerakan akan menabrak tembok (Obstacle Layer)
         Vector2 nextPos = (Vector2)transform.position + direction * moveSpeed * Time.deltaTime;
-        if (!CanMoveToPosition(nextPos))
-            return;
 
-        // Cek batas Map
-        if (!IsInsideMapBound(nextPos))
+        // Jika tidak bisa jalan (karena obstacle atau keluar area), matikan animasi jalan
+        if (!CanMoveToPosition(nextPos) || !IsInsideMapBound(nextPos))
+        {
+            if (animator != null)
+                animator.SetBool("IsWalking", false);
             return;
+        }
 
         // Movement
         rb.MovePosition(nextPos);
@@ -95,8 +122,7 @@ public class NewEnemyController : MonoBehaviour
 
     bool CanMoveToPosition(Vector2 targetPos)
     {
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, targetPos - (Vector2)transform.position, 0.5f, LayerMask.GetMask("Obstacle"));
-
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, targetPos - (Vector2)transform.position, 0.5f, obstacleLayer);
         if (hit.collider != null)
         {
             if (showDebug)
@@ -105,7 +131,6 @@ public class NewEnemyController : MonoBehaviour
         }
         return true;
     }
-
 
     void ShootAtPlayer()
     {
@@ -147,21 +172,28 @@ public class NewEnemyController : MonoBehaviour
         if (healthBarFill != null)
             healthBarFill.fillAmount = health / 50f;
 
+        StartCoroutine(FlashRed());
+
         if (health <= 0)
         {
             Destroy(gameObject);
         }
     }
 
+    IEnumerator FlashRed()
+    {
+        if (spriteRenderer != null)
+        {
+            Color originalColor = spriteRenderer.color;
+            spriteRenderer.color = Color.red;
+            yield return new WaitForSeconds(0.1f);
+            spriteRenderer.color = originalColor;
+        }
+    }
+
     bool IsInsideMapBound(Vector2 pos)
     {
-        if (mapBound == null) return true;
-
-        foreach (BoxCollider2D area in mapBound.GetComponentsInChildren<BoxCollider2D>())
-        {
-            if (area.OverlapPoint(pos))
-                return true;
-        }
-        return false;
+        if (currentArea == null) return true;
+        return currentArea.OverlapPoint(pos);
     }
 }

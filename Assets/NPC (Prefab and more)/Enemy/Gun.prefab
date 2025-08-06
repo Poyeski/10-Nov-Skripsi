@@ -26,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3118559850283101211}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.5013556, w: 0.86524135}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7502948, w: 0.6611035}
   m_LocalPosition: {x: -0.0081, y: 0.026, z: 0}
   m_LocalScale: {x: 0.11548701, y: 0.11901872, z: 1}
   m_ConstrainProportionsScale: 0
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_Sprite: {fileID: 4319395737909131107, guid: d019ad5d332ca264abcab637d8197c40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
-  m_FlipY: 0
+  m_FlipY: 1
   m_DrawMode: 0
   m_Size: {x: 4.5, y: 2.625}
   m_AdaptiveModeThreshold: 0.5
