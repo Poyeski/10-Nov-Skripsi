@@ -1,10 +1,12 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+    [Header("Spawner Settings")]
     public GameObject enemyPrefab;
     public Transform spawnPoint;
     public float spawnInterval = 5f;
+    public int maxEnemyCount = 1; // ⬅️ Jumlah maksimum enemy aktif di scene
 
     private float timer;
 
@@ -14,7 +16,11 @@ public class EnemySpawner : MonoBehaviour
 
         if (timer >= spawnInterval)
         {
-            SpawnEnemy();
+            if (CountActiveEnemies() < maxEnemyCount)
+            {
+                SpawnEnemy();
+            }
+
             timer = 0f;
         }
     }
@@ -25,5 +31,10 @@ public class EnemySpawner : MonoBehaviour
         {
             Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
         }
+    }
+
+    int CountActiveEnemies()
+    {
+        return GameObject.FindGameObjectsWithTag("Enemy").Length;
     }
 }

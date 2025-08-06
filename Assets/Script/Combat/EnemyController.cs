@@ -22,6 +22,10 @@ public class EnemyController : MonoBehaviour
 
     [Header("Animation")]
     public float attackAnimationDuration = 0.5f; // Durasi animasi attack
+    private Vector2 lastMoveInput = Vector2.down; // default ke bawah
+    private Vector2 lastDirection = Vector2.down;
+
+
 
     [Header("Debug")]
     public bool showDebug = false;
@@ -34,6 +38,12 @@ public class EnemyController : MonoBehaviour
     private Animator animator;
     private bool isDead = false;
     private bool isAttacking = false;
+
+    [Header("Weapon Visual")]
+    public Transform gunTransform;
+    public Transform gunEndPoint;
+    public SpriteRenderer gunSpriteRenderer;
+
 
     void Start()
     {
@@ -69,6 +79,19 @@ public class EnemyController : MonoBehaviour
         {
             Debug.Log("Animator ditemukan pada " + gameObject.name);
         }
+
+       
+
+        if (gunTransform == null)
+            gunTransform = transform.Find("Visual/Gun");
+
+        if (gunEndPoint == null)
+            gunEndPoint = transform.Find("Visual/GunEndPosition");
+
+        if (gunTransform != null && gunSpriteRenderer == null)
+            gunSpriteRenderer = gunTransform.GetComponent<SpriteRenderer>();
+
+
     }
 
     void Update()
@@ -157,6 +180,35 @@ public class EnemyController : MonoBehaviour
                           $"MoveX: {direction.x:F2}, MoveY: {direction.y:F2}, isAttacking: {isAttacking}");
             }
         }
+
+        if (animator != null)
+        {
+            animator.SetBool("isWalking", isMoving);
+
+            if (isMoving)
+            {
+                animator.SetFloat("InputX", direction.x);
+                animator.SetFloat("InputY", direction.y);
+
+                lastMoveInput = direction;
+            }
+
+            animator.SetFloat("LastInputX", lastMoveInput.x);
+            animator.SetFloat("LastInputY", lastMoveInput.y);
+        }
+
+        // --- Rotasi senjata musuh menghadap ke player ---
+        if (gunTransform != null && player != null)
+        {
+            Vector3 dir = (player.position - gunTransform.position).normalized;
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            gunTransform.eulerAngles = new Vector3(0, 0, angle);
+
+            if (gunSpriteRenderer != null)
+                gunSpriteRenderer.flipY = (angle > 90 || angle < -90);
+        }
+
+
     }
 
     void MeleeAttack()
@@ -182,6 +234,7 @@ public class EnemyController : MonoBehaviour
 
         nextAttackTime = Time.time + rangedRate;
 
+        Vector2 spawnPos = gunEndPoint != null ? (Vector2)gunEndPoint.position : (Vector2)firePoint.position;
         Vector2 directionToPlayer = ((Vector2)player.position - (Vector2)firePoint.position).normalized;
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
 
@@ -200,6 +253,8 @@ public class EnemyController : MonoBehaviour
         }
 
         Destroy(bullet, 3f);
+
+
     }
 
     public void TakeDamage(float damage)
