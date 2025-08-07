@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static Item;
 
 public class PlayerAimWeapon : MonoBehaviour
 {
@@ -37,6 +38,11 @@ public class PlayerAimWeapon : MonoBehaviour
 
     public float CurrentHealth => currentHealth; // Properti publik untuk currentHealth
     public float MaxHealth => maxHealth; // Properti publik untuk maxHealth
+
+    // Code Baru Untuk Weapon Item
+    [SerializeField] private float fireRate = 1f;
+    [SerializeField] private float damage = 10f;
+    private float nextFireTime = 0f;
 
     private void Start()
     {
@@ -102,6 +108,12 @@ public class PlayerAimWeapon : MonoBehaviour
     {
         if (!context.performed) return;
 
+        // Code Baru Untuk Weapon Item
+        if (Time.time < nextFireTime) return; // Tambahan: cek cooldown
+
+        nextFireTime = Time.time + 1f / fireRate; // Tambahan: delay berdasarkan fireRate
+        //---------------------------------
+
         Vector3 mousePos = Mouse.current.position.ReadValue();
         Vector3 worldMouse = mainCamera.ScreenToWorldPoint(new Vector3(mousePos.x, mousePos.y, aimDepth));
 
@@ -130,6 +142,14 @@ public class PlayerAimWeapon : MonoBehaviour
             gunEndPointPosition = firePoint.position,
             shootPosition = worldMouse
         });
+
+        // Code Baru Untuk Weapon Item
+        Bullet bulletScript = bullet.GetComponent<Bullet>();
+        if (bulletScript != null)
+        {
+            bulletScript.damage = damage;
+        }
+
     }
     void UpdateHealthBar()
     {
@@ -181,6 +201,21 @@ public class PlayerAimWeapon : MonoBehaviour
 
         // Disable player
         gameObject.SetActive(false);
+    }
+
+    // Code Baru Untuk Weapon Item
+    public void EquipWeapon(Item item)
+    {
+        if (item.itemType != ItemType.Weapon) return;
+
+        // Ganti data senjata
+        bulletPrefab = item.bulletPrefabOverride != null ? item.bulletPrefabOverride : bulletPrefab;
+        bulletSpeed = 20f; // Default bisa kamu atur lebih detail
+        fireRate = item.weaponFireRate;
+        damage = item.weaponDamage;
+
+        // Ganti model gun (opsional) jika kamu ingin tampilan senjata berbeda
+        // TODO: instantiate gun model prefab here if needed
     }
 
 

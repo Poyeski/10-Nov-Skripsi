@@ -6,6 +6,23 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine.EventSystems; // Tambahan ini
 
+// Code Baru Untuk Weapon Item
+public enum WeaponType
+{
+    Pistol,
+    SMG,
+    LMG,
+    Sniper,
+    AssaultRifle,
+    BoltAction
+}
+// Code Baru Untuk Weapon Item
+public enum ItemType
+{
+    Consumable,
+    Weapon
+}
+
 public class Item : MonoBehaviour, IPointerClickHandler
 {
     public int ID; // Unique identifier for the item
@@ -92,6 +109,14 @@ public class Item : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    // Code Baru Untuk Weapon Item
+    public ItemType itemType;
+
+    [Header("Weapon Data (only if itemType == Weapon)")]
+    public WeaponType weaponType;
+    public float weaponDamage = 10f;
+    public float weaponFireRate = 1f;
+    public GameObject bulletPrefabOverride; // Bisa kosong, default bulletPrefab akan digunakan
 
 
 }
