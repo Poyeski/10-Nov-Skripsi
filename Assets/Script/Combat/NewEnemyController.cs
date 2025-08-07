@@ -12,7 +12,14 @@ public class NewEnemyController : MonoBehaviour
     public Image healthBarFill;
     public GameObject bulletPrefab;
     public float fireRate = 1f;
+    public float flashDuration = 0.1f; // durasi musuh berwarna merah saat terkena hit
+
     public bool showDebug = false;
+
+
+    [Header("Range Settings")]
+    public float detectionRange = 8f;
+    public float attackRange = 5f;
 
     [Header("Animator")]
     public Animator animator;
@@ -41,6 +48,7 @@ public class NewEnemyController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); // Ambil child renderer
 
@@ -77,14 +85,22 @@ public class NewEnemyController : MonoBehaviour
     {
         if (player == null || health <= 0) return;
 
+        float distanceToPlayer = Vector2.Distance(player.position, transform.position);
+
+        // Jika player di luar jarak deteksi, diam saja
+        if (distanceToPlayer > detectionRange)
+        {
+            animator.SetBool("IsWalking", false);
+            return;
+        }
+
         Vector2 direction = (player.position - transform.position).normalized;
         Vector2 nextPos = (Vector2)transform.position + direction * moveSpeed * Time.deltaTime;
 
-        // Jika tidak bisa jalan (karena obstacle atau keluar area), matikan animasi jalan
+        // Jika tidak bisa jalan, matikan animasi jalan
         if (!CanMoveToPosition(nextPos) || !IsInsideMapBound(nextPos))
         {
-            if (animator != null)
-                animator.SetBool("IsWalking", false);
+            animator.SetBool("IsWalking", false);
             return;
         }
 
@@ -111,14 +127,18 @@ public class NewEnemyController : MonoBehaviour
                 gunSprite.flipY = (angle > 90 || angle < -90);
         }
 
-        // Shooting
-        fireCooldown -= Time.deltaTime;
-        if (fireCooldown <= 0f)
+        // Shooting hanya jika dalam jarak attackRange
+        if (distanceToPlayer <= attackRange)
         {
-            ShootAtPlayer();
-            fireCooldown = 1f / fireRate;
+            fireCooldown -= Time.deltaTime;
+            if (fireCooldown <= 0f)
+            {
+                ShootAtPlayer();
+                fireCooldown = 1f / fireRate;
+            }
         }
     }
+
 
     bool CanMoveToPosition(Vector2 targetPos)
     {
@@ -136,13 +156,18 @@ public class NewEnemyController : MonoBehaviour
     {
         if (bulletPrefab == null || gunEndPoint == null) return;
 
-        GameObject bullet = Instantiate(bulletPrefab, gunEndPoint.position, Quaternion.identity);
         Vector2 shootDir = (player.position - gunEndPoint.position).normalized;
+
+        // Buat rotasi peluru sesuai arah tembakan
+        float angle = Mathf.Atan2(shootDir.y, shootDir.x) * Mathf.Rad2Deg;
+        Quaternion bulletRotation = Quaternion.Euler(0f, 0f, angle);
+
+        GameObject bullet = Instantiate(bulletPrefab, gunEndPoint.position, bulletRotation);
 
         Rigidbody2D rbBullet = bullet.GetComponent<Rigidbody2D>();
         if (rbBullet != null)
         {
-            rbBullet.linearVelocity = shootDir * 10f;
+            rbBullet.linearVelocity = shootDir * 10f; // Atau linearVelocity
         }
 
         Bullet bulletScript = bullet.GetComponent<Bullet>();
@@ -154,6 +179,7 @@ public class NewEnemyController : MonoBehaviour
 
         Destroy(bullet, 3f);
     }
+
 
     float GetWeaponDamage()
     {
@@ -186,14 +212,29 @@ public class NewEnemyController : MonoBehaviour
         {
             Color originalColor = spriteRenderer.color;
             spriteRenderer.color = Color.red;
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(flashDuration);
             spriteRenderer.color = originalColor;
         }
     }
+
 
     bool IsInsideMapBound(Vector2 pos)
     {
         if (currentArea == null) return true;
         return currentArea.OverlapPoint(pos);
     }
+
+    void OnDrawGizmosSelected()
+    {
+#if UNITY_EDITOR
+        // Warna kuning = area deteksi
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
+
+        // Warna merah = area serang
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
+#endif
+    }
+
 }
