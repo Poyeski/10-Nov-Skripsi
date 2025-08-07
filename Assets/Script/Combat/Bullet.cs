@@ -62,21 +62,34 @@ public class Bullet : MonoBehaviour
         else if (!isEnemyBullet && collision.CompareTag("Enemy"))
         {
             if (showDebug) Debug.Log("Bullet player mengenai enemy!");
+
+            // Tambahan:
+            New2EnemyController new2Enemy = collision.GetComponent<New2EnemyController>();
+            if (new2Enemy != null)
+            {
+                new2Enemy.TakeDamage(damage);
+                Destroy(gameObject);
+                return;
+            }
+
+            // Jika pakai NewEnemyController
+            NewEnemyController newEnemy = collision.GetComponent<NewEnemyController>();
+            if (newEnemy != null)
+            {
+                newEnemy.TakeDamage(damage);
+                Destroy(gameObject);
+                return;
+            }
+
+            // Jika pakai EnemyController lama
             EnemyController enemy = collision.GetComponent<EnemyController>();
             if (enemy != null)
             {
                 enemy.TakeDamage(damage);
                 Destroy(gameObject);
             }
-
-            // Untuk NewEnemyController
-            NewEnemyController newEnemy = collision.GetComponent<NewEnemyController>();
-            if (newEnemy != null)
-            {
-                newEnemy.TakeDamage(damage);
-                Destroy(gameObject);
-            }
         }
+
         else if (collision.CompareTag("Wall"))
         {
             Destroy(gameObject);

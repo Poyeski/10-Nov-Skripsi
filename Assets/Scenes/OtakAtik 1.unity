@@ -2074,7 +2074,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 933742934}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.99996215
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -18845,7 +18845,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000019420766}
+  m_AnchoredPosition: {x: 0, y: 0.00008359692}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &806365886
@@ -24119,7 +24119,7 @@ GameObject:
   - component: {fileID: 1537845145}
   - component: {fileID: 1537845144}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: Enemy_test
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24342,6 +24342,7 @@ MonoBehaviour:
   healthBarFill: {fileID: 409404660}
   bulletPrefab: {fileID: 7143012134198428835, guid: ed38be0b9cb76d849a6186cb3b9f2171, type: 3}
   fireRate: 1
+  flashDuration: 0.1
   showDebug: 1
   detectionRange: 8
   attackRange: 5
@@ -26458,7 +26459,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 649197294}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.9999752
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -29667,7 +29668,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000017714008, y: 0}
+  m_AnchoredPosition: {x: 0.00021178689, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2131917999
@@ -29905,7 +29906,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 553653980110261505, guid: 3289a53a94a926146b55888134ad4c5b, type: 3}
       propertyPath: m_Name
-      value: Enemy (1)
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2765887683868125271, guid: 3289a53a94a926146b55888134ad4c5b, type: 3}
+      propertyPath: m_Name
+      value: 'HealthBarBackground '
       objectReference: {fileID: 0}
     - target: {fileID: 3721463229871087189, guid: 3289a53a94a926146b55888134ad4c5b, type: 3}
       propertyPath: m_Pivot.x
