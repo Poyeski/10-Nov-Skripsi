@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: Icon
       value: 
-      objectReference: {fileID: 21300000, guid: d019ad5d332ca264abcab637d8197c40, type: 3}
+      objectReference: {fileID: 4319395737909131107, guid: d019ad5d332ca264abcab637d8197c40, type: 3}
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: Name
       value: 'Pistol '
@@ -25,21 +25,53 @@ PrefabInstance:
       value: Ini Pistol
       objectReference: {fileID: 0}
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: weaponVisualPrefab
+      value: 
+      objectReference: {fileID: 2581007364227509936, guid: 08849e78ff8f3c444afc74d5636a2a6d, type: 3}
+    - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: bulletPrefabOverride
       value: 
       objectReference: {fileID: 551027329807261988, guid: 807e7102547c4b646957f5ef16c08d70, type: 3}
     - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_Size.x
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_Size.y
+      value: 2.625
+      objectReference: {fileID: 0}
+    - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: d019ad5d332ca264abcab637d8197c40, type: 3}
+      objectReference: {fileID: 0}
+    - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_DrawMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_SortingLayer
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_SortingOrder
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_MaskInteraction
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4810286225597202332, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4810286225597202332, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: d019ad5d332ca264abcab637d8197c40, type: 3}
+      objectReference: {fileID: 4319395737909131107, guid: d019ad5d332ca264abcab637d8197c40, type: 3}
     - target: {fileID: 6355980101524673158, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_Name
       value: Pistol
@@ -75,6 +107,14 @@ PrefabInstance:
     - target: {fileID: 8358959278017806667, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_SizeDelta.y
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8358959278017806667, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8358959278017806667, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8358959278017806667, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_LocalPosition.x

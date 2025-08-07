@@ -49,10 +49,10 @@ public class Bullet : MonoBehaviour
             if (player != null)
             {
                 player.TakeDamage(damage);
-                // PERBAIKAN: Kurangi Debug.Log
-                if (showDebug) Debug.Log($"Damage {damage} diberikan ke player. Health sekarang: {player.CurrentHealth}");
+                if (showDebug) Debug.Log($"Damage {damage} diberikan ke player. Health sekarang: {player.GetCurrentHealth()}");
                 Destroy(gameObject);
             }
+
             else
             {
                 // PERBAIKAN: Gunakan LogWarning bukan LogError

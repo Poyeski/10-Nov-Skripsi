@@ -49,6 +49,13 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    //code baru untuk weapon
+    public bool IsMoving()
+    {
+        return moveInput.sqrMagnitude > 0.01f;
+    }
+
+
     public void Move(InputAction.CallbackContext context)
     {
         

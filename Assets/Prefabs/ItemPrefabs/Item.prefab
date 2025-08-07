@@ -261,6 +261,12 @@ MonoBehaviour:
   quantity: 1
   Description: Ini potion hijau
   Icon: {fileID: -1051162504, guid: ced532be411c42c41827715cb5522b79, type: 3}
+  weaponVisualPrefab: {fileID: 0}
+  itemType: 1
+  weaponType: 0
+  weaponDamage: 10
+  weaponFireRate: 1
+  bulletPrefabOverride: {fileID: 0}
 --- !u!212 &2682363361178843927
 SpriteRenderer:
   m_ObjectHideFlags: 0

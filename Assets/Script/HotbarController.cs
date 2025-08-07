@@ -85,6 +85,23 @@ public class HotbarController : MonoBehaviour
             playerWeapon.EquipWeapon(item);
         }
 
+        if (slot.currentItem == null)
+        {
+            Debug.LogWarning($"[Hotbar] currentItem di slot {index} NULL. Jumlah anak di slot: {slot.transform.childCount}");
+            if (slot.transform.childCount > 0)
+            {
+                GameObject child = slot.transform.GetChild(0).gameObject;
+                Debug.Log($"Child pertama di slot {index}: {child.name}");
+                Item cobaItem = child.GetComponent<Item>();
+                if (cobaItem != null)
+                {
+                    Debug.Log($"Item ditemukan di child pertama! Assigning ke currentItem...");
+                    slot.currentItem = child;
+                }
+            }
+        }
+
+
         HighlightSlot(index);
     }
 
