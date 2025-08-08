@@ -90,7 +90,8 @@ public class Bullet : MonoBehaviour
             }
         }
 
-        else if (collision.CompareTag("Wall"))
+        else if (collision.CompareTag("Obstacle"))
+
         {
             Destroy(gameObject);
         }
@@ -106,3 +107,4 @@ public class Bullet : MonoBehaviour
 #endif
     }
 }
+
