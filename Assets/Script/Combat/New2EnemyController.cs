@@ -1,6 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System.Linq;
+using Unity.VisualScripting;
 
 public class New2EnemyController : MonoBehaviour
 {
@@ -21,8 +23,12 @@ public class New2EnemyController : MonoBehaviour
     [Header("Animator")]
     public Animator animator;
 
-    [Header("Player Target")]
-    private Transform player;
+    public enum TargetPriority { PlayerFirst, AllyFirst, Balance }
+
+    [Header("Target Settings")]
+    public TargetPriority targetPriority = TargetPriority.PlayerFirst;
+
+    private Transform currentTarget; // MULTI TARGET PRIORITY
 
     [Header("Boundaries")]
     [SerializeField] private GameObject mapBound;
@@ -57,7 +63,6 @@ public class New2EnemyController : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        player = GameObject.FindGameObjectWithTag("Player")?.transform;
 
         if (gunTransform == null)
             gunTransform = transform.Find("Gun");
@@ -77,8 +82,7 @@ public class New2EnemyController : MonoBehaviour
                 if (area.OverlapPoint(transform.position))
                 {
                     currentArea = area;
-                    if (showDebug)
-                        Debug.Log("Enemy spawn di area: " + area.gameObject.name);
+                    if (showDebug) Debug.Log("Enemy spawn di area: " + area.gameObject.name);
                     break;
                 }
             }
@@ -87,30 +91,31 @@ public class New2EnemyController : MonoBehaviour
 
     void Update()
     {
-        if (player == null || health <= 0) return;
+        if (health <= 0) return;
 
-        float distanceToPlayer = Vector2.Distance(player.position, transform.position);
+        FindTarget(); // MULTI TARGET PRIORITY
 
-        if (distanceToPlayer > detectionRange)
+        if (currentTarget == null)
         {
             animator.SetBool("IsWalking", false);
             return;
         }
 
-        Vector2 direction = (player.position - transform.position).normalized;
+        float distanceToTarget = Vector2.Distance(currentTarget.position, transform.position);
+        Vector2 direction = (currentTarget.position - transform.position).normalized;
         Vector2 nextPos = (Vector2)transform.position + direction * moveSpeed * Time.deltaTime;
 
-        // Movement behavior based on range preference
-        if (preferCloseRange && distanceToPlayer > attackRange * 0.6f)
+        // Movement preference
+        if (preferCloseRange && distanceToTarget > attackRange * 0.6f)
         {
             TryMoveTo(direction, nextPos);
         }
-        else if (preferMidRange && (distanceToPlayer < attackRange * 0.5f || distanceToPlayer > attackRange * 1.2f))
+        else if (preferMidRange && (distanceToTarget < attackRange * 0.5f || distanceToTarget > attackRange * 1.2f))
         {
-            Vector2 preferredDir = distanceToPlayer < attackRange ? -direction : direction;
+            Vector2 preferredDir = distanceToTarget < attackRange ? -direction : direction;
             TryMoveTo(preferredDir, (Vector2)transform.position + preferredDir * moveSpeed * Time.deltaTime);
         }
-        else if (preferLongRange && distanceToPlayer < attackRange * 0.8f)
+        else if (preferLongRange && distanceToTarget < attackRange * 0.8f)
         {
             TryMoveTo(-direction, (Vector2)transform.position - direction * moveSpeed * Time.deltaTime);
         }
@@ -122,7 +127,7 @@ public class New2EnemyController : MonoBehaviour
         // Gun Rotation
         if (gunTransform != null)
         {
-            Vector2 aimDir = (player.position - gunTransform.position).normalized;
+            Vector2 aimDir = (currentTarget.position - gunTransform.position).normalized;
             float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
             gunTransform.rotation = Quaternion.Euler(0, 0, angle);
 
@@ -131,27 +136,132 @@ public class New2EnemyController : MonoBehaviour
                 gunSprite.flipY = (angle > 90 || angle < -90);
         }
 
-        if (distanceToPlayer <= attackRange)
+        // Shooting
+        float effectiveAttackRange = attackRange * 1.25f;
+        // Tembak jika dalam jarak dan tidak terhalang obstacle
+        if (distanceToTarget <= effectiveAttackRange)
         {
-            fireCooldown -= Time.deltaTime;
-            if (fireCooldown <= 0f)
+            if (IsLineOfSightClear(currentTarget))
             {
-                if (!mustStopToShoot || (mustStopToShoot && animator.GetBool("IsWalking") == false))
+                fireCooldown -= Time.deltaTime;
+                if (fireCooldown <= 0f)
                 {
-                    StartCoroutine(BurstFire());
-                    fireCooldown = burstCooldown;
+                    if (!mustStopToShoot || (mustStopToShoot && animator.GetBool("IsWalking") == false))
+                    {
+                        StartCoroutine(BurstFire());
+                        fireCooldown = burstCooldown;
+                    }
                 }
             }
+            else
+            {
+                MoveToUnblockView(currentTarget); // 🔁 Workaround pathfinding
+            }
+        }
+
+    }
+
+    void FindTarget()
+    {
+        Transform player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        GameObject[] allies = GameObject.FindGameObjectsWithTag("Ally");
+
+        Transform closestAlly = allies
+            .Select(a => a.transform)
+            .Where(a => currentArea != null && currentArea.OverlapPoint(a.position)) // ⛔ Hanya dalam area
+            .OrderBy(t => Vector2.Distance(transform.position, t.position))
+            .FirstOrDefault();
+
+        bool playerInArea = player != null && currentArea != null && currentArea.OverlapPoint(player.position);
+        float playerDist = player != null && playerInArea ? Vector2.Distance(transform.position, player.position) : Mathf.Infinity;
+        float allyDist = closestAlly != null ? Vector2.Distance(transform.position, closestAlly.position) : Mathf.Infinity;
+
+        switch (targetPriority)
+        {
+            case TargetPriority.PlayerFirst:
+                if (player != null && playerDist <= detectionRange)
+                    currentTarget = player;
+                else if (closestAlly != null && allyDist <= detectionRange)
+                    currentTarget = closestAlly;
+                else
+                    currentTarget = null;
+                break;
+
+            case TargetPriority.AllyFirst:
+                if (closestAlly != null && allyDist <= detectionRange)
+                    currentTarget = closestAlly;
+                else if (player != null && playerDist <= detectionRange)
+                    currentTarget = player;
+                else
+                    currentTarget = null;
+                break;
+
+            case TargetPriority.Balance:
+                if (playerDist <= detectionRange || allyDist <= detectionRange)
+                {
+                    currentTarget = playerDist <= allyDist ? player : closestAlly;
+                }
+                else
+                {
+                    currentTarget = null;
+                }
+                break;
         }
     }
+
 
     IEnumerator BurstFire()
     {
         for (int i = 0; i < bulletsPerBurst; i++)
         {
-            ShootAtPlayer();
+            ShootAtTarget(); // MULTI TARGET PRIORITY
             yield return new WaitForSeconds(1f / fireRate);
         }
+    }
+
+    void ShootAtTarget() // MULTI TARGET PRIORITY
+    {
+        if (bulletPrefab == null || gunEndPoint == null || currentTarget == null) return;
+
+        Vector2 shootDir = (currentTarget.position - gunEndPoint.position).normalized;
+        float angle = Mathf.Atan2(shootDir.y, shootDir.x) * Mathf.Rad2Deg;
+        float spread = Random.Range(-spreadAngle, spreadAngle);
+        Quaternion bulletRotation = Quaternion.Euler(0f, 0f, angle + spread);
+
+        GameObject bullet = Instantiate(bulletPrefab, gunEndPoint.position, bulletRotation);
+        Rigidbody2D rbBullet = bullet.GetComponent<Rigidbody2D>();
+        if (rbBullet != null)
+            rbBullet.linearVelocity = bullet.transform.right * 10f;
+
+        Bullet bulletScript = bullet.GetComponent<Bullet>();
+        if (bulletScript != null)
+        {
+            bulletScript.isEnemyBullet = true;
+
+            float baseDamage = GetWeaponDamage();
+            if (reduceDamageByDistance)
+            {
+                float distance = Vector2.Distance(currentTarget.position, transform.position);
+                baseDamage *= Mathf.Clamp01(1f - (distance / attackRange));
+            }
+
+            bulletScript.damage = baseDamage;
+        }
+
+        Destroy(bullet, 3f);
+    }
+
+    float GetWeaponDamage()
+    {
+        return weaponType switch
+        {
+            WeaponType.Sniper => 40f,
+            WeaponType.SMG => 6f,
+            WeaponType.LMG => 8f,
+            WeaponType.BoltAction => 15f,
+            WeaponType.AssaultRifle => 10f,
+            _ => 10f
+        };
     }
 
     void TryMoveTo(Vector2 dir, Vector2 nextPos)
@@ -182,51 +292,6 @@ public class New2EnemyController : MonoBehaviour
         return true;
     }
 
-    void ShootAtPlayer()
-    {
-        if (bulletPrefab == null || gunEndPoint == null) return;
-
-        Vector2 shootDir = (player.position - gunEndPoint.position).normalized;
-        float angle = Mathf.Atan2(shootDir.y, shootDir.x) * Mathf.Rad2Deg;
-        float spread = Random.Range(-spreadAngle, spreadAngle);
-        Quaternion bulletRotation = Quaternion.Euler(0f, 0f, angle + spread);
-
-        GameObject bullet = Instantiate(bulletPrefab, gunEndPoint.position, bulletRotation);
-        Rigidbody2D rbBullet = bullet.GetComponent<Rigidbody2D>();
-        if (rbBullet != null)
-            rbBullet.linearVelocity = bullet.transform.right * 10f;
-
-        Bullet bulletScript = bullet.GetComponent<Bullet>();
-        if (bulletScript != null)
-        {
-            bulletScript.isEnemyBullet = true;
-
-            float baseDamage = GetWeaponDamage();
-            if (reduceDamageByDistance)
-            {
-                float distance = Vector2.Distance(player.position, transform.position);
-                baseDamage *= Mathf.Clamp01(1f - (distance / attackRange));
-            }
-
-            bulletScript.damage = baseDamage;
-        }
-
-        Destroy(bullet, 3f);
-    }
-
-    float GetWeaponDamage()
-    {
-        switch (weaponType)
-        {
-            case WeaponType.Sniper: return 40f;
-            case WeaponType.SMG: return 6f;
-            case WeaponType.LMG: return 8f;
-            case WeaponType.BoltAction: return 15f;
-            case WeaponType.AssaultRifle: return 10f;
-            default: return 10f;
-        }
-    }
-
     public void TakeDamage(float damage)
     {
         health -= damage;
@@ -255,6 +320,49 @@ public class New2EnemyController : MonoBehaviour
         if (currentArea == null) return true;
         return currentArea.OverlapPoint(pos);
     }
+
+
+    bool IsLineOfSightClear(Transform target)
+    {
+        if (target == null) return false;
+
+        Vector2 dir = (target.position - transform.position).normalized;
+        float dist = Vector2.Distance(transform.position, target.position);
+
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, dist, obstacleLayer);
+        return hit.collider == null;
+    }
+
+    void MoveToUnblockView(Transform target)
+    {
+        Vector2[] directions = { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
+
+        foreach (Vector2 dir in directions)
+        {
+            Vector2 candidatePos = (Vector2)transform.position + dir * moveSpeed * Time.deltaTime;
+
+            if (IsInsideMapBound(candidatePos) && CanMoveToPosition(candidatePos))
+            {
+                Vector2 direction = (target.position - (Vector3)candidatePos).normalized;
+                float dist = Vector2.Distance(candidatePos, target.position);
+
+                if (!Physics2D.Raycast(candidatePos, direction, dist, obstacleLayer))
+                {
+                    rb.MovePosition(candidatePos);
+                    animator.SetBool("IsWalking", true);
+                    animator.SetFloat("InputX", dir.x);
+                    animator.SetFloat("InputY", dir.y);
+                    lastMoveDir = dir;
+                    animator.SetFloat("LastInputX", lastMoveDir.x);
+                    animator.SetFloat("LastInputY", lastMoveDir.y);
+                    return;
+                }
+            }
+        }
+
+        animator.SetBool("IsWalking", false);
+    }
+
 
     void OnDrawGizmosSelected()
     {

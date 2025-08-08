@@ -37,12 +37,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2017742231204284550, guid: d4c1aac9010f534478abb071ef33d209, type: 3}
+      propertyPath: attackRange
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2017742231204284550, guid: d4c1aac9010f534478abb071ef33d209, type: 3}
       propertyPath: spreadAngle
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2017742231204284550, guid: d4c1aac9010f534478abb071ef33d209, type: 3}
       propertyPath: burstCooldown
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2017742231204284550, guid: d4c1aac9010f534478abb071ef33d209, type: 3}
+      propertyPath: detectionRange
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2017742231204284550, guid: d4c1aac9010f534478abb071ef33d209, type: 3}
       propertyPath: bulletsPerBurst

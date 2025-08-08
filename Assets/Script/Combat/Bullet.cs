@@ -59,6 +59,19 @@ public class Bullet : MonoBehaviour
                 Debug.LogWarning("PlayerController tidak ditemukan pada objek dengan tag Player!");
             }
         }
+        else if (isEnemyBullet && collision.CompareTag("Ally"))
+        {
+            if (showDebug) Debug.Log("Bullet enemy mengenai ally!");
+
+            AllyController ally = collision.GetComponent<AllyController>();
+            if (ally != null)
+            {
+                ally.TakeDamage(damage);
+                if (showDebug) Debug.Log($"Damage {damage} diberikan ke ally. Health sekarang: {ally.health}");
+                Destroy(gameObject);
+            }
+        }
+
         else if (!isEnemyBullet && collision.CompareTag("Enemy"))
         {
             if (showDebug) Debug.Log("Bullet player mengenai enemy!");
