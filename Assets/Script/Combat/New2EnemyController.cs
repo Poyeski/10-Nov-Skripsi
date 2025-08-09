@@ -55,6 +55,10 @@ public class New2EnemyController : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
 
+    [Header("Damage Flash Settings")]
+    public float flashDuration = 0.1f; // durasi warna merah
+    private Color originalColor;       // simpan warna asli
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -62,6 +66,8 @@ public class New2EnemyController : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (spriteRenderer != null)
+            originalColor = spriteRenderer.color; // simpan warna asli
 
         gunTransform ??= transform.Find("Gun");
         gunEndPoint ??= transform.Find("Gun/GunEndPointPosition");
@@ -275,25 +281,35 @@ public class New2EnemyController : MonoBehaviour
         return hit.collider == null;
     }
 
+    //public void TakeDamage(float damage)
+    //{
+    //    health -= damage;
+    //    if (healthBarFill != null)
+    //        healthBarFill.fillAmount = health / 50f;
+
+    //    StartCoroutine(FlashRed());
+
+    //    if (health <= 0) Destroy(gameObject);
+    //}
+
     public void TakeDamage(float damage)
     {
         health -= damage;
-        if (healthBarFill != null)
-            healthBarFill.fillAmount = health / 50f;
-
-        StartCoroutine(FlashRed());
-
-        if (health <= 0) Destroy(gameObject);
+        if (health <= 0)
+        {
+            QuestEvents.EnemyDefeated(gameObject.name);
+            Destroy(gameObject);
+        }
     }
+
 
     IEnumerator FlashRed()
     {
         if (spriteRenderer != null)
         {
-            Color originalColor = spriteRenderer.color;
-            spriteRenderer.color = Color.red;
-            yield return new WaitForSeconds(0.1f);
-            spriteRenderer.color = originalColor;
+            spriteRenderer.color = Color.red; // ubah jadi merah
+            yield return new WaitForSeconds(flashDuration);
+            spriteRenderer.color = originalColor; // kembalikan warna asli
         }
     }
 
@@ -306,10 +322,10 @@ public class New2EnemyController : MonoBehaviour
         gunTransform.rotation = Quaternion.Euler(0, 0, angle);
 
         // Balik sprite jika perlu (untuk 2D top-down)
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.flipY = angle > 90f || angle < -90f;
-        }
+        SpriteRenderer gunSprite = gunTransform.GetComponent<SpriteRenderer>();
+        if (gunSprite != null)
+            gunSprite.flipY = angle > 90f || angle < -90f;
+
     }
 
 

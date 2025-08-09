@@ -11,6 +11,7 @@ TagManager:
   - Ally
   - Boss
   - VIP
+  - ShootableObject
   layers:
   - Default
   - TransparentFX

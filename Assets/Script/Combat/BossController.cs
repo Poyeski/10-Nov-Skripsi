@@ -296,17 +296,28 @@ public class BossController : MonoBehaviour
         return hit.collider == null;
     }
 
+    //public void TakeDamage(float damage)
+    //{
+    //    health -= damage;
+    //    if (healthBarFill != null)
+    //        healthBarFill.fillAmount = health / 100f;
+
+    //    StartCoroutine(FlashRed());
+
+    //    if (health <= 0)
+    //        Destroy(gameObject);
+    //}
+
     public void TakeDamage(float damage)
     {
         health -= damage;
-        if (healthBarFill != null)
-            healthBarFill.fillAmount = health / 100f;
-
-        StartCoroutine(FlashRed());
-
         if (health <= 0)
+        {
+            QuestEvents.BossDefeated(gameObject.name);
             Destroy(gameObject);
+        }
     }
+
 
     IEnumerator FlashRed()
     {

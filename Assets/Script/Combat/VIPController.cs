@@ -377,4 +377,10 @@ public class VIPController : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         spriteRenderer.color = originalColor;
     }
+
+    public void OnReachSafeZone()
+    {
+        QuestEvents.VIPSurvived();
+    }
+
 }
