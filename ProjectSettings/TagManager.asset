@@ -10,6 +10,7 @@ TagManager:
   - Obstacle
   - Ally
   - Boss
+  - VIP
   layers:
   - Default
   - TransparentFX

@@ -102,6 +102,26 @@ public class Bullet : MonoBehaviour
                 Destroy(gameObject);
             }
         }
+        else if (isEnemyBullet && collision.CompareTag("VIP"))
+        {
+            VIPController vip = collision.GetComponent<VIPController>();
+            if (vip != null)
+            {
+                //vip.TakeDamage(damage);
+                if (showDebug) Debug.Log($"Damage {damage} diberikan ke VIP.");
+                Destroy(gameObject);
+            }
+        }
+        else if (!isEnemyBullet && collision.CompareTag("Boss"))
+        {
+            BossController boss = collision.GetComponent<BossController>();
+            if (boss != null)
+            {
+                boss.TakeDamage(damage);
+                if (showDebug) Debug.Log($"Damage {damage} diberikan ke Boss.");
+                Destroy(gameObject);
+            }
+        }
 
         else if (collision.CompareTag("Obstacle"))
 

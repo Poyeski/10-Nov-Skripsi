@@ -1,5 +1,4 @@
-﻿// AllyController.cs (Versi Final, Rapi dan Modular)
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Linq;
@@ -23,6 +22,8 @@ public class AllyController : MonoBehaviour
     [Header("Follow Player")]
     public bool followPlayer = true;
     public Transform player;
+    [Tooltip("Jarak minimum Ally ke Player saat mengikuti")]
+    public float followMinDistance = 1.5f; // bisa diatur di inspector
 
     [Header("Enemy Search Mode")]
     public bool useBoundaryDetection = false;
@@ -51,7 +52,6 @@ public class AllyController : MonoBehaviour
     public enum TargetPriority { EnemyFirst, BossFirst, Balance }
     [Header("Targeting Priority")]
     public TargetPriority targetPriority = TargetPriority.EnemyFirst;
-
 
     [Header("Animator & Layers")]
     public Animator animator;
@@ -104,9 +104,7 @@ public class AllyController : MonoBehaviour
 
         float distance = Vector2.Distance(transform.position, currentTarget.position);
         Vector2 direction = (currentTarget.position - transform.position).normalized;
-        Vector2 nextPos = (Vector2)transform.position + direction * moveSpeed * Time.deltaTime;
 
-        // Prefer Range Handling
         HandlePreferredRangeMovement(distance, direction);
 
         float effectiveAttackRange = attackRange * 1.25f;
@@ -130,6 +128,15 @@ public class AllyController : MonoBehaviour
     void FollowPlayerMovement()
     {
         if (!followPlayer) return;
+
+        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+
+        // Jangan mendekat jika sudah dalam jarak minimum
+        if (distanceToPlayer <= followMinDistance)
+        {
+            animator.SetBool("IsWalking", false);
+            return;
+        }
 
         Vector2 dirToPlayer = (player.position - transform.position).normalized;
         Vector2 targetPos = (Vector2)transform.position + dirToPlayer * moveSpeed * Time.deltaTime;
@@ -202,7 +209,6 @@ public class AllyController : MonoBehaviour
                 break;
         }
     }
-
 
     IEnumerator BurstFire()
     {
