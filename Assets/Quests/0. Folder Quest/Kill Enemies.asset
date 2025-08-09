@@ -10,21 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
-  m_Name: New Quest
+  m_Name: Kill Enemies
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questID: a25e9dbe-0453-47d7-9e3a-1d77d6c9715a
-  questName: 
-  description: 
-  questImage: {fileID: 0}
+  questID: KillEnemiesa25e9dbe-0453-47d7-9e3a-1d77d6c9715a
+  questName: KillEnemies
+  description: Bunuh 5 tentara sekutu
+  questImage: {fileID: 4723107735738678597, guid: 5b720263bd0719c4290b97fc54b2a358, type: 3}
   objectives:
-  - objectiveID: 
-    description: 
-    type: 0
-    requiredAmount: 0
+  - objectiveID: 4
+    description: Bunuh 5 tentara sekutu
+    type: 1
+    requiredAmount: 5
     currentAmount: 0
   questRewards:
   - type: 0
-    rewardID: 0
-    amount: 0
+    rewardID: 3
+    amount: 2
   prerequisiteQuests: []
   isSecret: 0
