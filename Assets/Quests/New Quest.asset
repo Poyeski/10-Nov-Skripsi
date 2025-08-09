@@ -12,11 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: New Quest
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questID: 
+  questID: a25e9dbe-0453-47d7-9e3a-1d77d6c9715a
   questName: 
   description: 
   questImage: {fileID: 0}
-  objectives: []
-  questRewards: []
+  objectives:
+  - objectiveID: 
+    description: 
+    type: 3
+    requiredAmount: 0
+    currentAmount: 0
+  questRewards:
+  - type: 0
+    rewardID: 0
+    amount: 0
   prerequisiteQuests: []
   isSecret: 0
