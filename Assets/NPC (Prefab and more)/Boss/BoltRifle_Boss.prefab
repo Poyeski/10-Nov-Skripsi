@@ -12,9 +12,33 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1412676427495209550, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2888866203631708847, guid: 084657aed5087aa4eb0974992533a8f5, type: 3}
+    - target: {fileID: 1412676427495209550, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
+      propertyPath: m_SortingLayer
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2909146347062167046, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
       propertyPath: m_Name
       value: BoltRifle_Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338995266815416847, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.07729888
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338995266815416847, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.056333464
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338995266815416847, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.037
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338995266815416847, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.2913
       objectReference: {fileID: 0}
     - target: {fileID: 3891260734016866509, guid: dbef14e5dddd8d0418ef7e7dcb5383a8, type: 3}
       propertyPath: m_Pivot.x

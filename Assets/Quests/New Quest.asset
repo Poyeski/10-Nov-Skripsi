@@ -19,7 +19,7 @@ MonoBehaviour:
   objectives:
   - objectiveID: 
     description: 
-    type: 3
+    type: 0
     requiredAmount: 0
     currentAmount: 0
   questRewards:
