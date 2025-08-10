@@ -2,34 +2,38 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Quests/Quest")] //  
+ //  
+public enum CancelType
+{
+    Cancelled,
+    Bypassed
+}
+
+[CreateAssetMenu(menuName = "Quests/Quest")]
 public class Quest : ScriptableObject
 {
     public string questID;
     public string questName;
     public string description;
-    public Sprite questImage; // ← Tambahkan ini untuk gambar
+    public Sprite questImage;
 
-    public List<QuestObjective> objectives; // List of objectives for the quest
-    public List<QuestReward> questRewards; // List of rewards for completing the quest
+    public List<QuestObjective> objectives;
+    public List<QuestReward> questRewards;
+    public List<Quest> prerequisiteQuests;
 
-    public List<Quest> prerequisiteQuests; // ← Quest yang harus diselesaikan dulu sebelum bisa ambil quest ini
-
-    public bool isSecret; // Kalau true, tidak ditampilkan di quest log sampai di-trigger
+    public bool isSecret;
 
     [Header("Mutually Exclusive Quests")]
-    public List<Quest> mutuallyExclusiveQuests; // daftar quest yang harus dihapus jika quest ini selesai
+    public List<Quest> mutuallyExclusiveQuests;
+    public CancelType cancelType = CancelType.Cancelled; // 🔹 Tambahan
 
-
-    //Called when scriptable object is edited in the inspector
     private void OnValidate()
     {
         if (string.IsNullOrEmpty(questID))
         {
-            questID = questName + Guid.NewGuid().ToString(); // 
+            questID = questName + Guid.NewGuid().ToString();
         }
     }
-
 }
 
 [System.Serializable]

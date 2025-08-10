@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.IO;
 using NUnit.Framework;
 using System.Collections.Generic;// Required for List<T>
@@ -6,17 +6,19 @@ using System.Collections.Generic;// Required for List<T>
 [System.Serializable]
 public class SaveData
 {
-    public Vector3 playerPosition; // Player's position in the game world
-    public string mapBoundary; // Name of the map boundary the player is currently in
-    public List<InventorySaveData> inventorySaveData; // Data related to the player's inventory
-    public List<InventorySaveData> hotbarSaveData; // List to hold hotbar save data for multiple items
-    public List<ChestSaveData> chestSaveData; // List to hold chest save data for multiple chests
-    public List<QuestProgress> questProgressData; // List to hold quest progress data for multiple quests
-    public List<string> handinQuestIDs; // List of quest IDs that can be handed in
+    public Vector3 playerPosition;
+    public string mapBoundary;
+    public List<InventorySaveData> inventorySaveData;
+    public List<InventorySaveData> hotbarSaveData;
+    public List<ChestSaveData> chestSaveData;
+    public List<QuestProgress> questProgressData; // quest aktif
+    public List<QuestProgress> cancelledQuestData; // ⬅ quest yang dibatalkan/bypassed
+    public List<string> handinQuestIDs;
 
     // Tambahan untuk sistem karakter
-    public List<string> knownNPCNames = new(); // Nama-nama NPC yang pernah dikenali
+    public List<string> knownNPCNames = new();
 }
+
 
 [System.Serializable]
 public class ChestSaveData

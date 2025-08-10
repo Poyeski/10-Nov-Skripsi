@@ -10,6 +10,11 @@ public class QuestController : MonoBehaviour
 
     public List<string> handinQuestIDs = new(); // List to hold quest IDs that can be handed in
 
+    public List<QuestProgress> cancelledQuests = new(); // 🔹 List quest yang dibatalkan
+
+
+
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -174,7 +179,7 @@ public class QuestController : MonoBehaviour
             handinQuestIDs.Add(quest.questID);
         }
 
-        // 2. Hapus semua quest yang ada di mutuallyExclusiveQuests
+        // 2. Pindahkan quest yang eksklusif ke cancelledQuests
         if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
         {
             foreach (var exclQuest in quest.mutuallyExclusiveQuests)
@@ -182,15 +187,16 @@ public class QuestController : MonoBehaviour
                 QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
                 if (exclToRemove != null)
                 {
-                    Debug.Log($"[QuestController] Menghapus quest eksklusif: {exclQuest.questName}");
+                    Debug.Log($"[QuestController] Memindahkan quest eksklusif: {exclQuest.questName} → {quest.cancelType}");
                     activateQuests.Remove(exclToRemove);
+                    cancelledQuests.Add(exclToRemove); // 🔹 Simpan ke cancelled
                 }
             }
         }
 
-        // 3. Update UI
         questUI.UpdateQuestUI();
     }
+
 
 
     public void LoadQuestProgress(List<QuestProgress> savedQuests)
