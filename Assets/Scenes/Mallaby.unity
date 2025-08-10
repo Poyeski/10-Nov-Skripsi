@@ -26179,7 +26179,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000006512309, y: 0}
+  m_AnchoredPosition: {x: 0.0000045632046, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &561925570
@@ -26457,7 +26457,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 65844286}
   m_HandleRect: {fileID: 65844285}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -26570,7 +26570,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000051719522}
+  m_AnchoredPosition: {x: 0, y: -0.000022852135}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &619486088
@@ -35751,7 +35751,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000015319209}
+  m_AnchoredPosition: {x: 0, y: -0.000014911213}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &895522689
@@ -36292,6 +36292,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 415410742}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &952872560
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.836781
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.7723947
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 359909596542949118, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8742029349657909176, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: m_Name
+      value: MobilMallaby
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
 --- !u!1 &974379966
 GameObject:
   m_ObjectHideFlags: 0
@@ -37707,6 +37764,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   activateQuests: []
   handinQuestIDs: []
+  cancelledQuests: []
 --- !u!114 &1153965220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44081,3 +44139,4 @@ SceneRoots:
   - {fileID: 272031431}
   - {fileID: 354566828}
   - {fileID: 2025403684}
+  - {fileID: 952872560}
