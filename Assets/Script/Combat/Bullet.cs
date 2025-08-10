@@ -78,11 +78,22 @@ public class Bullet : MonoBehaviour
             }
             else if (collision.CompareTag("ShootableObject"))
             {
-                QuestEvents.ObjectShot(collision.gameObject.name);
+                var target = collision.GetComponent<QuestTargetID>();
+                if (target != null)
+                {
+                    Debug.Log($"[Bullet] Menembak QuestTarget: {target.targetID}");
+                }
+                else
+                {
+                    Debug.LogWarning("[Bullet] ShootableObject tapi tidak ada QuestTargetID!");
+                }
+
+                // Panggil event baru untuk quest
+                QuestEvents.ObjectShotObject(collision.gameObject);
             }
         }
 
-        // ======== HANCURKAN PELURU SELALU SETELAH HIT VALID ========
+        // ======== HANCURKAN PELURU SETELAH HIT VALID ========
         if (isFriendly || isEnemyType || collision.CompareTag("ShootableObject") || collision.CompareTag("Obstacle"))
         {
             Destroy(gameObject);

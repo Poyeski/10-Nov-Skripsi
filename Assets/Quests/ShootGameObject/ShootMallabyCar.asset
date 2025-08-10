@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
+  m_Name: ShootMallabyCar
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: ShootMallabyCar
+  npcPortrait: {fileID: -6158701302202823355, guid: d8103162fc9ac684197a353a15b17cee, type: 3}
+  dialogueLines:
+  - Ayo bunuh Bosch
+  - Dia ada di dalam Mobil Mallaby
+  - semoga beruntung!
+  - Baiklah, segera bersiap!
+  - Aku menunggu kabar baik mu
+  - Apa? Mallaby juga ikut tewas?
+  - Kita harus pergi dari sini!
+  autoProgressLines: 01000000000000
+  endDialogueLines: 00000101010001
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: e6b9bba267bbd1a448fe4a166a12c2ae, type: 3}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Akan saya lakukan!
+    - Tunggu Sebentar!
+    nextDialogueIndexes: 0200000003000000
+    givesQuest: 0100
+    questPerChoice:
+    - {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
+    - {fileID: 0}
+    requiredQuestIDPerChoice:
+    - 
+    - 
+  questInProgressIndex: 4
+  questCompletedIndex: 5
+  quest: {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
+  displayMode: 0
+  npcBiography: 

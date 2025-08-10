@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
+  m_Name: ShootMallabyCar
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  questID: ShootMallabyCarSafc8f6e7-b705-41f0-bcf9-e3bda83a8a65
+  questName: ShootMallabyCar
+  description: Tembak Kolonel Bosch yang ada di mobil brigjen Mallaby
+  questImage: {fileID: -3557589364904488678, guid: 9f513fd68b235a14b848cffed73c581d, type: 3}
+  objectives:
+  - objectiveID: 6
+    description: Tembak Mobil Mallaby
+    type: 5
+    requiredAmount: 1
+    currentAmount: 0
+    targetObject: {fileID: 8742029349657909176, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+    targetID: MobilMallaby
+  questRewards:
+  - type: 0
+    rewardID: 3
+    amount: 2
+  prerequisiteQuests: []
+  isSecret: 0

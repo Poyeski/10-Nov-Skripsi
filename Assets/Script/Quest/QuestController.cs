@@ -18,11 +18,14 @@ public class QuestController : MonoBehaviour
         questUI = FindObjectOfType<QuestUI>();
         InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
 
-        // Subscribe ke event quest baru
         QuestEvents.OnEnemyDefeated += HandleEnemyDefeated;
         QuestEvents.OnBossDefeated += HandleBossDefeated;
         QuestEvents.OnVIPSurvived += HandleVIPSurvived;
+
+        // Lama
         QuestEvents.OnObjectShot += HandleObjectShot;
+        // Baru
+        QuestEvents.OnObjectShotObject += HandleObjectShotObject;
     }
 
 
@@ -60,6 +63,8 @@ public class QuestController : MonoBehaviour
 
                 else if (obj.type == ObjectiveType.ProtectVIPAndDefeatBoss)
                     obj.requiredAmount = CountObjectsInCurrentArea("Boss");
+
+
             }
         }
 
@@ -107,22 +112,15 @@ public class QuestController : MonoBehaviour
 
     public void HandInQuest(string questID)
     {
-        //Try remove required items
-        if (!RemoveRequiredItemsFromInventory(questID))
-        {
-            //Quest could't be completed - missing items
-            return; // If unable to remove required items, do not hand in the quest
-        }
+        if (!RemoveRequiredItemsFromInventory(questID)) return;
 
-        //Remove quest from quest log
-        QuestProgress quest = activateQuests.Find(q => q.QuestID == questID); // Find the quest with the given ID
+        QuestProgress quest = activateQuests.Find(q => q.QuestID == questID);
         if (quest != null)
         {
-            activateQuests.Remove(quest); // Remove the quest from the active quests list
-            handinQuestIDs.Add(questID); // Add the quest ID to the hand-in list
-            questUI.UpdateQuestUI(); // Update the quest UI to reflect the changes
-            Debug.Log($"Quest {quest.quest.name} has been handed in successfully!"); // Log the successful hand-in of the quest
+            CompleteQuest(quest.quest);
+            Debug.Log($"Quest {quest.quest.name} completed!");
         }
+
     }
 
     public bool IsQuestHandedIn(string questID)
@@ -166,6 +164,34 @@ public class QuestController : MonoBehaviour
 
         return true;
     }
+    public void CompleteQuest(Quest quest)
+    {
+        // 1. Hapus quest ini dari activeQuests
+        QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
+        if (toRemove != null)
+        {
+            activateQuests.Remove(toRemove);
+            handinQuestIDs.Add(quest.questID);
+        }
+
+        // 2. Hapus semua quest yang ada di mutuallyExclusiveQuests
+        if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
+        {
+            foreach (var exclQuest in quest.mutuallyExclusiveQuests)
+            {
+                QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
+                if (exclToRemove != null)
+                {
+                    Debug.Log($"[QuestController] Menghapus quest eksklusif: {exclQuest.questName}");
+                    activateQuests.Remove(exclToRemove);
+                }
+            }
+        }
+
+        // 3. Update UI
+        questUI.UpdateQuestUI();
+    }
+
 
     public void LoadQuestProgress(List<QuestProgress> savedQuests)
     {
@@ -210,6 +236,7 @@ public class QuestController : MonoBehaviour
         Debug.Log($"[QuestController] Auto-set jumlah {tag}: {count} di area {playerArea.name}");
         return count;
     }
+
 
 
     //--------------------//
@@ -269,7 +296,7 @@ public class QuestController : MonoBehaviour
         {
             foreach (var obj in quest.objectives)
             {
-                if (obj.type == ObjectiveType.ShootObject && obj.objectiveID == objectID)
+                if (obj.type == ObjectiveType.ShootObject && obj.targetObject == null && obj.objectiveID == objectID)
                 {
                     obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount);
                 }
@@ -277,6 +304,60 @@ public class QuestController : MonoBehaviour
         }
         questUI.UpdateQuestUI();
     }
+
+    // 🆕 Handler untuk GameObject langsung
+    // 🆕 Handler untuk GameObject langsung
+    private void HandleObjectShotObject(GameObject shotObject)
+    {
+        Debug.Log($"[QuestController] Event ObjectShotObject untuk {shotObject.name}");
+
+        QuestTargetID targetComp = shotObject.GetComponent<QuestTargetID>();
+        if (targetComp == null)
+        {
+            Debug.LogWarning("[QuestController] Object ditembak tidak punya QuestTargetID!");
+            return;
+        }
+        Debug.Log($"[QuestController] TargetID ditemukan: {targetComp.targetID}");
+
+        foreach (var quest in activateQuests)
+        {
+            foreach (var obj in quest.objectives)
+            {
+                // Hanya untuk tipe ShootObject
+                if (obj.type != ObjectiveType.ShootObject) continue;
+
+                bool match = false;
+
+                // 1️⃣ Prioritas utama: targetID di quest diisi dan cocok
+                if (!string.IsNullOrEmpty(obj.targetID))
+                {
+                    match = targetComp.targetID == obj.targetID;
+                }
+                // 2️⃣ Fallback: kalau targetID kosong, coba pakai objectiveID
+                else if (!string.IsNullOrEmpty(obj.objectiveID))
+                {
+                    match = targetComp.targetID == obj.objectiveID;
+                }
+                // 3️⃣ Fallback: kalau targetObject di quest diisi
+                else if (obj.targetObject != null)
+                {
+                    match = shotObject.name == obj.targetObject.name;
+                }
+
+                Debug.Log($"[QuestController] Cek objective {obj.description} - Match? {match}");
+
+                if (match)
+                {
+                    obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount);
+                    Debug.Log($"[QuestController] Quest '{quest.quest.questName}' progress: {obj.currentAmount}/{obj.requiredAmount}");
+                }
+            }
+        }
+
+        questUI.UpdateQuestUI();
+    }
+
+
 
 }
 

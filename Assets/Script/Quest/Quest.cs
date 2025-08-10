@@ -17,6 +17,9 @@ public class Quest : ScriptableObject
 
     public bool isSecret; // Kalau true, tidak ditampilkan di quest log sampai di-trigger
 
+    [Header("Mutually Exclusive Quests")]
+    public List<Quest> mutuallyExclusiveQuests; // daftar quest yang harus dihapus jika quest ini selesai
+
 
     //Called when scriptable object is edited in the inspector
     private void OnValidate()
@@ -32,14 +35,20 @@ public class Quest : ScriptableObject
 [System.Serializable]
 public class QuestObjective
 {
-    public string objectiveID;//Match with item ID that you need to collect, enemy ID That you need to kill etc
-    public string description; //Description of the objective
-    public ObjectiveType type; //Type of the objective, ex: collect, kill, talk
-    public int requiredAmount; //How many items you need to collect, enemies you need to kill etc
-    public int currentAmount; //Current amount of items collected, enemies killed etc
+    public string objectiveID; // ID lama untuk pencocokan via string
+    public string description;
+    public ObjectiveType type;
+    public int requiredAmount;
+    public int currentAmount;
 
-    public bool isCompleted => currentAmount >= requiredAmount; //Check if the objective is completed
+    [Header("ShootObject Settings (Optional)")]
+    public GameObject targetObject; // lama (opsional)
+    public string targetID; // 🆕 ID unik untuk quest target
+
+
+    public bool isCompleted => currentAmount >= requiredAmount;
 }
+
 
 public enum ObjectiveType
 {
@@ -64,9 +73,8 @@ public class QuestProgress
     public QuestProgress(Quest quest)
     {
         this.quest = quest;
-        objectives = new List<QuestObjective>(); //
+        objectives = new List<QuestObjective>();
 
-        //Deep copy to avoid modifying the original quest's objectives
         foreach (var obj in quest.objectives)
         {
             objectives.Add(new QuestObjective
@@ -75,10 +83,20 @@ public class QuestProgress
                 description = obj.description,
                 type = obj.type,
                 requiredAmount = obj.requiredAmount,
-                currentAmount = 0 // Initialize current amount to 0
+                currentAmount = 0,
+                targetObject = obj.targetObject, // ✅ copy target object
+                targetID = obj.targetID          // ✅ copy target ID
             });
         }
+
+        // ✅ Debug biar kelihatan target ID hasil copy
+        foreach (var o in objectives)
+        {
+            Debug.Log($"[QuestProgress] Objective '{o.description}' TargetID copied: {o.targetID}");
+        }
     }
+
+
 
     public bool IsCompleted => objectives.TrueForAll(o => o.isCompleted); //Check if all objectives are completed
 

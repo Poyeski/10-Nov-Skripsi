@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8322231913553560533}
   - component: {fileID: 6950776532543746363}
   - component: {fileID: 8111957282447133383}
+  - component: {fileID: 2108256190251358165}
   m_Layer: 0
   m_Name: MobilMallaby
   m_TagString: ShootableObject
@@ -153,3 +154,16 @@ MonoBehaviour:
   npcName: MobilMallaby
   npcPortrait: {fileID: 0}
   dialogueData: {fileID: 0}
+--- !u!114 &2108256190251358165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8742029349657909176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60fce6ba8a66b9847ac97ff673ee6ae3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestTargetID
+  targetID: MobilMallaby
