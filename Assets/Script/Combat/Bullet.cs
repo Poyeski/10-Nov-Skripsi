@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class Bullet : MonoBehaviour
 
     void Start()
     {
-        // Pastikan bullet memiliki Collider2D sebagai trigger
+        // Pastikan collider sebagai trigger
         Collider2D collider = GetComponent<Collider2D>();
         if (collider != null && !collider.isTrigger)
         {
@@ -38,113 +38,62 @@ public class Bullet : MonoBehaviour
             Debug.Log($"Bullet menabrak: {collision.gameObject.name} dengan tag: {collision.tag}");
         }
 
-        // ===============================
-        // RULE DAMAGE FILTER
-        // ===============================
         bool isFriendly = collision.CompareTag("Player") || collision.CompareTag("Ally") || collision.CompareTag("VIP");
         bool isEnemyType = collision.CompareTag("Enemy") || collision.CompareTag("Boss");
 
-        // Enemy/Boss hanya boleh damage Player, Ally, VIP
-        if (isEnemyBullet && !isFriendly)
-            return;
+        // Filter damage
+        if (isEnemyBullet && !isFriendly) return;
+        if (!isEnemyBullet && !isEnemyType && !collision.CompareTag("ShootableObject") && !collision.CompareTag("Obstacle")) return;
 
-        // Player/Ally/VIP hanya boleh damage Enemy, Boss
-        if (!isEnemyBullet && !isEnemyType)
-            return;
-        // ===============================
-
-        // DAMAGE EXECUTION
+        // ======== DAMAGE EXECUTION ========
         if (isEnemyBullet)
         {
             if (collision.CompareTag("Player"))
             {
-                PlayerAimWeapon player = collision.GetComponent<PlayerAimWeapon>();
-                if (player != null)
-                {
-                    player.TakeDamage(damage);
-                    if (showDebug) Debug.Log($"Damage {damage} diberikan ke Player. Health sekarang: {player.GetCurrentHealth()}");
-                }
-                else
-                {
-                    Debug.LogWarning("PlayerAimWeapon tidak ditemukan pada Player!");
-                }
+                var player = collision.GetComponent<PlayerAimWeapon>();
+                if (player != null) player.TakeDamage(damage);
             }
             else if (collision.CompareTag("Ally"))
             {
-                AllyController ally = collision.GetComponent<AllyController>();
-                if (ally != null)
-                {
-                    ally.TakeDamage(damage);
-                    if (showDebug) Debug.Log($"Damage {damage} diberikan ke Ally. Health sekarang: {ally.health}");
-                }
+                var ally = collision.GetComponent<AllyController>();
+                if (ally != null) ally.TakeDamage(damage);
             }
             else if (collision.CompareTag("VIP"))
             {
-                VIPController vip = collision.GetComponent<VIPController>();
-                if (vip != null)
-                {
-                    vip.TakeDamage(damage);
-                    if (showDebug) Debug.Log($"Damage {damage} diberikan ke VIP.");
-                }
+                var vip = collision.GetComponent<VIPController>();
+                if (vip != null) vip.TakeDamage(damage);
             }
         }
-        else // Bullet dari Player / Ally / VIP
+        else // Peluru dari Player / Ally / VIP
         {
             if (collision.CompareTag("Enemy"))
             {
-                // Cek semua kemungkinan Enemy Controller
-                New2EnemyController new2Enemy = collision.GetComponent<New2EnemyController>();
-                if (new2Enemy != null)
-                {
-                    new2Enemy.TakeDamage(damage);
-                    return;
-                }
-
-                NewEnemyController newEnemy = collision.GetComponent<NewEnemyController>();
-                if (newEnemy != null)
-                {
-                    newEnemy.TakeDamage(damage);
-                    return;
-                }
-
-                EnemyController enemy = collision.GetComponent<EnemyController>();
-                if (enemy != null)
-                {
-                    enemy.TakeDamage(damage);
-                }
+                var new2Enemy = collision.GetComponent<New2EnemyController>();
+                if (new2Enemy != null) new2Enemy.TakeDamage(damage);
             }
             else if (collision.CompareTag("Boss"))
             {
-                BossController boss = collision.GetComponent<BossController>();
-                if (boss != null)
-                {
-                    boss.TakeDamage(damage);
-                    if (showDebug) Debug.Log($"Damage {damage} diberikan ke Boss.");
-                }
+                var boss = collision.GetComponent<BossController>();
+                if (boss != null) boss.TakeDamage(damage);
             }
-            else if (!isEnemyBullet && collision.CompareTag("ShootableObject"))
+            else if (collision.CompareTag("ShootableObject"))
             {
                 QuestEvents.ObjectShot(collision.gameObject.name);
-                Destroy(gameObject);
             }
-
         }
 
-        // Hancurkan peluru setelah kena target
-        Destroy(gameObject);
-
-        // Hancurkan peluru kalau kena obstacle
-        if (collision.CompareTag("Obstacle"))
+        // ======== HANCURKAN PELURU SELALU SETELAH HIT VALID ========
+        if (isFriendly || isEnemyType || collision.CompareTag("ShootableObject") || collision.CompareTag("Obstacle"))
         {
             Destroy(gameObject);
         }
     }
 
+#if UNITY_EDITOR
     void OnDrawGizmos()
     {
-#if UNITY_EDITOR
         Gizmos.color = isEnemyBullet ? Color.red : Color.blue;
         Gizmos.DrawWireSphere(transform.position, 0.1f);
-#endif
     }
+#endif
 }

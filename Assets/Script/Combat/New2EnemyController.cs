@@ -295,12 +295,19 @@ public class New2EnemyController : MonoBehaviour
     public void TakeDamage(float damage)
     {
         health -= damage;
+
+        if (healthBarFill != null)
+            healthBarFill.fillAmount = health / 50f;
+
+        StartCoroutine(FlashRed()); // 🔹 Tambahkan efek flash red
+
         if (health <= 0)
         {
             QuestEvents.EnemyDefeated(gameObject.name);
             Destroy(gameObject);
         }
     }
+
 
 
     IEnumerator FlashRed()

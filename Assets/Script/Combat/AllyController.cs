@@ -63,11 +63,15 @@ public class AllyController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Vector2 lastMoveDir = Vector2.right;
 
+    private Color originalColor;
+    private bool isFlashing = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (animator == null) animator = GetComponent<Animator>();
@@ -88,6 +92,8 @@ public class AllyController : MonoBehaviour
                 }
             }
         }
+        if (spriteRenderer != null)
+            originalColor = spriteRenderer.color;
     }
 
     void Update()
@@ -341,10 +347,16 @@ public class AllyController : MonoBehaviour
 
     IEnumerator FlashRed()
     {
-        if (spriteRenderer == null) yield break;
-        Color originalColor = spriteRenderer.color;
-        spriteRenderer.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
-        spriteRenderer.color = originalColor;
+        if (isFlashing) yield break; // 🔹 cegah tumpang tindih
+        isFlashing = true;
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = Color.red;
+            yield return new WaitForSeconds(0.1f); // durasi flash
+            spriteRenderer.color = originalColor;
+        }
+
+        isFlashing = false;
     }
 }
