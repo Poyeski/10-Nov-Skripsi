@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using TMPro;
 using UnityEngine.UI;
@@ -80,9 +80,9 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
-    // ———————————————————————
+    // â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
     // RUTIN DIALOG & QUEST (sama seperti versi sebelumnya)
-    // ———————————————————————
+    // â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
 
     void StartDialogue()
     {
@@ -174,7 +174,7 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
-    // … di dalam class NPC …
+    // â€¦ di dalam class NPC â€¦
 
     void DisplayChoices(DialogueChoice choice)
     {
@@ -241,6 +241,9 @@ public class NPC : MonoBehaviour, IInteractable
         {
             HandleQuestCompletion(dialogueData.quest);
         }
+
+        // ðŸ”¹ Trigger event TalkNPC untuk quest objective
+        QuestEvents.OnNPCTalked?.Invoke(npcName);
 
         StopAllCoroutines();
         isDialogueActive = false;

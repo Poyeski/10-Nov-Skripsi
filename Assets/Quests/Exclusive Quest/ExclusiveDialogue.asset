@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
+  m_Name: ExclusiveDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: ExclusiveNPC
+  npcPortrait: {fileID: -6158701302202823355, guid: aaa493fb7d4c60943b35f1a65e8005b9, type: 3}
+  dialogueLines:
+  - Halo, untuk misi selanjutnya....
+  - ....Temui Intel atau TKR!
+  - Ok.. Bergegaslah!
+  - hmm, baiklah. Kutunggu
+  - Segera temua intel atau TKR!
+  - Terima kasih!
+  autoProgressLines: 
+  endDialogueLines: 000001010101
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Siap
+    - nanti
+    nextDialogueIndexes: 0200000003000000
+    givesQuest: 0100
+    questPerChoice:
+    - {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+    - {fileID: 0}
+    requiredQuestIDPerChoice: []
+  questInProgressIndex: 4
+  questCompletedIndex: 5
+  quest: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  displayMode: 0
+  npcBiography: 

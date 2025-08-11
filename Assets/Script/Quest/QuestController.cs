@@ -31,6 +31,9 @@ public class QuestController : MonoBehaviour
         QuestEvents.OnObjectShot += HandleObjectShot;
         // Baru
         QuestEvents.OnObjectShotObject += HandleObjectShotObject;
+
+        QuestEvents.OnNPCTalked += HandleNPCTalked;
+
     }
 
 
@@ -362,6 +365,41 @@ public class QuestController : MonoBehaviour
 
         questUI.UpdateQuestUI();
     }
+
+    private void HandleNPCTalked(string npcID)
+    {
+        // List quest yang selesai karena bicara ke NPC ini
+        List<Quest> completedQuests = new();
+
+        foreach (var quest in activateQuests.ToList()) // pakai ToList() supaya aman kalau kita hapus di tengah iterasi
+        {
+            bool questJustCompleted = false;
+
+            foreach (var obj in quest.objectives)
+            {
+                if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID == npcID && !obj.isCompleted)
+                {
+                    obj.currentAmount = obj.requiredAmount; // ✅ otomatis complete
+                    questJustCompleted = true;
+                    Debug.Log($"[QuestController] Objective TalkNPC '{npcID}' completed for quest '{quest.quest.questName}'");
+                }
+            }
+
+            if (questJustCompleted && quest.quest.objectives.All(o => o.isCompleted))
+            {
+                completedQuests.Add(quest.quest);
+            }
+        }
+
+        // Proses quest yang baru saja complete
+        foreach (var finishedQuest in completedQuests)
+        {
+            CompleteQuest(finishedQuest); // Ini akan pindahin quest saingan ke cancelledQuests
+        }
+
+        questUI.UpdateQuestUI();
+    }
+
 
 
 
