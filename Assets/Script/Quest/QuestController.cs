@@ -190,15 +190,23 @@ public class QuestController : MonoBehaviour
                 QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
                 if (exclToRemove != null)
                 {
-                    Debug.Log($"[QuestController] Memindahkan quest eksklusif: {exclQuest.questName} → {quest.cancelType}");
+                    // ✅ Kalau cancelType belum diisi manual, auto-isi
+                    if (exclToRemove.quest.cancelType == CancelType.None)
+                    {
+                        exclToRemove.quest.cancelType = CancelType.Bypassed;
+                    }
+
+                    Debug.Log($"[QuestController] Memindahkan quest eksklusif: {exclQuest.questName} → {exclToRemove.quest.cancelType}");
+
                     activateQuests.Remove(exclToRemove);
-                    cancelledQuests.Add(exclToRemove); // 🔹 Simpan ke cancelled
+                    cancelledQuests.Add(exclToRemove);
                 }
             }
         }
 
         questUI.UpdateQuestUI();
     }
+
 
 
 
@@ -368,10 +376,12 @@ public class QuestController : MonoBehaviour
 
     private void HandleNPCTalked(string npcID)
     {
+        Debug.Log($"[QuestController] Player talked to NPC: {npcID}");
+
         // List quest yang selesai karena bicara ke NPC ini
         List<Quest> completedQuests = new();
 
-        foreach (var quest in activateQuests.ToList()) // pakai ToList() supaya aman kalau kita hapus di tengah iterasi
+        foreach (var quest in activateQuests.ToList())
         {
             bool questJustCompleted = false;
 
@@ -379,22 +389,26 @@ public class QuestController : MonoBehaviour
             {
                 if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID == npcID && !obj.isCompleted)
                 {
-                    obj.currentAmount = obj.requiredAmount; // ✅ otomatis complete
+                    obj.currentAmount = obj.requiredAmount;
                     questJustCompleted = true;
-                    Debug.Log($"[QuestController] Objective TalkNPC '{npcID}' completed for quest '{quest.quest.questName}'");
+                    Debug.Log($"[QuestController] Objective '{obj.description}' marked complete for quest '{quest.quest.questName}'");
+                }
+                else if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID != npcID)
+                {
+                    Debug.Log($"[QuestController] Objective '{obj.description}' NOT matched. Expected: '{obj.objectiveID}', Got: '{npcID}'");
                 }
             }
 
-            if (questJustCompleted && quest.quest.objectives.All(o => o.isCompleted))
+            if (questJustCompleted && quest.objectives.All(o => o.isCompleted))
             {
+                Debug.Log($"[QuestController] All objectives complete for quest '{quest.quest.questName}' → Completing quest");
                 completedQuests.Add(quest.quest);
             }
         }
 
-        // Proses quest yang baru saja complete
         foreach (var finishedQuest in completedQuests)
         {
-            CompleteQuest(finishedQuest); // Ini akan pindahin quest saingan ke cancelledQuests
+            CompleteQuest(finishedQuest);
         }
 
         questUI.UpdateQuestUI();

@@ -27,11 +27,28 @@ public class QuestUI : MonoBehaviour
             CreateQuestEntry(quest, Color.white, "", showProgress: true);
         }
 
-        // 🔴 Quest Cancelled/Bypassed
+        // 🔴 Quest Cancelled/Bypassed (versi lama tetap ada)
         foreach (var quest in QuestController.Instance.cancelledQuests)
         {
-            string statusLabel = quest.quest.cancelType == CancelType.Cancelled ? "(Cancelled)" : "(Bypassed)";
-            CreateQuestEntry(quest, Color.gray, statusLabel, showProgress: false);
+            string statusLabel = "";
+            Color statusColor = Color.gray;
+
+            // 🆕 Kalau cancelType di Quest ada, pakai untuk label
+            switch (quest.quest.cancelType)
+            {
+                case CancelType.Cancelled:
+                    statusLabel = "<color=red>(Cancelled)</color>";
+                    break;
+                case CancelType.Bypassed:
+                    statusLabel = "<color=orange>(Bypassed)</color>";
+                    break;
+                default:
+                    // fallback lama
+                    statusLabel = quest.quest.cancelType == CancelType.Cancelled ? "(Cancelled)" : "(Bypassed)";
+                    break;
+            }
+
+            CreateQuestEntry(quest, statusColor, statusLabel, showProgress: false);
         }
 
         if (QuestController.Instance.activateQuests.Count == 0 && QuestController.Instance.cancelledQuests.Count == 0)
@@ -40,13 +57,18 @@ public class QuestUI : MonoBehaviour
         }
     }
 
+
     private void CreateQuestEntry(QuestProgress quest, Color textColor, string statusLabel, bool showProgress)
     {
         GameObject entry = Instantiate(questEntryPrefab, questListContent);
         TMP_Text questNameText = entry.transform.Find("QuestNameText").GetComponent<TMP_Text>();
         Transform objectivesList = entry.transform.Find("ObjectiveList").transform;
 
-        questNameText.text = quest.quest.questName + " " + statusLabel;
+        //questNameText.text = quest.quest.questName + " " + statusLabel;
+
+        questNameText.text = $"{quest.quest.questName} {statusLabel}";
+        questNameText.richText = true; // biar <color> berfungsi
+
         questNameText.color = textColor;
 
         foreach (var objective in quest.objectives)

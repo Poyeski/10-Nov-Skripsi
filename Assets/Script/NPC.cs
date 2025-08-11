@@ -20,6 +20,7 @@ public class NPC : MonoBehaviour, IInteractable
     private enum QuestState { NotStarted, InProgress, Completed }
     private QuestState questState = QuestState.NotStarted;
 
+
     private void Start()
     {
         dialogueUI = DialogueController.Instance;

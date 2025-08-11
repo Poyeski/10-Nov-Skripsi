@@ -5,11 +5,13 @@ using UnityEngine;
  //  
 public enum CancelType
 {
+    None,
     Cancelled,
-    Bypassed
+    Bypassed,
+
 }
 
-[CreateAssetMenu(menuName = "Quests/Quest")]
+[CreateAssetMenu(fileName = "New Quest", menuName = "Quest")]
 public class Quest : ScriptableObject
 {
     public string questID;
@@ -25,7 +27,7 @@ public class Quest : ScriptableObject
 
     [Header("Mutually Exclusive Quests")]
     public List<Quest> mutuallyExclusiveQuests;
-    public CancelType cancelType = CancelType.Cancelled; // 🔹 Tambahan
+    public CancelType cancelType = CancelType.None; // default None
 
     private void OnValidate()
     {

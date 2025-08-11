@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
+  m_Name: TKR
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  questID: TKRtdeee8205-98c7-4b0e-bc6a-b0eb17a85afb
+  questName: TKR
+  description: Ambil 3 Hearth Potion untuk persiapan perah
+  questImage: {fileID: 0}
+  objectives:
+  - objectiveID: 2
+    description: Ambil 3 Hearth Potion
+    type: 0
+    requiredAmount: 3
+    currentAmount: 0
+    targetObject: {fileID: 0}
+    targetID: 
+  questRewards:
+  - type: 0
+    rewardID: 3
+    amount: 4
+  prerequisiteQuests: []
+  isSecret: 0
+  mutuallyExclusiveQuests:
+  - {fileID: 11400000, guid: 875390d5be5a8f24691a340c91fb3f3e, type: 2}
+  cancelType: 2

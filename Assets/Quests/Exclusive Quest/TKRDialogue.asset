@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
+  m_Name: TKRDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: TKR
+  npcPortrait: {fileID: -7527145504033472756, guid: 3da30315a5f15eb419d16ac6f0b2cbb0, type: 3}
+  dialogueLines:
+  - Selamat Pagi!
+  - Bantu pasukan kami cari 3 Hearth Potions!
+  - Siap, terima kasih!
+  - Baik, beri tahu saya kalau anda sudah siap
+  - Segera carikan ya!
+  - Alhamdulillah, terima kasih!
+  autoProgressLines: 01
+  endDialogueLines: 000001010101
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: e6b9bba267bbd1a448fe4a166a12c2ae, type: 3}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Ya
+    - Lain kali
+    nextDialogueIndexes: 0200000003000000
+    givesQuest: 0100
+    questPerChoice:
+    - {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
+    - {fileID: 0}
+    requiredQuestIDPerChoice: []
+  questInProgressIndex: 4
+  questCompletedIndex: 5
+  quest: {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
+  displayMode: 0
+  npcBiography: Pimpinan TKR

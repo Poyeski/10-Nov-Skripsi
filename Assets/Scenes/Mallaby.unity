@@ -24578,7 +24578,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1034022496}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999917
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -26179,7 +26179,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000032193533, y: 0}
+  m_AnchoredPosition: {x: 0.000055201137, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &561925570
@@ -26570,7 +26570,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00001331818}
+  m_AnchoredPosition: {x: 0, y: -0.0000021064861}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &619486088
@@ -37830,6 +37830,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: IntelNPC
       objectReference: {fileID: 0}
+    - target: {fileID: 1434519996567235931, guid: 6a45ab9f151dae84f99fc3dab5b4e68b, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: afaa9b979d649314d9ffdabba3f2a984, type: 2}
     - target: {fileID: 6971627968235564254, guid: 6a45ab9f151dae84f99fc3dab5b4e68b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.8136263
@@ -40029,6 +40033,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ExclusiveNPC
       objectReference: {fileID: 0}
+    - target: {fileID: 5797213475957898543, guid: 57dedc3d4c062284ead0cfd092de9a58, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: eac64a42f6a80e043a127dc8dc37015b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -40165,7 +40173,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1824169863}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999873
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -44123,6 +44131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 814447773756340249, guid: 5c4a39d70f4666d468a0c11e21c837f2, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 09d4e02b906ee1e4d853a8eb742f2052, type: 2}
     - target: {fileID: 1273489507024939872, guid: 5c4a39d70f4666d468a0c11e21c837f2, type: 3}
       propertyPath: m_Name
       value: TKRNPC

@@ -25,7 +25,7 @@ MonoBehaviour:
   endDialogueLines: 000001010101
   autoProgressDelay: 1.5
   typingSpeed: 0.05
-  voiceSound: {fileID: 0}
+  voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
   voicePitch: 1
   choices:
   - dialogueIndex: 1
