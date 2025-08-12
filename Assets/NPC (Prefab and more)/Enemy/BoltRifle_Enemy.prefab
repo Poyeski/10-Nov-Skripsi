@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.54
       objectReference: {fileID: 0}
+    - target: {fileID: 5382521445955898885, guid: d4c1aac9010f534478abb071ef33d209, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7754506476819287726, guid: d4c1aac9010f534478abb071ef33d209, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
