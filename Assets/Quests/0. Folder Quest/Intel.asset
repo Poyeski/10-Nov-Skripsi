@@ -31,6 +31,5 @@ MonoBehaviour:
   prerequisiteQuests:
   - {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
   isSecret: 0
-  mutuallyExclusiveQuests:
-  - {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
-  cancelType: 0
+  mutuallyExclusiveQuests: []
+  cancelType: 2

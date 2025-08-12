@@ -21,6 +21,10 @@ PrefabInstance:
       value: Heart potion
       objectReference: {fileID: 0}
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: itemType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: Description
       value: Ini Potion Merah
       objectReference: {fileID: 0}

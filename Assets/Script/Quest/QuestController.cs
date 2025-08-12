@@ -172,9 +172,8 @@ public class QuestController : MonoBehaviour
 
         return true;
     }
-    public void CompleteQuest(Quest quest)
+    public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
     {
-        // 1. Hapus quest ini dari activeQuests
         QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
         if (toRemove != null)
         {
@@ -182,21 +181,19 @@ public class QuestController : MonoBehaviour
             handinQuestIDs.Add(quest.questID);
         }
 
-        // 2. Pindahkan quest yang eksklusif ke cancelledQuests
         if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
         {
             foreach (var exclQuest in quest.mutuallyExclusiveQuests)
             {
+                // ⛔ Jangan bypass quest yang dipilih
+                if (questCabangDipilih != null && exclQuest.questID == questCabangDipilih.questID)
+                    continue;
+
                 QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
                 if (exclToRemove != null)
                 {
-                    // ✅ Kalau cancelType belum diisi manual, auto-isi
                     if (exclToRemove.quest.cancelType == CancelType.None)
-                    {
                         exclToRemove.quest.cancelType = CancelType.Bypassed;
-                    }
-
-                    Debug.Log($"[QuestController] Memindahkan quest eksklusif: {exclQuest.questName} → {exclToRemove.quest.cancelType}");
 
                     activateQuests.Remove(exclToRemove);
                     cancelledQuests.Add(exclToRemove);
@@ -206,7 +203,6 @@ public class QuestController : MonoBehaviour
 
         questUI.UpdateQuestUI();
     }
-
 
 
 
@@ -376,45 +372,73 @@ public class QuestController : MonoBehaviour
 
     private void HandleNPCTalked(string npcID)
     {
-        Debug.Log($"[QuestController] Player talked to NPC: {npcID}");
+        Debug.Log($"[HandleNPCTalked] Player berbicara dengan NPC ID: {npcID}");
 
-        // List quest yang selesai karena bicara ke NPC ini
-        List<Quest> completedQuests = new();
+        List<(Quest questAwal, Quest questCabang)> questToProcess = new();
 
         foreach (var quest in activateQuests.ToList())
         {
             bool questJustCompleted = false;
 
+            // 1️⃣ Cek semua objektif quest ini
             foreach (var obj in quest.objectives)
             {
                 if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID == npcID && !obj.isCompleted)
                 {
                     obj.currentAmount = obj.requiredAmount;
                     questJustCompleted = true;
-                    Debug.Log($"[QuestController] Objective '{obj.description}' marked complete for quest '{quest.quest.questName}'");
-                }
-                else if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID != npcID)
-                {
-                    Debug.Log($"[QuestController] Objective '{obj.description}' NOT matched. Expected: '{obj.objectiveID}', Got: '{npcID}'");
+                    Debug.Log($"[HandleNPCTalked] Objective '{obj.description}' ({npcID}) completed untuk quest '{quest.quest.questName}'");
                 }
             }
 
-            if (questJustCompleted && quest.objectives.All(o => o.isCompleted))
+            // 2️⃣ Kalau quest awal selesai semua objektifnya dan punya cabang
+            if (questJustCompleted && quest.objectives.All(o => o.isCompleted) &&
+                quest.quest.mutuallyExclusiveQuests != null && quest.quest.mutuallyExclusiveQuests.Count > 0)
             {
-                Debug.Log($"[QuestController] All objectives complete for quest '{quest.quest.questName}' → Completing quest");
-                completedQuests.Add(quest.quest);
+                // 2a. Coba cari quest cabang berdasarkan objective TalkNPC
+                Quest questCabang = quest.quest.mutuallyExclusiveQuests
+                    .FirstOrDefault(q => q.objectives.Any(o => o.type == ObjectiveType.TalkNPC && o.objectiveID == npcID));
+
+                // 2b. Kalau tidak ada, fallback ke pencocokan nama quest dengan NPC ID
+                if (questCabang == null)
+                {
+                    questCabang = quest.quest.mutuallyExclusiveQuests
+                        .FirstOrDefault(q => q.questName.Replace(" ", "").ToLower()
+                            .Contains(npcID.Replace("NPC", "").ToLower()));
+
+                    if (questCabang != null)
+                        Debug.Log($"[HandleNPCTalked] Fallback: Quest cabang ditemukan berdasarkan nama quest: {questCabang.questName}");
+                }
+
+                // 2c. Kalau tetap tidak ketemu, ambil quest pertama sebagai default (debug warning)
+                if (questCabang == null)
+                {
+                    questCabang = quest.quest.mutuallyExclusiveQuests.FirstOrDefault();
+                    Debug.LogWarning($"[HandleNPCTalked] Tidak bisa menemukan quest cabang spesifik untuk NPC {npcID}. Default: {questCabang?.questName}");
+                }
+
+                if (questCabang != null)
+                {
+                    questToProcess.Add((quest.quest, questCabang));
+                }
             }
         }
 
-        foreach (var finishedQuest in completedQuests)
+        // 3️⃣ Eksekusi: kasih quest cabang, lalu complete quest awal
+        foreach (var (questAwal, questCabang) in questToProcess)
         {
-            CompleteQuest(finishedQuest);
+            Debug.Log($"[HandleNPCTalked] Memberikan quest cabang '{questCabang.questName}' dan menyelesaikan quest awal '{questAwal.questName}'");
+
+            AcceptQuest(questCabang);
+            CompleteQuest(questAwal);
+
+            // 🟢 Auto-switch UI ke quest cabang
+            QuestDescriptionUI.Instance?.SetQuestDetail(questCabang);
+            QuestDescriptionUI.Instance?.ShowImage();
         }
 
         questUI.UpdateQuestUI();
     }
-
-
 
 
 }
