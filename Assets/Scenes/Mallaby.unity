@@ -24376,6 +24376,18 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 9684ab79-3b79-4f62-8941-d120782bfa3c
     m_ActionName: 'UI/OpenMenu[/Keyboard/tab]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: b0172cc7-99a4-4aa4-b331-62280721e7cc
+    m_ActionName: Player/Look Around
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 17cf88e7-214c-40d3-8955-9a682a042552
+    m_ActionName: Player/New action
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 968f4134-db1a-4438-a5cd-e7a5a36e4065
+    m_ActionName: 'Player/Shoot[/Mouse/leftButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -24639,7 +24651,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1034022496}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.99951416
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -26301,7 +26313,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000046022713, y: 0}
+  m_AnchoredPosition: {x: 0.00014932065, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &561925570
@@ -26692,7 +26704,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000016770347}
+  m_AnchoredPosition: {x: 0, y: 0.00001753626}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &619486088
@@ -35416,107 +35428,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1001 &835396982
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 1920
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 1080
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -8.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -0.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2054678089713092227, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7159336332951281883, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: mapBound
-      value: 
-      objectReference: {fileID: 401686428}
-    - target: {fileID: 7921049824860132762, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-      propertyPath: m_Name
-      value: BoltRifle_Enemy
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
 --- !u!1 &847502903
 GameObject:
   m_ObjectHideFlags: 0
@@ -40339,7 +40250,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1824169863}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9992585
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -44431,4 +44342,3 @@ SceneRoots:
   - {fileID: 1462659585}
   - {fileID: 316197758}
   - {fileID: 152667820}
-  - {fileID: 835396982}
