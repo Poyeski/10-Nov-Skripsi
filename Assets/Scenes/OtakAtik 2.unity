@@ -2212,7 +2212,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 933742934}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.9999984
+  m_Size: 0.999752
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -19358,7 +19358,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00044536346}
+  m_AnchoredPosition: {x: 0, y: 0.00025120834}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &806365886
@@ -19406,7 +19406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd80093ffebb22d4aafb2b92be760b51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  enemyPrefab: {fileID: 553653980110261505, guid: 3289a53a94a926146b55888134ad4c5b, type: 3}
+  enemyPrefab: {fileID: 7921049824860132762, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
   spawnPoint: {fileID: 1667527771}
   spawnInterval: 5
   maxEnemyCount: 5
@@ -27334,7 +27334,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 649197294}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.9999888
+  m_Size: 0.9998375
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -27678,7 +27678,7 @@ Transform:
   m_GameObject: {fileID: 1667527770}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: -0.7, z: 0}
+  m_LocalPosition: {x: -0.03, y: -0.19, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30979,7 +30979,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000057945846, y: 0}
+  m_AnchoredPosition: {x: 0.00067454745, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2131917999
