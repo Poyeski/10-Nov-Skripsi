@@ -2971,7 +2971,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1034022496}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999964
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -4652,7 +4652,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000014585637, y: 0}
+  m_AnchoredPosition: {x: 0.0008070643, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &561925570
@@ -4931,7 +4931,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 65844285}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999964
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -5043,7 +5043,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0007440637}
+  m_AnchoredPosition: {x: 0, y: 0.0006121045}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &619486088
@@ -6623,7 +6623,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0008013731}
+  m_AnchoredPosition: {x: 0, y: 0.00067158876}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &895522689
@@ -6804,7 +6804,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &908718185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7058,6 +7058,18 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9684ab79-3b79-4f62-8941-d120782bfa3c
     m_ActionName: 'UI/OpenMenu[/Keyboard/tab]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: b0172cc7-99a4-4aa4-b331-62280721e7cc
+    m_ActionName: Player/Look Around
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 17cf88e7-214c-40d3-8955-9a682a042552
+    m_ActionName: Player/New action
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 968f4134-db1a-4438-a5cd-e7a5a36e4065
+    m_ActionName: 'Player/Shoot[/Mouse/leftButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -8946,6 +8958,9 @@ MonoBehaviour:
   hotbarPanel: {fileID: 1120445378}
   slotPrefab: {fileID: 720994060164201193, guid: 96dbd299656548f4bbeec165c72508f2, type: 3}
   slotCount: 10
+  playerWeapon: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &1120445381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9205,6 +9220,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   activateQuests: []
   handinQuestIDs: []
+  cancelledQuests: []
 --- !u!114 &1153965220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11410,7 +11426,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1824169863}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999973
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
