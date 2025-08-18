@@ -4,19 +4,34 @@ public class Plant : MonoBehaviour
 {
     public int health;
 
+    [Header("Debug Settings")]
+    public bool enableDebug = false;
+
+    private HitFlash hitFlash;
+
     private void Start()
     {
-        // Set layer ke "Plant" (pastikan layer "Plant" sudah dibuat di Unity Inspector > Layers)
         gameObject.layer = LayerMask.NameToLayer("Plant");
+        hitFlash = GetComponent<HitFlash>();
+
+        if (enableDebug)
+            Debug.Log($"[Plant] {gameObject.name} spawned with HP: {health}");
     }
 
     public void Hit(int damage)
     {
         health -= damage;
+
+        if (hitFlash != null) hitFlash.Flash();
+
+        if (enableDebug)
+            Debug.Log($"[Plant] {gameObject.name} took {damage} damage, HP left: {health}");
+
         if (health <= 0)
         {
+            if (enableDebug)
+                Debug.Log($"[Plant] {gameObject.name} destroyed!");
             Destroy(gameObject);
         }
     }
 }
-
