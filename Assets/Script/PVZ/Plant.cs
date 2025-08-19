@@ -4,6 +4,8 @@ public class Plant : MonoBehaviour
 {
     public int health;
 
+    public Tile parentTile;
+
     [Header("Debug Settings")]
     public bool enableDebug = false;
 
@@ -22,7 +24,7 @@ public class Plant : MonoBehaviour
     {
         health -= damage;
 
-        if (hitFlash != null) hitFlash.Flash();
+        if (hitFlash != null) hitFlash.TriggerFlash();
 
         if (enableDebug)
             Debug.Log($"[Plant] {gameObject.name} took {damage} damage, HP left: {health}");
@@ -34,4 +36,13 @@ public class Plant : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    private void OnDestroy()
+    {
+        if (parentTile != null)
+        {
+            parentTile.hasPlant = false;
+            parentTile.plantedObject = null; // reset reference agar tile benar-benar kosong
+        }
+    }
+
 }

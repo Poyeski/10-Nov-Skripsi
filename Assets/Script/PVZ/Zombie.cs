@@ -19,10 +19,19 @@ public class Zombie : MonoBehaviour
 
     private SpriteRenderer sr;
     private Color originalColor;
-    private HitFlash hitFlash;
+    private HitFlashHybrid hitFlash;
+
+    private bool isFrozen;   // dipakai beneran
+
+    public bool IsFrozen => isFrozen; // <- properti publik biar bisa dibaca script lain
+
+    private AudioSource source;
+    public AudioClip[] groans;
+
 
     private void Start()
     {
+
         health = type.health;
         speed = type.speed;
         damage = type.damage;
@@ -33,10 +42,19 @@ public class Zombie : MonoBehaviour
         sr.sprite = type.sprite;
         originalColor = sr.color;
 
-        hitFlash = GetComponent<HitFlash>();
+        hitFlash = GetComponent<HitFlashHybrid>();
 
         if (enableDebug)
             Debug.Log($"[Zombie] Spawned: {gameObject.name} | HP: {health}, DMG: {damage}, SPD: {speed}");
+        
+        source = GetComponent<AudioSource>();
+
+        Invoke("Groan", Random.Range(1f, 20f));
+    }
+
+    void Groan()
+    {
+        source.PlayOneShot(groans[Random.Range(0, groans.Length)]);
     }
 
     private void Update()
@@ -62,7 +80,7 @@ public class Zombie : MonoBehaviour
         if (!canEat || !targetPlant) return;
 
         canEat = false;
-        Invoke("ResetEatCooldown", eatCooldown);
+        Invoke(nameof(ResetEatCooldown), eatCooldown);
 
         targetPlant.Hit(damage);
 
@@ -80,9 +98,16 @@ public class Zombie : MonoBehaviour
         }
     }
 
-    public void Hit(int damage)
+    public void Hit(int damage, bool freeze)
     {
+        source.PlayOneShot(type.hitClips[Random.Range(0, type.hitClips.Length)]);
+        
         health -= damage;
+
+        if (freeze)
+        {
+            Freeze();
+        }
 
         if (hitFlash != null) hitFlash.Flash();
 
@@ -95,5 +120,27 @@ public class Zombie : MonoBehaviour
                 Debug.Log($"[Zombie] {gameObject.name} died");
             Destroy(gameObject);
         }
+    }
+
+    void Freeze()
+    {
+        CancelInvoke(nameof(UnFreeze));
+        sr.color = Color.blue;
+        speed = type.speed / 2;
+        isFrozen = true;
+        Invoke(nameof(UnFreeze), 5);
+
+        if (enableDebug)
+            Debug.Log($"[Zombie] {gameObject.name} frozen for 5s");
+    }
+
+    void UnFreeze()
+    {
+        sr.color = originalColor;
+        speed = type.speed;
+        isFrozen = false;
+
+        if (enableDebug)
+            Debug.Log($"[Zombie] {gameObject.name} unfrozen");
     }
 }

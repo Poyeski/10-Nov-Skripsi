@@ -11,6 +11,8 @@ public class ZombieType : ScriptableObject
     public float range = 0.5f;
     public float eatCooldown = 1f;
 
+    public AudioClip[] hitClips;
+
     public Sprite sprite;
     public Sprite deathSprite;
 

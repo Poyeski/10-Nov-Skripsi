@@ -114,6 +114,9 @@ MonoBehaviour:
   shootMask:
     serializedVersion: 2
     m_Bits: 512
+  shootClips:
+  - {fileID: 8300000, guid: f5049ea837e4e3f4fbe46fe0d893bb18, type: 3}
+  - {fileID: 8300000, guid: ba4f80f2f1a50754198e53aab2954502, type: 3}
 --- !u!114 &17701176510953128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,6 +191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashColor: {r: 0.554717, g: 0.554717, b: 0.554717, a: 1}
   flashDuration: 0.1
+  debugLog: 1
 --- !u!1 &2448905482898101059
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ZombieSpawner : MonoBehaviour
 {
@@ -13,9 +15,15 @@ public class ZombieSpawner : MonoBehaviour
     [Header("Debug Settings")]
     public bool enableDebug = false; // toggle untuk debug
 
+    public int zombieMax;
+    public int zombiesSpawned;
+
+    public float zombieDelay = 5;
+
+    public Slider progressBar;
     private void Start()
     {
-        InvokeRepeating("SpawnZombie", 2, 5);
+        InvokeRepeating("SpawnZombie", 10, zombieDelay);
     
         foreach(ZombieTypeProb zom in zombieTypes)
         {
@@ -24,10 +32,20 @@ public class ZombieSpawner : MonoBehaviour
                 probList.Add(zom.type);
             }
         }
+
+        progressBar.maxValue = zombieMax;
+    }
+
+    private void Update()
+    {
+      progressBar.value = zombiesSpawned;
     }
 
     void SpawnZombie()
     {
+        if (zombiesSpawned >= zombieMax)
+            return;
+        zombiesSpawned++;
         int r = Random.Range(0, spawnpoints.Length);
         GameObject myZombie = Instantiate(zombie, spawnpoints[r].position, Quaternion.identity);
         myZombie.GetComponent<Zombie>().type = probList[Random.Range(0, probList.Count)];

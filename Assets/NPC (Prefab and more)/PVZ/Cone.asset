@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Cone
   m_EditorClassIdentifier: Assembly-CSharp::ZombieType
   health: 15
-  speed: 0.3
+  speed: 0.1
   damage: 1
   range: 0.5
   eatCooldown: 1
+  hitClips:
+  - {fileID: 8300000, guid: 72d8f9cc783ce7f479bff90230bb8cd9, type: 3}
+  - {fileID: 8300000, guid: e5277824d89348a4aaa87f27bce3ee98, type: 3}
   sprite: {fileID: 21300000, guid: 27e1b4b27b74cc349b2223987236cd50, type: 3}
   deathSprite: {fileID: 21300000, guid: 6c8c7c0fdba608c408934932eff12ac6, type: 3}

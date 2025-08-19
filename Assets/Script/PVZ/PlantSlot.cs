@@ -24,9 +24,9 @@ public class PlantSlot : MonoBehaviour
 
     private void BuyPlant()
     {
-        if (gms.suns >= price && !gms.currentPlant)
+        if (gms.sun >= price && !gms.currentPlant)
         {
-            gms.suns -= price;
+            gms.sun -= price;
             gms.BuyPlant(plantObject, plantSprite);
         }
         

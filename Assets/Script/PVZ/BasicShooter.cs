@@ -15,8 +15,13 @@ public class BasicShooter : MonoBehaviour
 
     private GameObject target;
 
+
+    private AudioSource source;
+    public AudioClip[] shootClips;
+
     private void Start()
     {
+        source = gameObject.AddComponent<AudioSource>();
         //Invoke("ResetCooldown", cooldown);
         canShoot = true;
     }
@@ -57,6 +62,8 @@ public class BasicShooter : MonoBehaviour
         if (cooldownTimer > 0) return;
 
         cooldownTimer = cooldown; // reset timer
+
+        source.PlayOneShot(shootClips[Random.Range(0, shootClips.Length)]);
 
         GameObject myBullet = Instantiate(bullet, shootOrigin.position, Quaternion.identity);
         myBullet.GetComponent<BulletPVZ>().SetDirection(Vector2.right);

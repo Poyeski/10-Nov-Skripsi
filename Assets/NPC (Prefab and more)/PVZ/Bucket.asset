@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Bucket
   m_EditorClassIdentifier: Assembly-CSharp::ZombieType
   health: 20
-  speed: 0.3
+  speed: 0.1
   damage: 1
   range: 0.5
   eatCooldown: 1
+  hitClips:
+  - {fileID: 8300000, guid: 9f0ec8d8227b7d1418b0faf761fef047, type: 3}
+  - {fileID: 8300000, guid: 691e56691ece8b34895f28164d7860fe, type: 3}
   sprite: {fileID: 21300000, guid: 008f0d3f8110c8744a849329e50e51ce, type: 3}
   deathSprite: {fileID: 21300000, guid: 6c8c7c0fdba608c408934932eff12ac6, type: 3}

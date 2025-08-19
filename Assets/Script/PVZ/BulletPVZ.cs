@@ -3,7 +3,9 @@ using UnityEngine;
 public class BulletPVZ : MonoBehaviour
 {
     public int damage;
-    public float speed = 0.8f;
+    public float speed = 0.1f;
+
+    public bool freeze;
 
     //private void Update()
     //{
@@ -34,7 +36,7 @@ public class BulletPVZ : MonoBehaviour
     {
         if (other.TryGetComponent<Zombie>(out Zombie zombie))
         {
-            zombie.Hit(damage);
+            zombie.Hit(damage, freeze);
             Destroy(gameObject); // langsung destroy
         }
     }

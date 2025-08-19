@@ -13,6 +13,6 @@ public class SunSpawner : MonoBehaviour
     {
         GameObject mySun = Instantiate(sunObject, new Vector3(Random.Range(-8.35f, 8.35f), 5f, 0), Quaternion.identity);
         mySun.GetComponent<Sun>().dropToYPos = Random.Range(2f, -3f);
-        Invoke("SpawnSun", Random.Range(4, 10));
+        Invoke("SpawnSun", Random.Range(8, 16));
     }
 }
