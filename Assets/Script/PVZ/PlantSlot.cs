@@ -18,7 +18,7 @@ public class PlantSlot : MonoBehaviour
 
     private void Start()
     {
-        gms = GameObject.Find("GameManager").GetComponent<GameManager>();
+        gms = GameObject.Find("PVZGameManager").GetComponent<GameManager>();
         GetComponent<Button>().onClick.AddListener(BuyPlant);
     }
 

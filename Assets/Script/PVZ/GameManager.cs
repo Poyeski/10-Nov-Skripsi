@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEditor.SearchService;
 
 public class GameManager : MonoBehaviour
 {
@@ -25,6 +27,19 @@ public class GameManager : MonoBehaviour
         source = GetComponent<AudioSource>();
         if (sunSource == null)
             sunSource = gameObject.AddComponent<AudioSource>();
+    }
+
+    public void Win()
+    {
+        if (SceneManager.GetActiveScene().buildIndex + 1 > SceneManager.sceneCountInBuildSettings - 1)
+        {
+            SceneManager.LoadScene(0);
+            return; 
+        } else
+        {
+            PlayerPrefs.SetInt("levelSave", SceneManager.GetActiveScene().buildIndex + 1);
+        }
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     void Update()

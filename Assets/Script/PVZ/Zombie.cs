@@ -28,6 +28,7 @@ public class Zombie : MonoBehaviour
     private AudioSource source;
     public AudioClip[] groans;
 
+    public bool LastZombie;
 
     private void Start()
     {
@@ -116,6 +117,7 @@ public class Zombie : MonoBehaviour
 
         if (health <= 0)
         {
+            GameObject.Find("PVZGameManager").GetComponent<GameManager>().Win();           
             if (enableDebug)
                 Debug.Log($"[Zombie] {gameObject.name} died");
             Destroy(gameObject);

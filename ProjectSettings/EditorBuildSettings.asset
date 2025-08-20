@@ -6,6 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/PVZ Tutorial/Main Menu.unity
+    guid: 287f722ceacd894498db554f3bf52b2a
+  - enabled: 1
+    path: Assets/Scenes/PVZ Tutorial/Level01.unity
+    guid: 4c705e00e3aaa1241b829d19d3c70e78
+  - enabled: 1
+    path: Assets/Scenes/PVZ Tutorial/Level02.unity
+    guid: e0e0ebf8a0c069e4bac3e5ec4694d87d
+  - enabled: 1
+    path: Assets/Scenes/PVZ Tutorial/Level03.unity
+    guid: afd02455125b65449b70d92cdcd4024a
+  - enabled: 1
     path: Assets/Scenes/TutorialFinished.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:

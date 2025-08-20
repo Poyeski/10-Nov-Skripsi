@@ -54,6 +54,11 @@ public class ZombieSpawner : MonoBehaviour
         {
             Debug.Log($"[ZombieSpawner] Spawned at index {r}, name: {spawnpoints[r].name}");
         }
+
+        if (zombiesSpawned >= zombieMax)
+        {
+            myZombie.GetComponent<Zombie>().LastZombie = true;
+        }
     }
 
 
