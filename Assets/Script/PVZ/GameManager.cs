@@ -1,13 +1,15 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEditor.SearchService;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Plant Placement")]
     public GameObject currentPlant;
     public Sprite currentPlantSprite;
+    public int currentPlantPrice;
     public Transform tiles;
     public LayerMask tileMask;
 
@@ -20,7 +22,17 @@ public class GameManager : MonoBehaviour
 
     [Header("Audio")]
     public AudioClip plantSFX;
+    public AudioClip shovelSFX;   // <<< tambahin ini
     private AudioSource source;
+
+    [Header("Shovel System")]
+    public bool shovelMode = false;
+    public Image shovelPanelUI;   // assign ke ShovelPanel
+    public Image cursorShovelUI;  // assign ke Image (sprite Shovel)
+    private Tile hoveredTile;
+
+    public float refundRate = 0.5f; // 50% dari harga
+
 
     void Start()
     {
@@ -44,6 +56,8 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        HandleShovelMode();
+
         // Update UI Sun
         sunText.text = sun.ToString();
 
@@ -66,6 +80,44 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        if (shovelMode)
+        {
+            if (hitTile.collider)
+            {
+                Tile tile = hitTile.collider.GetComponent<Tile>();
+                if (tile != null && tile.hasPlant && tile.plantedObject != null)
+                {
+                    // tampilkan shovel cursor di atas plant
+                    cursorShovelUI.gameObject.SetActive(true);
+                    Vector3 worldPos = tile.transform.position;
+                    Vector3 screenPos = Camera.main.WorldToScreenPoint(worldPos);
+                    cursorShovelUI.transform.position = screenPos + new Vector3(0, 30f, 0); // offset dikit ke atas
+                }
+                else
+                {
+                    cursorShovelUI.gameObject.SetActive(false);
+                }
+            }
+            else
+            {
+                cursorShovelUI.gameObject.SetActive(false);
+            }
+            if (Input.GetMouseButtonDown(0) && hitTile.collider)
+            {
+                Tile tile = hitTile.collider.GetComponent<Tile>();
+                if (tile != null && tile.hasPlant && tile.plantedObject != null)
+                {
+                    Destroy(tile.plantedObject);
+                    tile.hasPlant = false;
+                    tile.plantedObject = null;
+
+                    cursorShovelUI.gameObject.SetActive(false); // hilangkan shovel cursor
+                    UnselectShovel(); // otomatis batal setelah remove
+                }
+            }
+
+        }
+
         // --- Sun Collect ---
         if (Input.GetMouseButtonDown(0))
         {
@@ -83,34 +135,138 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Sun collected! Total sun: " + sun);
             }
         }
+        // Kalau klik kanan, cancel selection
+        if (Input.GetMouseButtonDown(1)) // 1 = klik kanan
+        {
+            CancelPlantSelection();
+        }
+
+        // --- SHOVEL --- //
+        if (Input.GetMouseButtonDown(1) && shovelMode) // klik kanan untuk unselect
+        {
+            UnselectShovel();
+        }
+
     }
 
     void Plant(GameObject tileObj)
     {
         if (currentPlant == null) return;
 
+        // Cek cukup sun sebelum tanam
+        if (sun < currentPlantPrice) return;
+
+        // Spawn tanaman
         GameObject plantObj = Instantiate(currentPlant, tileObj.transform.position, Quaternion.identity);
 
         Tile tile = tileObj.GetComponent<Tile>();
         tile.hasPlant = true;
-        tile.plantedObject = plantObj;                     // simpan reference ke plantedObject
+        tile.plantedObject = plantObj;
 
         Plant plantScript = plantObj.GetComponent<Plant>();
         if (plantScript != null)
-            plantScript.parentTile = tile;                // kasih tahu plant tile mana tempatnya
+            plantScript.parentTile = tile;
+
+        // --- POTONG SUN DI SINI ---
+        sun -= currentPlantPrice;
 
         if (source != null && plantSFX != null)
             source.PlayOneShot(plantSFX);
 
+        // Reset selection setelah tanam
         currentPlant = null;
         currentPlantSprite = null;
+        currentPlantPrice = 0;
+
+       
     }
+
 
 
     // Optional: untuk membeli plant
-    public void BuyPlant(GameObject plant, Sprite sprite)
+    public void BuyPlant(GameObject plant, Sprite sprite, int price)
     {
         currentPlant = plant;
         currentPlantSprite = sprite;
+        currentPlantPrice = price;
+    }
+
+    public void CancelPlantSelection()
+    {
+        currentPlant = null;
+        currentPlantSprite = null;
+        currentPlantPrice = 0;
+    }
+
+    public void SelectShovel()
+    {
+        shovelMode = true;
+        cursorShovelUI.gameObject.SetActive(false); // belum ada hover
+        Debug.Log("Shovel Selected");
+    }
+
+    public void UnselectShovel()
+    {
+        shovelMode = false;
+        cursorShovelUI.gameObject.SetActive(false); // hilangkan cursor shovel
+        Debug.Log("Shovel Unselected");
+    }
+
+    void HandleShovelMode()
+    {
+        if (!shovelMode) return;
+
+        // batal dengan klik kanan
+        if (Input.GetMouseButtonDown(1))
+        {
+            UnselectShovel();
+            return;
+        }
+
+        // raycast ke tile
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
+
+        if (hit.collider != null)
+        {
+            Tile tile = hit.collider.GetComponent<Tile>();
+
+            if (tile != null && tile.hasPlant && tile.plantedObject != null)
+            {
+                hoveredTile = tile;
+
+                // tampilkan shovel cursor di atas tile
+                cursorShovelUI.gameObject.SetActive(true);
+                Vector3 worldPos = tile.transform.position;
+                Vector3 screenPos = Camera.main.WorldToScreenPoint(worldPos);
+                cursorShovelUI.transform.position = screenPos + new Vector3(0, 30f, 0); // offset biar pas di atas plant
+
+                // klik kiri → remove plant
+                if (Input.GetMouseButtonDown(0))
+                {
+                    Destroy(tile.plantedObject);
+                    tile.hasPlant = false;
+                    tile.plantedObject = null;
+
+                    if (source != null && shovelSFX != null)
+                        source.PlayOneShot(shovelSFX);  // <<< mainkan suara shovel
+
+
+                    cursorShovelUI.gameObject.SetActive(false);
+                    UnselectShovel(); // shovel hilang setelah pakai
+                }
+            }
+            else
+            {
+                cursorShovelUI.gameObject.SetActive(false);
+                hoveredTile = null;
+            }
+        }
+        else
+        {
+            cursorShovelUI.gameObject.SetActive(false);
+            hoveredTile = null;
+        }
     }
 }
+

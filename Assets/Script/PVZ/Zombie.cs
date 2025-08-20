@@ -30,6 +30,8 @@ public class Zombie : MonoBehaviour
 
     public bool LastZombie;
 
+    public bool dead;
+
     private void Start()
     {
 
@@ -117,7 +119,11 @@ public class Zombie : MonoBehaviour
 
         if (health <= 0)
         {
-            GameObject.Find("PVZGameManager").GetComponent<GameManager>().Win();           
+            if (LastZombie)
+                GameObject.Find("PVZGameManager").GetComponent<GameManager>().Win();
+            dead = true;
+
+            
             if (enableDebug)
                 Debug.Log($"[Zombie] {gameObject.name} died");
             Destroy(gameObject);

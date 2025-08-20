@@ -13,6 +13,7 @@ public class GameOver : MonoBehaviour
 
     private AudioSource source;
 
+
     private void Start()
     {
         source = GetComponent<AudioSource>();
@@ -23,7 +24,7 @@ public class GameOver : MonoBehaviour
         //layer = cari yang namanya
         if (other.gameObject.layer == 9)
         {
-            if(hasLost)
+            if(hasLost || other.GetComponent<Zombie>().dead)
             {
                 return;
             }

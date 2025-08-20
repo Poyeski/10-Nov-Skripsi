@@ -11,6 +11,8 @@ public class Plant : MonoBehaviour
 
     private HitFlash hitFlash;
 
+    public PlantSlot slot; 
+
     private void Start()
     {
         gameObject.layer = LayerMask.NameToLayer("Plant");

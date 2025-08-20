@@ -22,15 +22,30 @@ public class PlantSlot : MonoBehaviour
         GetComponent<Button>().onClick.AddListener(BuyPlant);
     }
 
+    //private void BuyPlant()
+    //{
+    //    //if (gms.sun >= price && !gms.currentPlant)
+    //    //{
+    //    //    gms.sun -= price;
+    //    //    gms.BuyPlant(plantObject, plantSprite);
+    //    //}
+    //    if (gms.sun >= price)
+    //    {
+    //        gms.sun -= price;
+    //        gms.BuyPlant(plantObject, plantSprite);
+    //    }
+
+    //}
     private void BuyPlant()
     {
-        if (gms.sun >= price && !gms.currentPlant)
-        {
-            gms.sun -= price;
-            gms.BuyPlant(plantObject, plantSprite);
-        }
-        
+        // Cek apakah kita sudah pilih plant yang sama
+        if (gms.currentPlant == plantObject) return;
+
+        // Kalau beda, set plant baru, TANPA potong sun
+        gms.BuyPlant(plantObject, plantSprite, price);
     }
+
+
 
     private void OnValidate()
     {
