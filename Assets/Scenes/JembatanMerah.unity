@@ -5736,11 +5736,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc4ab01c6049d3947b018155eddd839b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  plantSprite: {fileID: 21300000, guid: a4348502bd2df0e4cb5c6c08b61000ae, type: 3}
-  plantObject: {fileID: 8235222437875931546, guid: 39412fc31e28af84b8aea3d0b7e23ecf, type: 3}
+  plantSprite: {fileID: -8315351406905092412, guid: 4a44f9498332249489b45bd6dc22695c, type: 3}
+  plantObject: {fileID: 1208191340841552379, guid: e4239bfee0bf2cf4dbacdeb3d23e8dd8, type: 3}
   icon: {fileID: 997391333}
   priceText: {fileID: 433914322}
-  price: 175
+  price: 150
 --- !u!1 &427492255
 GameObject:
   m_ObjectHideFlags: 0
@@ -6222,7 +6222,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 175
+  m_text: 150
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ab88ffa0bedfb8419c4016e9d0edbb4, type: 2}
   m_sharedMaterial: {fileID: -194790808498302186, guid: 6ab88ffa0bedfb8419c4016e9d0edbb4, type: 2}
@@ -8490,8 +8490,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc4ab01c6049d3947b018155eddd839b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  plantSprite: {fileID: 21300000, guid: 44c080818f56d904b8479dcc50dae08f, type: 3}
-  plantObject: {fileID: 5398803185978159720, guid: 5adad0c4ff6c2be438f3958bcd5b68b4, type: 3}
+  plantSprite: {fileID: -7050993540882883828, guid: 636463dfe0ff9134095660601305e9f3, type: 3}
+  plantObject: {fileID: 5398803185978159720, guid: 33b1b06fd1d7498408e8d2c6e358a311, type: 3}
   icon: {fileID: 1265804312}
   priceText: {fileID: 966552244}
   price: 50
@@ -12777,7 +12777,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a4348502bd2df0e4cb5c6c08b61000ae, type: 3}
+  m_Sprite: {fileID: -8315351406905092412, guid: 4a44f9498332249489b45bd6dc22695c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -13758,7 +13758,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4cd777ef3f066ed4fb3e37966c0f9dc1, type: 3}
+  m_Sprite: {fileID: -1179701456905688591, guid: cf749c6af3173fe439ee97fe73477fc7, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -15170,7 +15170,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 44c080818f56d904b8479dcc50dae08f, type: 3}
+  m_Sprite: {fileID: -7050993540882883828, guid: 636463dfe0ff9134095660601305e9f3, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -19442,7 +19442,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 50
+  m_text: 75
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ab88ffa0bedfb8419c4016e9d0edbb4, type: 2}
   m_sharedMaterial: {fileID: -194790808498302186, guid: 6ab88ffa0bedfb8419c4016e9d0edbb4, type: 2}
@@ -21184,11 +21184,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc4ab01c6049d3947b018155eddd839b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  plantSprite: {fileID: 21300000, guid: 4cd777ef3f066ed4fb3e37966c0f9dc1, type: 3}
-  plantObject: {fileID: 1208191340841552379, guid: 6e58de19ac5548b419d4056565201e33, type: 3}
+  plantSprite: {fileID: -1179701456905688591, guid: cf749c6af3173fe439ee97fe73477fc7, type: 3}
+  plantObject: {fileID: 1208191340841552379, guid: dfec551c434dbfc46afccd1f99f06c40, type: 3}
   icon: {fileID: 1144440132}
   priceText: {fileID: 1748473414}
-  price: 50
+  price: 75
 --- !u!1 &1843413553
 GameObject:
   m_ObjectHideFlags: 0
