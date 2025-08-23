@@ -15,7 +15,7 @@ PrefabInstance:
     - target: {fileID: 3123490811699696985, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1485642374961073565, guid: 16781a1d6352e834bb809ade91f072bd, type: 3}
+      objectReference: {fileID: 7656312915051813795, guid: 0f6ec44b1cf42a44999e43e594abebf7, type: 3}
     - target: {fileID: 3123490811699696985, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -46,19 +46,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4161049966726513680, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 3.55
+      value: 1.565
       objectReference: {fileID: 0}
     - target: {fileID: 4161049966726513680, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 3.76
+      value: 1.24
       objectReference: {fileID: 0}
     - target: {fileID: 7306974577747453514, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.01
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7306974577747453514, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.038
       objectReference: {fileID: 0}
     - target: {fileID: 7306974577747453514, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_LocalPosition.y
