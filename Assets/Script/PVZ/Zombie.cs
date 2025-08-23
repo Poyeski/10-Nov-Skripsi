@@ -34,7 +34,6 @@ public class Zombie : MonoBehaviour
 
     private void Start()
     {
-
         health = type.health;
         speed = type.speed;
         damage = type.damage;
@@ -47,13 +46,18 @@ public class Zombie : MonoBehaviour
 
         hitFlash = GetComponent<HitFlashHybrid>();
 
-        if (enableDebug)
-            Debug.Log($"[Zombie] Spawned: {gameObject.name} | HP: {health}, DMG: {damage}, SPD: {speed}");
-        
-        source = GetComponent<AudioSource>();
+        // aktifkan ZombieShooter kalau bisa nembak
+        ZombieShooter zs = GetComponent<ZombieShooter>();
+        if (zs != null)
+        {
+            zs.type = type;
+            zs.enabled = type.canShoot;
+        }
 
+        source = GetComponent<AudioSource>();
         Invoke("Groan", Random.Range(1f, 20f));
     }
+
 
     void Groan()
     {

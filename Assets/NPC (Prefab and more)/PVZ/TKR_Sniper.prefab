@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 17701176510953128}
   - component: {fileID: 4161049966726513680}
   - component: {fileID: -4348673259184050709}
+  - component: {fileID: 4386682833519846921}
   m_Layer: 11
   m_Name: TKR_Sniper
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -102,7 +103,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1208191340841552379}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95a2127bb20027e4a86ae7f60cc53bee, type: 3}
   m_Name: 
@@ -129,7 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a645073605e053649aa74afc3be20a97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plant
-  health: 4
+  health: 5
   parentTile: {fileID: 0}
   enableDebug: 1
   slot: {fileID: 0}
@@ -194,6 +195,28 @@ MonoBehaviour:
   flashColor: {r: 0.554717, g: 0.554717, b: 0.554717, a: 1}
   flashDuration: 0.1
   debugLog: 1
+--- !u!114 &4386682833519846921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1208191340841552379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d969146409783e742b0dbd64fd13b397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantShooter
+  bulletPrefab: {fileID: 2055987819217300626, guid: 652254c9b1654e343a3563d4860251d3, type: 3}
+  shootPoint: {fileID: 7319996765586768260}
+  cooldown: 1
+  range: 15
+  shootMask:
+    serializedVersion: 2
+    m_Bits: 512
+  shootClips:
+  - {fileID: 8300000, guid: f5049ea837e4e3f4fbe46fe0d893bb18, type: 3}
+  - {fileID: 8300000, guid: ba4f80f2f1a50754198e53aab2954502, type: 3}
 --- !u!1 &2448905482898101059
 GameObject:
   m_ObjectHideFlags: 0

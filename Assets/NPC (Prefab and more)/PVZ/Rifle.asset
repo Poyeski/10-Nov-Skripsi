@@ -21,5 +21,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: f8fe306eefb10a341bdd8cf4ee8a65b6, type: 3}
   - {fileID: 8300000, guid: ab34f0e2827ac9144b31efbeffc1d4fe, type: 3}
   - {fileID: 8300000, guid: b9c686fa2a958f247b8f2c8241cd7b22, type: 3}
-  sprite: {fileID: 21300000, guid: 78351df41e3b8334784be833d25d0510, type: 3}
+  sprite: {fileID: -5238339666769860430, guid: f04eaa6708636cc4fb87233cb3f93bf0, type: 3}
   deathSprite: {fileID: 21300000, guid: 6c8c7c0fdba608c408934932eff12ac6, type: 3}
+  canShoot: 1
+  bulletPrefab: {fileID: 2055987819217300626, guid: e0441508d5a3a1247ad57387d26449a1, type: 3}
+  shootRange: 10
+  shootCooldown: 1.5
+  shootDamage: 2

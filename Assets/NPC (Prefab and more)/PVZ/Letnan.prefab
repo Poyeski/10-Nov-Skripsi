@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Letnan
       objectReference: {fileID: 0}
+    - target: {fileID: 1208191340841552379, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
+      propertyPath: m_TagString
+      value: Plant
+      objectReference: {fileID: 0}
     - target: {fileID: 3123490811699696985, guid: 8f4686e51ba459d41b598e93253c518a, type: 3}
       propertyPath: m_Sprite
       value: 

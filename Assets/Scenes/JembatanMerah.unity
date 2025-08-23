@@ -8490,7 +8490,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc4ab01c6049d3947b018155eddd839b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  plantSprite: {fileID: -7050993540882883828, guid: 636463dfe0ff9134095660601305e9f3, type: 3}
+  plantSprite: {fileID: 7656312915051813795, guid: 0f6ec44b1cf42a44999e43e594abebf7, type: 3}
   plantObject: {fileID: 5398803185978159720, guid: 33b1b06fd1d7498408e8d2c6e358a311, type: 3}
   icon: {fileID: 1265804312}
   priceText: {fileID: 966552244}
@@ -13462,10 +13462,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   spawnpoints:
   - {fileID: 685311925}
-  zombie: {fileID: 8679590933812550544, guid: 45bced8544b51d74fa8149e4e5454283, type: 3}
+  zombie: {fileID: 8679590933812550544, guid: 0337ee35baebe1f4d84c317a1f26c08f, type: 3}
   zombieTypes:
-  - type: {fileID: 11400000, guid: ffee828b2047ea5439fc774cf1fe2c21, type: 2}
+  - type: {fileID: 11400000, guid: c3bdf963b9472e74b924b4c9805bd5e9, type: 2}
     probability: 4
+  - type: {fileID: 11400000, guid: 031a3ccc73c86714e86d2cf8e0b87c93, type: 2}
+    probability: 1
+  - type: {fileID: 11400000, guid: 78d31bf478fa01548babb76344a402cb, type: 2}
+    probability: 2
   enableDebug: 1
   zombieMax: 10
   zombiesSpawned: 0
@@ -15170,7 +15174,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7050993540882883828, guid: 636463dfe0ff9134095660601305e9f3, type: 3}
+  m_Sprite: {fileID: 7656312915051813795, guid: 0f6ec44b1cf42a44999e43e594abebf7, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -19919,7 +19923,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!1 &1778701404
 GameObject:
@@ -25096,14 +25100,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.94716984, g: 0.90599704, b: 0.83458173, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 89827ef7169fb774087d37279a11788d, type: 3}
+  m_Sprite: {fileID: -7115419586587888967, guid: 9dc83e3caae527f4f97ada61e96ad92a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

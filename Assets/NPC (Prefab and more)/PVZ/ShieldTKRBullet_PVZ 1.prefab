@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6053554485474213034}
   m_Layer: 0
   m_Name: ShieldTKRBullet_PVZ 1
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,10 +105,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a28f5da1f6bdda54ebf8ae7f10ab17a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damage: 1
   speed: 4
-  freeze: 0
+  damage: 1
   lifetime: 5
+  isZombieBullet: 0
+  moveDirection: {x: 1, y: 0}
+  canFreeze: 0
+  canBurn: 0
+  canSplash: 0
+  splashRadius: 1.5
 --- !u!50 &2568427458657480374
 Rigidbody2D:
   serializedVersion: 5

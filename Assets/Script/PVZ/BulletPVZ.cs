@@ -2,46 +2,39 @@ using UnityEngine;
 
 public class BulletPVZ : MonoBehaviour
 {
-    public int damage;
-    public float speed = 0.1f;
-
-    public bool freeze;
-
-    //private void Update()
-    //{
-    //    transform.position += new Vector3(speed * Time.deltaTime, 0, 0);
-    //}
-
-    private Vector2 direction = Vector2.right;
-    public float lifetime = 5f;
-
-    private void Start()
-    {
-        Destroy(gameObject, lifetime);
-    }
-
-
-
-    public void SetDirection(Vector2 dir)
-    {
-        direction = dir.normalized;
-    }
+    public int damage = 10;
+    public float speed = 5f;
+    public bool isZombieBullet = false;
+    private Vector2 direction = Vector2.right; // default ke kanan (tanaman)
 
     private void Update()
     {
-        transform.position += (Vector3)direction * speed * Time.deltaTime;
+        transform.Translate(direction * speed * Time.deltaTime);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void SetDirection(Vector2 dir, bool zombieBullet)
     {
-        if (other.TryGetComponent<Zombie>(out Zombie zombie))
+        direction = dir.normalized; // pastikan normalisasi
+        isZombieBullet = zombieBullet;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (isZombieBullet && collision.CompareTag("Plant"))
         {
-            zombie.Hit(damage, freeze);
-            Destroy(gameObject); // langsung destroy
+            Plant p = collision.GetComponent<Plant>();
+            if (p != null) p.Hit(damage);
+            Destroy(gameObject);
+        }
+        else if (!isZombieBullet && collision.CompareTag("Zombie"))
+        {
+            Zombie z = collision.GetComponent<Zombie>();
+            if (z != null) z.Hit(damage, freeze: false);
+            Destroy(gameObject);
+        }
+        else if (collision.CompareTag("BulletBlocker"))
+        {
+            Destroy(gameObject);
         }
     }
-
-
-
-
 }

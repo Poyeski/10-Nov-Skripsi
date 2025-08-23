@@ -66,7 +66,7 @@ public class BasicShooter : MonoBehaviour
         source.PlayOneShot(shootClips[Random.Range(0, shootClips.Length)]);
 
         GameObject myBullet = Instantiate(bullet, shootOrigin.position, Quaternion.identity);
-        myBullet.GetComponent<BulletPVZ>().SetDirection(Vector2.right);
+        myBullet.GetComponent<BulletPVZ>().SetDirection(Vector2.left, true);
     }
 
     //private void ResetCooldown()
@@ -74,7 +74,7 @@ public class BasicShooter : MonoBehaviour
     //    canShoot = true;
     //}
 
-    
+
 
     //void Shoot()
     //{
