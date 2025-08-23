@@ -12,6 +12,8 @@ TagManager:
   - Boss
   - VIP
   - ShootableObject
+  - Plant
+  - Zombie
   layers:
   - Default
   - TransparentFX
