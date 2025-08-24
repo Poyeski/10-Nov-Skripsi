@@ -9,8 +9,10 @@ public class BulletPVZ : MonoBehaviour
 
     private void Update()
     {
+        if (PauseController.IsGamePaused) return; // Stop peluru saat pause
         transform.Translate(direction * speed * Time.deltaTime);
     }
+
 
     public void SetDirection(Vector2 dir, bool zombieBullet)
     {

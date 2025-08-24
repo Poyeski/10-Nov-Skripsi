@@ -43,10 +43,12 @@ public class LandMower : MonoBehaviour
 
     private void Update()
     {
+        if (PauseController.IsGamePaused) return; // <<< hentikan gerak saat pause
+
         if (isMoving)
         {
             transform.position += new Vector3(speed * Time.deltaTime, 0, 0);
-
         }
     }
+
 }

@@ -27,11 +27,11 @@ public class ZombieShooter : MonoBehaviour
 
     private void Update()
     {
+        if (PauseController.IsGamePaused) return; // Hentikan logika shoot saat pause
         if (type == null || !type.canShoot) return;
 
         cooldownTimer -= Time.deltaTime;
 
-        // Raycast ke kiri untuk deteksi plant
         RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.left, range, shootMask);
         Debug.DrawRay(transform.position, Vector2.left * range, Color.red);
 
@@ -42,8 +42,10 @@ public class ZombieShooter : MonoBehaviour
         }
     }
 
+
     private void Shoot()
     {
+        if (PauseController.IsGamePaused) return; // <<< Tambahan: hentikan tembak saat pause
         if (cooldownTimer > 0) return;
 
         cooldownTimer = type.shootCooldown; // reset cooldown sesuai data zombie
@@ -61,4 +63,7 @@ public class ZombieShooter : MonoBehaviour
             b.SetDirection(Vector2.left, true); // arah zombie tetap kiri
         }
     }
+
 }
+
+

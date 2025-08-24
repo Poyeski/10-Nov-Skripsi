@@ -26,9 +26,10 @@ public class PlantShooter : MonoBehaviour
 
     private void Update()
     {
+        if (PauseController.IsGamePaused) return; // <<< hentikan semua logika saat pause
+
         cooldownTimer -= Time.deltaTime;
 
-        // Optional: raycast untuk deteksi target
         RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, range, shootMask);
         Debug.DrawRay(transform.position, transform.right * range, Color.green);
 
@@ -41,15 +42,14 @@ public class PlantShooter : MonoBehaviour
 
     private void Shoot()
     {
+        if (PauseController.IsGamePaused) return; // <<< hentikan tembak saat pause
         if (cooldownTimer > 0) return;
 
         cooldownTimer = cooldown; // reset timer
 
         // Play audio
         if (shootClips.Length > 0)
-        {
             source.PlayOneShot(shootClips[Random.Range(0, shootClips.Length)]);
-        }
 
         // Instantiate bullet
         GameObject bullet = Instantiate(bulletPrefab, shootPoint.position, Quaternion.identity);
@@ -60,4 +60,5 @@ public class PlantShooter : MonoBehaviour
             b.SetDirection(Vector2.right, false);
         }
     }
+
 }

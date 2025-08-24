@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class SunFlower : MonoBehaviour
@@ -7,16 +8,30 @@ public class SunFlower : MonoBehaviour
 
     private void Start()
     {
-        InvokeRepeating("SpawnSun", cooldown, cooldown);
+        StartCoroutine(SunFlowerRoutine());
     }
 
-    //void SpawnSun()
-    //{
-    //    GameObject mySun = Instantiate(sunObject, new Vector3(transform.position.x + Random.Range(-0.5f, 0.5f), transform.position.y + Random.Range(0f, 0.5f), 0), Quaternion.identity);
-    //    mySun.GetComponent<Sun>().dropToYPos = transform.position.y - 1;
-    //}
+    private IEnumerator SunFlowerRoutine()
+    {
+        float timer = 0f;
 
-    void SpawnSun()
+        while (true)
+        {
+            if (!PauseController.IsGamePaused)
+                timer += Time.deltaTime;
+
+            if (timer >= cooldown)
+            {
+                SpawnSun();
+                timer = 0f;
+            }
+
+            yield return null;
+        }
+    }
+
+
+    private void SpawnSun()
     {
         GameObject mySun = Instantiate(
             sunObject,
@@ -29,12 +44,8 @@ public class SunFlower : MonoBehaviour
         Sun sunScript = mySun.GetComponent<Sun>();
         if (sunScript != null)
         {
-            sunScript.randomizeXOnSpawn = false; // supaya ga random ulang
+            sunScript.randomizeXOnSpawn = false;
             sunScript.dropToYPos = transform.position.y - 1;
         }
     }
-
-
-
-
 }

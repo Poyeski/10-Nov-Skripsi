@@ -32,6 +32,8 @@ public class Zombie : MonoBehaviour
 
     public bool dead;
 
+    private float groanTimer;
+
     private void Start()
     {
         health = type.health;
@@ -66,6 +68,8 @@ public class Zombie : MonoBehaviour
 
     private void Update()
     {
+        if (PauseController.IsGamePaused) return; // <<< hentikan update saat pause
+
         RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.left, range, plantMask);
 
         if (hit.collider)
@@ -84,6 +88,7 @@ public class Zombie : MonoBehaviour
 
     void Eat()
     {
+        if (PauseController.IsGamePaused) return; // <<< hentikan makan saat pause
         if (!canEat || !targetPlant) return;
 
         canEat = false;
@@ -99,6 +104,8 @@ public class Zombie : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (PauseController.IsGamePaused) return; // <<< hentikan movement saat pause
+
         if (!targetPlant)
         {
             transform.position -= new Vector3(speed * Time.fixedDeltaTime, 0, 0);

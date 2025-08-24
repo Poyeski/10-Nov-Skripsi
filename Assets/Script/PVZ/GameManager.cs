@@ -37,6 +37,9 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         source = GetComponent<AudioSource>();
+        if (source == null) source = gameObject.AddComponent<AudioSource>();
+
+        source = GetComponent<AudioSource>();
         if (sunSource == null)
             sunSource = gameObject.AddComponent<AudioSource>();
     }

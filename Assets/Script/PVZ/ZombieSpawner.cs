@@ -43,6 +43,8 @@ public class ZombieSpawner : MonoBehaviour
 
     void SpawnZombie()
     {
+        if (PauseController.IsGamePaused) return; // <<< hentikan spawn saat pause
+
         if (zombiesSpawned >= zombieMax)
             return;
         zombiesSpawned++;
@@ -51,17 +53,13 @@ public class ZombieSpawner : MonoBehaviour
         myZombie.GetComponent<Zombie>().type = probList[Random.Range(0, probList.Count)];
 
         if (enableDebug)
-        {
             Debug.Log($"[ZombieSpawner] Spawned at index {r}, name: {spawnpoints[r].name}");
-        }
 
         if (zombiesSpawned >= zombieMax)
         {
             myZombie.GetComponent<Zombie>().LastZombie = true;
         }
     }
-
-
 }
 
 [System.Serializable]
