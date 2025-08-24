@@ -18,6 +18,7 @@ public class Wave
     public List<WaveZombie> zombies;    // List tipe zombie
     public float waveStartDelay = 2f;   // Delay sebelum wave mulai
     public int totalZombies = 5;        // Total zombie yang ingin spawn di wave
+    public int initialSpawnCount = 1;   // Jumlah zombie langsung spawn di awal wave (multi-lane)
 }
 
 public class WaveManager : MonoBehaviour
@@ -84,41 +85,68 @@ public class WaveManager : MonoBehaviour
             spawnedCount++;
         }
 
-        // Spawn sisanya
+        // Spawn initialSpawnCount (multi-lane) tapi tidak lebih dari spawnPoints.Length
+        int initialToSpawn = Mathf.Min(currentWave.initialSpawnCount, spawnPoints.Length);
+        List<int> availablePoints = new List<int>();
+        for (int i = 0; i < spawnPoints.Length; i++) availablePoints.Add(i);
+
+        for (int i = 0; i < initialToSpawn; i++)
+        {
+            int index = availablePoints[Random.Range(0, availablePoints.Count)];
+            availablePoints.Remove(index);
+
+            // Pilih tipe zombie acak dari wave (kecuali firstSpawn yang sudah muncul)
+            WaveZombie z = currentWave.zombies[Random.Range(0, currentWave.zombies.Count)];
+            if (first != null && z == first) z = currentWave.zombies.Find(x => x != first);
+
+            yield return StartCoroutine(SpawnZombie(z, spawnPoints[index]));
+            spawnedCount++;
+        }
+
+        // Spawn acak bertahap
         List<WaveZombie> availableZombies = new List<WaveZombie>(currentWave.zombies);
         if (first != null) availableZombies.Remove(first);
 
+        bool canSpawnFreely = false;
+
         while (spawnedCount < totalZombiesInWave)
         {
-            if (availableZombies.Count == 0)
-                availableZombies.AddRange(currentWave.zombies); // reset list
-
             WaveZombie z = availableZombies[Random.Range(0, availableZombies.Count)];
 
-            yield return StartCoroutine(SpawnZombie(z));
+            // Spawn 1 per 1 untuk awal-awal wave
+            if (!canSpawnFreely)
+            {
+                // Tunggu salah satu zombie mati sebelum spawn berikut
+                while (FindObjectsOfType<Zombie>().Length > 0)
+                {
+                    UpdateProgressBar();
+                    yield return null;
+                }
+
+                canSpawnFreely = true; // setelah beberapa zombie awal mati, spawn bebas
+            }
+
+            Transform spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
+            yield return StartCoroutine(SpawnZombie(z, spawn));
             spawnedCount++;
         }
 
         // Tunggu semua zombie mati sebelum wave berikut
-        int safetyCounter = 0;
-        while (FindObjectsOfType<Zombie>().Length > 0 && safetyCounter < 10000)
+        while (FindObjectsOfType<Zombie>().Length > 0)
         {
             UpdateProgressBar();
             yield return null;
-            safetyCounter++;
         }
-
-        if (safetyCounter >= 10000)
-            Debug.LogWarning("WaveManager: Possible zombie infinite loop detected!");
 
         UpdateProgressBar(true);
 
         StartCoroutine(StartNextWave());
     }
 
-    IEnumerator SpawnZombie(WaveZombie waveZombie)
+    IEnumerator SpawnZombie(WaveZombie waveZombie, Transform spawn = null)
     {
-        Transform spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
+        if (spawn == null)
+            spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
 
         if (debugLogs)
             Debug.Log($"[WaveManager] Spawning {waveZombie.type.name} at {spawn.name}");
