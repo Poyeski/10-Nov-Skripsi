@@ -1,195 +1,227 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-[System.Serializable]
-public class WaveZombie
+namespace PVZ
 {
-    public ZombieType type;          // Type zombie (SO)
-    public float spawnRate = 2f;     // Delay antar spawn zombie tipe ini
-    public bool firstSpawn = false;  // Apakah zombie ini harus spawn pertama kali di wave
-}
-
-[System.Serializable]
-public class Wave
-{
-    public string waveName = "Wave";
-    public List<WaveZombie> zombies;    // List tipe zombie
-    public float waveStartDelay = 2f;   // Delay sebelum wave mulai
-    public int totalZombies = 5;        // Total zombie yang ingin spawn di wave
-    public int initialSpawnCount = 1;   // Jumlah zombie langsung spawn di awal wave (multi-lane)
-}
-
-public class WaveManager : MonoBehaviour
-{
-    [Header("Wave Settings")]
-    public List<Wave> waves;
-    public GameObject zombiePrefab;
-    public Transform[] spawnPoints;
-    public Slider progressBar;
-    public RectTransform flagPrefab;
-    public Transform flagParent;
-    public bool debugLogs = true;
-
-    private int currentWaveIndex = -1;
-    private int zombiesKilled = 0;
-    private int totalZombiesInWave = 0;
-
-    void Start()
+    [System.Serializable]
+    public class ZombieSpawnData
     {
-        SetupFlags();
-        StartCoroutine(StartNextWave());
+        public ZombieType zombieType;
+        public int count = 5;
+        public float spawnInterval = 2f;
     }
 
-    void SetupFlags()
+    [System.Serializable]
+    public class WaveConfig
     {
-        if (flagPrefab == null || flagParent == null || waves.Count == 0) return;
-
-        for (int i = 0; i < waves.Count; i++)
-        {
-            RectTransform flag = Instantiate(flagPrefab, flagParent);
-            float normalizedPos = i / (float)(waves.Count - 1);
-            flag.anchorMin = new Vector2(1f - normalizedPos, flag.anchorMin.y);
-            flag.anchorMax = new Vector2(1f - normalizedPos, flag.anchorMax.y);
-            flag.anchoredPosition = Vector2.zero;
-            flag.name = $"Flag_{i + 1}";
-        }
+        public ZombieType firstZombie;
+        public List<ZombieSpawnData> zombies;
+        public bool spawnAllLanes = false;
     }
 
-    IEnumerator StartNextWave()
+    public class WaveManager : MonoBehaviour
     {
-        currentWaveIndex++;
-        if (currentWaveIndex >= waves.Count)
+        [Header("Spawn Points per Lane")]
+        public Transform[] spawnPoints;
+
+        [Header("Wave Settings")]
+        public List<WaveConfig> waveConfigs;
+
+        [Header("UI Settings")]
+        public Slider progressBar;
+        public GameObject flagPrefab;
+        public Transform flagParent;
+
+        [Header("Progress Anim Settings")]
+        public bool smoothProgress = true;
+        [Range(0.01f, 2f)] public float minFillDuration = 0.15f;
+        [Range(0.01f, 3f)] public float maxFillDuration = 0.60f;
+        public bool dynamicDuration = true;
+        [Range(0f, 1f)] public float dynamicWeightGlobal = 0.5f;
+        [Range(0f, 1f)] public float dynamicWeightWave = 0.5f;
+        public AnimationCurve fillEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
+
+        private int currentWave = 0;
+        private int totalZombiesInWave = 0;
+        private int zombiesKilled = 0;
+
+        private int globalTotalZombies = 0;
+        private int globalZombiesKilled = 0;
+
+        private Coroutine fillCoroutine;
+
+        private bool spawningWave = false;
+
+        private void Start()
         {
-            if (debugLogs) Debug.Log("[WaveManager] Semua wave selesai!");
-            yield break;
-        }
-
-        Wave currentWave = waves[currentWaveIndex];
-        zombiesKilled = 0;
-        totalZombiesInWave = currentWave.totalZombies;
-
-        if (debugLogs)
-            Debug.Log($"[WaveManager] Wave {currentWaveIndex + 1} ({currentWave.waveName}) starting in {currentWave.waveStartDelay} sec...");
-
-        yield return new WaitForSeconds(currentWave.waveStartDelay);
-
-        int spawnedCount = 0;
-
-        // Spawn firstSpawn
-        WaveZombie first = currentWave.zombies.Find(z => z.firstSpawn);
-        if (first != null)
-        {
-            yield return StartCoroutine(SpawnZombie(first));
-            spawnedCount++;
-        }
-
-        // Spawn initialSpawnCount (multi-lane) tapi tidak lebih dari spawnPoints.Length
-        int initialToSpawn = Mathf.Min(currentWave.initialSpawnCount, spawnPoints.Length);
-        List<int> availablePoints = new List<int>();
-        for (int i = 0; i < spawnPoints.Length; i++) availablePoints.Add(i);
-
-        for (int i = 0; i < initialToSpawn; i++)
-        {
-            int index = availablePoints[Random.Range(0, availablePoints.Count)];
-            availablePoints.Remove(index);
-
-            // Pilih tipe zombie acak dari wave (kecuali firstSpawn yang sudah muncul)
-            WaveZombie z = currentWave.zombies[Random.Range(0, currentWave.zombies.Count)];
-            if (first != null && z == first) z = currentWave.zombies.Find(x => x != first);
-
-            yield return StartCoroutine(SpawnZombie(z, spawnPoints[index]));
-            spawnedCount++;
-        }
-
-        // Spawn acak bertahap
-        List<WaveZombie> availableZombies = new List<WaveZombie>(currentWave.zombies);
-        if (first != null) availableZombies.Remove(first);
-
-        bool canSpawnFreely = false;
-
-        while (spawnedCount < totalZombiesInWave)
-        {
-            WaveZombie z = availableZombies[Random.Range(0, availableZombies.Count)];
-
-            // Spawn 1 per 1 untuk awal-awal wave
-            if (!canSpawnFreely)
+            // Hitung total zombie global
+            globalTotalZombies = 0;
+            foreach (var wave in waveConfigs)
             {
-                // Tunggu salah satu zombie mati sebelum spawn berikut
-                while (FindObjectsOfType<Zombie>().Length > 0)
-                {
-                    UpdateProgressBar();
-                    yield return null;
-                }
-
-                canSpawnFreely = true; // setelah beberapa zombie awal mati, spawn bebas
+                if (wave.firstZombie != null) globalTotalZombies++;
+                foreach (var data in wave.zombies)
+                    globalTotalZombies += data.count;
             }
 
-            Transform spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
-            yield return StartCoroutine(SpawnZombie(z, spawn));
-            spawnedCount++;
+            progressBar.value = 0f;
+            SetupFlags();
+            StartNextWave();
         }
 
-        // Tunggu semua zombie mati sebelum wave berikut
-        while (FindObjectsOfType<Zombie>().Length > 0)
+        private void SetupFlags()
         {
+            if (flagPrefab == null || flagParent == null) return;
+
+            foreach (Transform child in flagParent)
+                Destroy(child.gameObject);
+
+            int cumulative = 0;
+            foreach (var wave in waveConfigs)
+            {
+                if (wave.firstZombie != null) cumulative++;
+                foreach (var data in wave.zombies)
+                    cumulative += data.count;
+
+                float normalizedPos = (float)cumulative / globalTotalZombies;
+
+                GameObject flag = Instantiate(flagPrefab, flagParent);
+                RectTransform rt = flag.GetComponent<RectTransform>();
+                if (rt != null)
+                {
+                    rt.anchorMin = new Vector2(normalizedPos, rt.anchorMin.y);
+                    rt.anchorMax = new Vector2(normalizedPos, rt.anchorMax.y);
+                    rt.anchoredPosition = Vector2.zero;
+                }
+            }
+        }
+
+        public void OnZombieKilled()
+        {
+            zombiesKilled++;
+            globalZombiesKilled++;
             UpdateProgressBar();
+
+            if (zombiesKilled >= totalZombiesInWave && !spawningWave)
+            {
+                StartNextWave();
+            }
+        }
+
+        private void StartNextWave()
+        {
+            if (currentWave >= waveConfigs.Count)
+            {
+                Debug.Log("All waves completed!");
+                return;
+            }
+
+            WaveConfig wave = waveConfigs[currentWave];
+
+            // Hitung total zombie untuk wave ini
+            totalZombiesInWave = 0;
+            if (wave.firstZombie != null) totalZombiesInWave++;
+            foreach (var data in wave.zombies)
+                totalZombiesInWave += data.count;
+
+            zombiesKilled = 0;
+
+            // Spawn wave
+            StartCoroutine(SpawnWaveRoutine(wave));
+
+            currentWave++;
+        }
+
+        private IEnumerator SpawnWaveRoutine(WaveConfig wave)
+        {
+            spawningWave = true;
+
+            // 1. Spawn firstZombie (gatekeeper)
+            GameObject gatekeeper = null;
+            if (wave.firstZombie != null)
+            {
+                yield return SpawnZombie(wave.firstZombie, RandomLane(), obj => gatekeeper = obj);
+                if (gatekeeper != null)
+                    yield return new WaitUntil(() => gatekeeper == null);
+            }
+
+            // 2. Spawn zombie lain
+            foreach (var data in wave.zombies)
+            {
+                for (int i = 0; i < data.count; i++)
+                {
+                    int lane = wave.spawnAllLanes ? i % spawnPoints.Length : RandomLane();
+                    yield return SpawnZombie(data.zombieType, lane);
+                    yield return new WaitForSeconds(data.spawnInterval);
+                }
+            }
+
+            spawningWave = false;
+            Debug.Log("[WaveManager] Wave spawn selesai.");
+        }
+
+        private int RandomLane()
+        {
+            return Random.Range(0, spawnPoints.Length);
+        }
+
+        private IEnumerator SpawnZombie(ZombieType type, int lane, System.Action<GameObject> onSpawned = null)
+        {
+            if (type != null && type.prefab != null && lane < spawnPoints.Length)
+            {
+                GameObject zombieObj = Instantiate(type.prefab, spawnPoints[lane].position, Quaternion.identity);
+
+                Zombie zombieComp = zombieObj.GetComponent<Zombie>();
+                if (zombieComp != null)
+                    zombieComp.type = type;
+
+                if (zombieObj.tag != "Zombie")
+                    zombieObj.tag = "Zombie";
+
+                onSpawned?.Invoke(zombieObj);
+            }
+            else
+            {
+                Debug.LogWarning("[WaveManager] ZombieType / Prefab null atau lane invalid.");
+            }
+
             yield return null;
         }
 
-        UpdateProgressBar(true);
-
-        StartCoroutine(StartNextWave());
-    }
-
-    IEnumerator SpawnZombie(WaveZombie waveZombie, Transform spawn = null)
-    {
-        if (spawn == null)
-            spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
-
-        if (debugLogs)
-            Debug.Log($"[WaveManager] Spawning {waveZombie.type.name} at {spawn.name}");
-
-        GameObject zObj = Instantiate(zombiePrefab, spawn.position, Quaternion.identity);
-        Zombie z = zObj.GetComponent<Zombie>();
-        if (z != null) z.type = waveZombie.type;
-
-        ZombieDeathWatcher watcher = zObj.AddComponent<ZombieDeathWatcher>();
-        watcher.manager = this;
-
-        yield return new WaitForSeconds(waveZombie.spawnRate);
-    }
-
-    public void OnZombieKilled()
-    {
-        zombiesKilled++;
-        UpdateProgressBar();
-    }
-
-    void UpdateProgressBar(bool forceFull = false)
-    {
-        if (progressBar == null) return;
-        progressBar.value = forceFull ? 1f : Mathf.Clamp01((float)zombiesKilled / totalZombiesInWave);
-    }
-}
-
-public class ZombieDeathWatcher : MonoBehaviour
-{
-    public WaveManager manager;
-    private Zombie z;
-
-    void Start()
-    {
-        z = GetComponent<Zombie>();
-    }
-
-    void Update()
-    {
-        if (z != null && z.dead)
+        private void UpdateProgressBar()
         {
-            manager.OnZombieKilled();
-            Destroy(this);
+            float progress = (float)globalZombiesKilled / globalTotalZombies;
+            if (fillCoroutine != null) StopCoroutine(fillCoroutine);
+            fillCoroutine = StartCoroutine(SmoothFill(progress));
+        }
+
+        private IEnumerator SmoothFill(float targetValue)
+        {
+            float startValue = progressBar.value;
+            if (Mathf.Approximately(startValue, targetValue)) yield break;
+
+            float duration;
+            if (!smoothProgress) duration = 0f;
+            else if (!dynamicDuration) duration = minFillDuration;
+            else
+            {
+                float globalFactor = Mathf.Clamp01((float)globalZombiesKilled / Mathf.Max(1, globalTotalZombies));
+                float waveFactor = Mathf.Clamp01((float)zombiesKilled / Mathf.Max(1, totalZombiesInWave));
+                float mix = globalFactor * dynamicWeightGlobal + waveFactor * dynamicWeightWave;
+                duration = Mathf.Lerp(minFillDuration, maxFillDuration, mix);
+            }
+
+            float t = 0f;
+            while (t < 1f && duration > 0f)
+            {
+                t += Time.deltaTime / duration;
+                float eased = fillEase.Evaluate(Mathf.Clamp01(t));
+                progressBar.value = Mathf.Lerp(startValue, targetValue, eased);
+                yield return null;
+            }
+
+            progressBar.value = targetValue;
         }
     }
 }

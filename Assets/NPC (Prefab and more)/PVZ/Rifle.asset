@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05fbdb46b81b2c34788faf52b889a4da, type: 3}
   m_Name: Rifle
   m_EditorClassIdentifier: Assembly-CSharp::ZombieType
+  prefab: {fileID: 8679590933812550544, guid: 0337ee35baebe1f4d84c317a1f26c08f, type: 3}
+  sprite: {fileID: -5238339666769860430, guid: f04eaa6708636cc4fb87233cb3f93bf0, type: 3}
+  deathSprite: {fileID: 0}
   health: 10
   speed: 0.1
   damage: 1
@@ -21,8 +24,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: f8fe306eefb10a341bdd8cf4ee8a65b6, type: 3}
   - {fileID: 8300000, guid: ab34f0e2827ac9144b31efbeffc1d4fe, type: 3}
   - {fileID: 8300000, guid: b9c686fa2a958f247b8f2c8241cd7b22, type: 3}
-  sprite: {fileID: -5238339666769860430, guid: f04eaa6708636cc4fb87233cb3f93bf0, type: 3}
-  deathSprite: {fileID: 0}
   canShoot: 1
   bulletPrefab: {fileID: 2055987819217300626, guid: e0441508d5a3a1247ad57387d26449a1, type: 3}
   shootRange: 10

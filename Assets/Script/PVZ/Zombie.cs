@@ -1,3 +1,4 @@
+using PVZ;
 using UnityEngine;
 
 public class Zombie : MonoBehaviour
@@ -32,10 +33,14 @@ public class Zombie : MonoBehaviour
 
     public bool dead;
 
+    private WaveManager waveManager;
+
     private float groanTimer;
 
     private void Start()
     {
+        waveManager = FindObjectOfType<WaveManager>();
+
         health = type.health;
         speed = type.speed;
         damage = type.damage;
@@ -130,11 +135,15 @@ public class Zombie : MonoBehaviour
 
         if (health <= 0)
         {
+            waveManager?.OnZombieKilled();
+            // Panggil WaveManager
+            WaveManager wm = FindObjectOfType<WaveManager>();
+            if (wm != null) wm.OnZombieKilled();
+
             if (LastZombie)
                 GameObject.Find("PVZGameManager").GetComponent<GameManager>().Win();
             dead = true;
 
-            
             if (enableDebug)
                 Debug.Log($"[Zombie] {gameObject.name} died");
             Destroy(gameObject);
