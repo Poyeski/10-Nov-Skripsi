@@ -1,0 +1,4586 @@
+fileFormatVersion: 2
+guid: 2887e553253a773468abcc19fbed8b0d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6961474565698723184
+    second: buku_kanan_0
+  - first:
+      213: -2803796085505204374
+    second: buku_kanan_1
+  - first:
+      213: 2125569575222874392
+    second: buku_kanan_2
+  - first:
+      213: -4528506726121627451
+    second: buku_kanan_3
+  - first:
+      213: 6439835822635647747
+    second: buku_kanan_4
+  - first:
+      213: -3682679663025691112
+    second: buku_kanan_5
+  - first:
+      213: 636193918166679098
+    second: buku_kanan_6
+  - first:
+      213: 3979598432048837864
+    second: buku_kanan_7
+  - first:
+      213: 1192499764205350186
+    second: buku_kanan_8
+  - first:
+      213: -4800753858931017521
+    second: buku_kanan_9
+  - first:
+      213: -5720218062496060599
+    second: buku_kanan_10
+  - first:
+      213: -5879921480569622914
+    second: buku_kanan_11
+  - first:
+      213: 2314011500428830842
+    second: buku_kanan_12
+  - first:
+      213: -5230688682543857590
+    second: buku_kanan_13
+  - first:
+      213: -6586983167752255662
+    second: buku_kanan_14
+  - first:
+      213: -7748268764322774079
+    second: buku_kanan_15
+  - first:
+      213: -3126840101311945669
+    second: buku_kanan_16
+  - first:
+      213: -3010623363331936651
+    second: buku_kanan_17
+  - first:
+      213: -1778423536954998249
+    second: buku_kanan_18
+  - first:
+      213: -6346330056614806161
+    second: buku_kanan_19
+  - first:
+      213: 2916953872891816585
+    second: buku_kanan_20
+  - first:
+      213: -8223197928809418271
+    second: buku_kanan_21
+  - first:
+      213: 6491511142400148874
+    second: buku_kanan_22
+  - first:
+      213: -4841361109399673943
+    second: buku_kanan_23
+  - first:
+      213: -6152378248045168989
+    second: buku_kanan_24
+  - first:
+      213: -8501974718574650273
+    second: buku_kanan_25
+  - first:
+      213: 5290537471438429321
+    second: buku_kanan_26
+  - first:
+      213: 9020997575402267812
+    second: buku_kanan_27
+  - first:
+      213: -4811318744362437293
+    second: buku_kanan_28
+  - first:
+      213: -323452284449900947
+    second: buku_kanan_29
+  - first:
+      213: 5119705219904513281
+    second: buku_kanan_30
+  - first:
+      213: 4924795844635174011
+    second: buku_kanan_31
+  - first:
+      213: 80763390845748027
+    second: buku_kanan_32
+  - first:
+      213: -1688386583386684264
+    second: buku_kanan_33
+  - first:
+      213: -1920571732757572102
+    second: buku_kanan_34
+  - first:
+      213: -8793646791937350782
+    second: buku_kanan_35
+  - first:
+      213: 5109243994290163401
+    second: buku_kanan_36
+  - first:
+      213: -3901053965700726588
+    second: buku_kanan_37
+  - first:
+      213: 6790731653204560534
+    second: buku_kanan_38
+  - first:
+      213: -855850618765431391
+    second: buku_kanan_39
+  - first:
+      213: 4086856653912370616
+    second: buku_kanan_40
+  - first:
+      213: -5128885873665679495
+    second: buku_kanan_41
+  - first:
+      213: -7627884054649759293
+    second: buku_kanan_42
+  - first:
+      213: -780334066713893176
+    second: buku_kanan_43
+  - first:
+      213: 5138579659720277579
+    second: buku_kanan_44
+  - first:
+      213: 7396925638092401014
+    second: buku_kanan_45
+  - first:
+      213: 2861666330725318478
+    second: buku_kanan_46
+  - first:
+      213: -3423778769258434158
+    second: buku_kanan_47
+  - first:
+      213: 4146151345301028149
+    second: buku_kanan_48
+  - first:
+      213: 628727359638988294
+    second: buku_kanan_49
+  - first:
+      213: 6017988293448971274
+    second: buku_kanan_50
+  - first:
+      213: -1508655691939578092
+    second: buku_kanan_51
+  - first:
+      213: -8603381283817589887
+    second: buku_kanan_52
+  - first:
+      213: 6294090161915823079
+    second: buku_kanan_53
+  - first:
+      213: -2974337487321188322
+    second: buku_kanan_54
+  - first:
+      213: -168139033566723155
+    second: buku_kanan_55
+  - first:
+      213: -1761282157723918025
+    second: buku_kanan_56
+  - first:
+      213: -2010640667068375250
+    second: buku_kanan_57
+  - first:
+      213: 2888346730936564368
+    second: buku_kanan_58
+  - first:
+      213: -7560055578350003103
+    second: buku_kanan_59
+  - first:
+      213: -8386483087855403666
+    second: buku_kanan_60
+  - first:
+      213: -5362691837852460970
+    second: buku_kanan_61
+  - first:
+      213: -8506337241723372741
+    second: buku_kanan_62
+  - first:
+      213: -6479071731042611098
+    second: buku_kanan_63
+  - first:
+      213: 355676606324332888
+    second: buku_kanan_64
+  - first:
+      213: 4614543447026923407
+    second: buku_kanan_65
+  - first:
+      213: 321784317942116916
+    second: buku_kanan_66
+  - first:
+      213: -5979946697523684937
+    second: buku_kanan_67
+  - first:
+      213: 6324723878057327099
+    second: buku_kanan_68
+  - first:
+      213: -7887880197063558859
+    second: buku_kanan_69
+  - first:
+      213: -2336373779952742842
+    second: buku_kanan_70
+  - first:
+      213: 1991448124828351311
+    second: buku_kanan_71
+  - first:
+      213: -1050830227659536870
+    second: buku_kanan_72
+  - first:
+      213: -1236628323196728221
+    second: buku_kanan_73
+  - first:
+      213: 4472305162556601391
+    second: buku_kanan_74
+  - first:
+      213: -8915073265639476376
+    second: buku_kanan_75
+  - first:
+      213: 7411841033738795211
+    second: buku_kanan_76
+  - first:
+      213: 3726821594326860181
+    second: buku_kanan_77
+  - first:
+      213: 6157375372887046431
+    second: buku_kanan_78
+  - first:
+      213: 3973517221962439160
+    second: buku_kanan_79
+  - first:
+      213: 8407580618325850553
+    second: buku_kanan_80
+  - first:
+      213: 6338056037932201163
+    second: buku_kanan_81
+  - first:
+      213: -7693868473556536642
+    second: buku_kanan_82
+  - first:
+      213: 1256474912684720657
+    second: buku_kanan_83
+  - first:
+      213: -1625945997592958806
+    second: buku_kanan_84
+  - first:
+      213: 6517582725124314405
+    second: buku_kanan_85
+  - first:
+      213: 3438663607453730144
+    second: buku_kanan_86
+  - first:
+      213: 4105294118516843948
+    second: buku_kanan_87
+  - first:
+      213: 1247805831178614311
+    second: buku_kanan_88
+  - first:
+      213: -2685345698411623798
+    second: buku_kanan_89
+  - first:
+      213: -4247536137741596216
+    second: buku_kanan_90
+  - first:
+      213: -2431656948741936278
+    second: buku_kanan_91
+  - first:
+      213: -4487587580143875595
+    second: buku_kanan_92
+  - first:
+      213: 9019957274918624534
+    second: buku_kanan_93
+  - first:
+      213: -5983725386719408023
+    second: buku_kanan_94
+  - first:
+      213: -3652899773932070680
+    second: buku_kanan_95
+  - first:
+      213: -3668873195586228379
+    second: buku_kanan_96
+  - first:
+      213: -4690974358180818617
+    second: buku_kanan_97
+  - first:
+      213: -7527073299620775784
+    second: buku_kanan_98
+  - first:
+      213: 2153712213616857963
+    second: buku_kanan_99
+  - first:
+      213: -6458117013980934377
+    second: buku_kanan_100
+  - first:
+      213: 3414570943849673826
+    second: buku_kanan_101
+  - first:
+      213: 4388645656812478802
+    second: buku_kanan_102
+  - first:
+      213: 7641872152372974410
+    second: buku_kanan_103
+  - first:
+      213: 6016846302044028111
+    second: buku_kanan_104
+  - first:
+      213: -6656393426462356657
+    second: buku_kanan_105
+  - first:
+      213: 8741189641637027403
+    second: buku_kanan_106
+  - first:
+      213: 495827899197577226
+    second: buku_kanan_107
+  - first:
+      213: -7603765509857510008
+    second: buku_kanan_108
+  - first:
+      213: 7256746883833179045
+    second: buku_kanan_109
+  - first:
+      213: 7912847043933297850
+    second: buku_kanan_110
+  - first:
+      213: -5401217671855112176
+    second: buku_kanan_111
+  - first:
+      213: -5224650541396213597
+    second: buku_kanan_112
+  - first:
+      213: 203771969535773926
+    second: buku_kanan_113
+  - first:
+      213: -3942330159826804737
+    second: buku_kanan_114
+  - first:
+      213: 7111653788153790685
+    second: buku_kanan_115
+  - first:
+      213: -302883167340216887
+    second: buku_kanan_116
+  - first:
+      213: -46828017437552640
+    second: buku_kanan_117
+  - first:
+      213: 6347983343584025758
+    second: buku_kanan_118
+  - first:
+      213: -514627726187916026
+    second: buku_kanan_119
+  - first:
+      213: -3717502833369769847
+    second: buku_kanan_120
+  - first:
+      213: 6436619171722666049
+    second: buku_kanan_121
+  - first:
+      213: 5472556136446416133
+    second: buku_kanan_122
+  - first:
+      213: 2064960919221886719
+    second: buku_kanan_123
+  - first:
+      213: 8886725269717516913
+    second: buku_kanan_124
+  - first:
+      213: -7397069303594122777
+    second: buku_kanan_125
+  - first:
+      213: 8558582796528042246
+    second: buku_kanan_126
+  - first:
+      213: -2318582044114535584
+    second: buku_kanan_127
+  - first:
+      213: 891257194402529815
+    second: buku_kanan_128
+  - first:
+      213: -5345518967158180518
+    second: buku_kanan_129
+  - first:
+      213: -8277593007214514310
+    second: buku_kanan_130
+  - first:
+      213: -7845253156452399559
+    second: buku_kanan_131
+  - first:
+      213: 5380131373015885637
+    second: buku_kanan_132
+  - first:
+      213: -6117135588458857817
+    second: buku_kanan_133
+  - first:
+      213: -3086469140325883840
+    second: buku_kanan_134
+  - first:
+      213: -556150309825447484
+    second: buku_kanan_135
+  - first:
+      213: 1594318192519656769
+    second: buku_kanan_136
+  - first:
+      213: -2857484368869844372
+    second: buku_kanan_137
+  - first:
+      213: 7499854766855670260
+    second: buku_kanan_138
+  - first:
+      213: -4832223158120684022
+    second: buku_kanan_139
+  - first:
+      213: -329097212903779968
+    second: buku_kanan_140
+  - first:
+      213: -937843879155041117
+    second: buku_kanan_141
+  - first:
+      213: -938963013373294194
+    second: buku_kanan_142
+  - first:
+      213: 3537443951528270806
+    second: buku_kanan_143
+  - first:
+      213: -3792753803481372232
+    second: buku_kanan_144
+  - first:
+      213: -8057132875554495945
+    second: buku_kanan_145
+  - first:
+      213: -3556613983952300235
+    second: buku_kanan_146
+  - first:
+      213: 4763450781647926793
+    second: buku_kanan_147
+  - first:
+      213: 8405767355299140899
+    second: buku_kanan_148
+  - first:
+      213: 471853316726935939
+    second: buku_kanan_149
+  - first:
+      213: 8610248348333253691
+    second: buku_kanan_150
+  - first:
+      213: 537305856592328559
+    second: buku_kanan_151
+  - first:
+      213: 9133510115017871291
+    second: buku_kanan_152
+  - first:
+      213: -1307900010313124913
+    second: buku_kanan_153
+  - first:
+      213: 5421780506864329626
+    second: buku_kanan_154
+  - first:
+      213: 1412155808895293495
+    second: buku_kanan_155
+  - first:
+      213: 7143645316189253156
+    second: buku_kanan_156
+  - first:
+      213: 3887811252965819701
+    second: buku_kanan_157
+  - first:
+      213: 8208326363518983377
+    second: buku_kanan_158
+  - first:
+      213: 6488245184563658846
+    second: buku_kanan_159
+  - first:
+      213: -675946465753913415
+    second: buku_kanan_160
+  - first:
+      213: 6108097964599401379
+    second: buku_kanan_161
+  - first:
+      213: 3217919291612863535
+    second: buku_kanan_162
+  - first:
+      213: -6817212696300935771
+    second: buku_kanan_163
+  - first:
+      213: 8035398034349470953
+    second: buku_kanan_164
+  - first:
+      213: 1223830652517638281
+    second: buku_kanan_165
+  - first:
+      213: -4441441044743244015
+    second: buku_kanan_166
+  - first:
+      213: 6182718308699766853
+    second: buku_kanan_167
+  - first:
+      213: -1341259939265574308
+    second: buku_kanan_168
+  - first:
+      213: 7028620169600837889
+    second: buku_kanan_169
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 143, z: 174, w: 244}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: buku_kanan_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 135
+        width: 1344
+        height: 1669
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0926c9614cfd36f90800000000000000
+      internalID: -6961474565698723184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_1
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 1944
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6fd4dcb05ae619d0800000000000000
+      internalID: -2803796085505204374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_2
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1935
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8119984544a8f7d10800000000000000
+      internalID: 2125569575222874392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_3
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1935
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c0ad8a20238721c0800000000000000
+      internalID: -4528506726121627451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_4
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1940
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 303880c9f84ee5950800000000000000
+      internalID: 6439835822635647747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_5
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 1898
+        width: 17
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8166ccfab5e74ecc0800000000000000
+      internalID: -3682679663025691112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_6
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 1939
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3eb6947ff634d800800000000000000
+      internalID: 636193918166679098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_7
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 1925
+        width: 108
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4f8fa60bf5a3730800000000000000
+      internalID: 3979598432048837864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_8
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 1881
+        width: 150
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d6238a73c9c8010800000000000000
+      internalID: 1192499764205350186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_9
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1935
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc8b4500dcb406db0800000000000000
+      internalID: -4800753858931017521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_10
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 1935
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b262baaf3bd90b0800000000000000
+      internalID: -5720218062496060599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_11
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1935
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e657b0192566ea0800000000000000
+      internalID: -5879921480569622914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_12
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 1931
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78aa3113350d1020800000000000000
+      internalID: 2314011500428830842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_13
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1921
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40415a4b5cd867b0800000000000000
+      internalID: -5230688682543857590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_14
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 1921
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25746a055b55694a0800000000000000
+      internalID: -6586983167752255662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_15
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1919
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c349466c9e987490800000000000000
+      internalID: -7748268764322774079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_16
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 1925
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34eadb9e7b3b94d0800000000000000
+      internalID: -3126840101311945669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_17
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1925
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57eab14800e1836d0800000000000000
+      internalID: -3010623363331936651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_18
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1925
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7128a933735c157e0800000000000000
+      internalID: -1778423536954998249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_19
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1905
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6df614107e4de7a0800000000000000
+      internalID: -6346330056614806161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_20
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1905
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98aaaebb71a1b7820800000000000000
+      internalID: 2916953872891816585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_21
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 1909
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e136975d0551ed80800000000000000
+      internalID: -8223197928809418271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_22
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1904
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8540429dfa761a50800000000000000
+      internalID: 6491511142400148874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_23
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 1889
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a367dcb8b700dcb0800000000000000
+      internalID: -4841361109399673943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_24
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 1889
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a67d61849c5e9aa0800000000000000
+      internalID: -6152378248045168989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_25
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 1889
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c9102f90be20a80800000000000000
+      internalID: -8501974718574650273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_26
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1889
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c1bffbcc3cb6940800000000000000
+      internalID: 5290537471438429321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_27
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1894
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a42381ef75013d70800000000000000
+      internalID: 9020997575402267812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_28
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1893
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355391de713ca3db0800000000000000
+      internalID: -4811318744362437293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_29
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 1875
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66339b6cddd28bf0800000000000000
+      internalID: -323452284449900947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_30
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 1875
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1052f1ba5c8dc0740800000000000000
+      internalID: 5119705219904513281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_31
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1874
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74acce5ab3685440800000000000000
+      internalID: 4924795844635174011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_32
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1879
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33873640edee1100800000000000000
+      internalID: 80763390845748027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_33
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 1876
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89483bd0955a198e0800000000000000
+      internalID: -1688386583386684264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_34
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1879
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af514574f22c855e0800000000000000
+      internalID: -1920571732757572102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_35
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1860
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283225e55d0b6f580800000000000000
+      internalID: -8793646791937350782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_36
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1859
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce8676c75ea7e640800000000000000
+      internalID: 5109243994290163401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_37
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1859
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c087cc361cacd9c0800000000000000
+      internalID: -3901053965700726588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_38
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1864
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a4242b5768d3e50800000000000000
+      internalID: 6790731653204560534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_39
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1859
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad20bf85686f14f0800000000000000
+      internalID: -855850618765431391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_40
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1863
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd6360497e67b830800000000000000
+      internalID: 4086856653912370616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_41
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1863
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f53aec87982d8b0800000000000000
+      internalID: -5128885873665679495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_42
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1849
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c91cb6dddf442690800000000000000
+      internalID: -7627884054649759293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_43
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1841
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6e16bfc42bb25f0800000000000000
+      internalID: -780334066713893176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_44
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 1849
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ebca3a9f6ef4740800000000000000
+      internalID: 5138579659720277579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_45
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1856
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6792a706da827a660800000000000000
+      internalID: 7396925638092401014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_46
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 1849
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ff394bd5ea6b720800000000000000
+      internalID: 2861666330725318478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_47
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 1845
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291b3dc695b4c70d0800000000000000
+      internalID: -3423778769258434158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_48
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1849
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53dfca96ea61a8930800000000000000
+      internalID: 4146151345301028149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_49
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 1845
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606e9d3d330b9b800800000000000000
+      internalID: 628727359638988294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_50
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 1783
+        width: 44
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a043c7dd770348350800000000000000
+      internalID: 6017988293448971274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_51
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 1829
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ff19134ad201be0800000000000000
+      internalID: -1508655691939578092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_52
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1829
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183fec61e46aa9880800000000000000
+      internalID: -8603381283817589887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_53
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1835
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3064d97a9195750800000000000000
+      internalID: 6294090161915823079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_54
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1834
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e18b71260d709b6d0800000000000000
+      internalID: -2974337487321188322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_55
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1828
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3c0679076aaadf0800000000000000
+      internalID: -168139033566723155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_56
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1834
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731e1af853bae87e0800000000000000
+      internalID: -1761282157723918025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_57
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1833
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f5f6457f4c814e0800000000000000
+      internalID: -2010640667068375250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_58
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1813
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a72a57c08751820800000000000000
+      internalID: 2888346730936564368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_59
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 1813
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16cdc32a189451790800000000000000
+      internalID: -7560055578350003103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_60
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1820
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6dbe89a01a3d9b80800000000000000
+      internalID: -8386483087855403666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_61
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1818
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658daecaf24e395b0800000000000000
+      internalID: -5362691837852460970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_62
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1817
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3bf66fd85b63f980800000000000000
+      internalID: -8506337241723372741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_63
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1813
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6601ee49696b516a0800000000000000
+      internalID: -6479071731042611098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_64
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1813
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859d0ee2dfd9fe400800000000000000
+      internalID: 355676606324332888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_65
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 1809
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8775a0f0d62a0040800000000000000
+      internalID: 4614543447026923407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_66
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 1802
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4323b3dd125377400800000000000000
+      internalID: 321784317942116916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_67
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1802
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b994566926f20da0800000000000000
+      internalID: -5979946697523684937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_68
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1813
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9b9067bdee5c750800000000000000
+      internalID: 6324723878057327099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_69
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 1805
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5393037a0ce988290800000000000000
+      internalID: -7887880197063558859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_70
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 1802
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e416ffc68839fd0800000000000000
+      internalID: -2336373779952742842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_71
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 1807
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4bf205b48b03ab10800000000000000
+      internalID: 1991448124828351311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_72
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 1802
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a164c19b973ba61f0800000000000000
+      internalID: -1050830227659536870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_73
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 1805
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c0cac871d96dee0800000000000000
+      internalID: -1236628323196728221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_74
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 1809
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24f45d99d1d01e30800000000000000
+      internalID: 4472305162556601391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_75
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 1809
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8633af6591c474480800000000000000
+      internalID: -8915073265639476376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_76
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1802
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc83aab86262cd660800000000000000
+      internalID: 7411841033738795211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_77
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 1802
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5918b179e7458b330800000000000000
+      internalID: 3726821594326860181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_78
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 1802
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f19bba94744637550800000000000000
+      internalID: 6157375372887046431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_79
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1802
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9d7fb5cd4c42730800000000000000
+      internalID: 3973517221962439160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_80
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 1802
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b975cfe60abda470800000000000000
+      internalID: 8407580618325850553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_81
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1802
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4f773d26c45f750800000000000000
+      internalID: 6338056037932201163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_82
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 1802
+        width: 22
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2f51d1363e93590800000000000000
+      internalID: -7693868473556536642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_83
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 1803
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11243c7a645ef6110800000000000000
+      internalID: 1256474912684720657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_84
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 1802
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8e085daba7f69e0800000000000000
+      internalID: -1625945997592958806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_85
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 1802
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525d145f4fa137a50800000000000000
+      internalID: 6517582725124314405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_86
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1802
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 065c758055698bf20800000000000000
+      internalID: 3438663607453730144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_87
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1802
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca562b0004fe8f830800000000000000
+      internalID: 4105294118516843948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_88
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 1802
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 726ff04dac8115110800000000000000
+      internalID: 1247805831178614311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_89
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 1802
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a4d0b905cbbbad0800000000000000
+      internalID: -2685345698411623798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_90
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 1802
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9074b1368bd05c0800000000000000
+      internalID: -4247536137741596216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_91
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1540
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b60aa73e4014ed0800000000000000
+      internalID: -2431656948741936278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_92
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 1422
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9c1134fd2e8b1c0800000000000000
+      internalID: -4487587580143875595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_93
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1203
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d99bc0a535d2d70800000000000000
+      internalID: 9019957274918624534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_94
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 1129
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9605a13c67985fca0800000000000000
+      internalID: -5983725386719408023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_95
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 1083
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e89cae620b4e4dc0800000000000000
+      internalID: -3652899773932070680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_96
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 944
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f6123644b851dc0800000000000000
+      internalID: -3668873195586228379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_97
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 813
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7419a22dcaf46eeb0800000000000000
+      internalID: -4690974358180818617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_98
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 125
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898b6c1d6b67a8790800000000000000
+      internalID: -7527073299620775784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_99
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 137
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b639d01f8d583ed10800000000000000
+      internalID: 2153712213616857963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_100
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 123
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f82c7dac82066a0800000000000000
+      internalID: -6458117013980934377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_101
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 123
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264b788ae2ef26f20800000000000000
+      internalID: 3414570943849673826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_102
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 123
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2516e5b09f997ec30800000000000000
+      internalID: 4388645656812478802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_103
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 122
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a431425fb326d0a60800000000000000
+      internalID: 7641872152372974410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_104
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 127
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fccf47545d1208350800000000000000
+      internalID: 6016846302044028111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_105
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 127
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b477a127dbf93a0800000000000000
+      internalID: -6656393426462356657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_106
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 127
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e59109aa1fe4970800000000000000
+      internalID: 8741189641637027403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_107
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 116
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a085669e8d881e600800000000000000
+      internalID: 495827899197577226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_108
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 112
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d73952e8ff97690800000000000000
+      internalID: -7603765509857510008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_109
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 112
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5abaccbc7d425b460800000000000000
+      internalID: 7256746883833179045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_110
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 112
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abcd4af567410dd60800000000000000
+      internalID: 7912847043933297850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_111
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 112
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0108382f4250b05b0800000000000000
+      internalID: -5401217671855112176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_112
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 116
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0c68493005e77b0800000000000000
+      internalID: -5224650541396213597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_113
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 107
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec8c53d681f3d200800000000000000
+      internalID: 203771969535773926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_114
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 107
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fffd6346b970a49c0800000000000000
+      internalID: -3942330159826804737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_115
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 101
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd0c770f07ba1b260800000000000000
+      internalID: 7111653788153790685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_116
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdbd323d51fbcbf0800000000000000
+      internalID: -302883167340216887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_117
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 107
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 000591f8a22a95ff0800000000000000
+      internalID: -46828017437552640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_118
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 95
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c1c6ac731981850800000000000000
+      internalID: 6347983343584025758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_119
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 105
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60590054fccabd8f0800000000000000
+      internalID: -514627726187916026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_120
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 93
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9889c758ed6c86cc0800000000000000
+      internalID: -3717502833369769847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_121
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 93
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140aff4b807735950800000000000000
+      internalID: 6436619171722666049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_122
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505d54eafcc62fb40800000000000000
+      internalID: 5472556136446416133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_123
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 75
+        width: 11
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffed841f30738ac10800000000000000
+      internalID: 2064960919221886719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_124
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17200068c8df35b70800000000000000
+      internalID: 8886725269717516913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_125
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e18354e8a4585990800000000000000
+      internalID: -7397069303594122777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_126
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601c2d745b136c670800000000000000
+      internalID: 8558582796528042246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_127
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b34fd4aedb2dfd0800000000000000
+      internalID: -2318582044114535584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_128
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712cfdb32b16e5c00800000000000000
+      internalID: 891257194402529815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_129
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a557c6632d6e0d5b0800000000000000
+      internalID: -5345518967158180518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_130
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 79
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7fa8b93405102d80800000000000000
+      internalID: -8277593007214514310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_131
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 87
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93684a4f1df002390800000000000000
+      internalID: -7845253156452399559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_132
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 82
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547eb858af01aaa40800000000000000
+      internalID: 5380131373015885637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_133
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 82
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa720f97919b1ba0800000000000000
+      internalID: -6117135588458857817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_134
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 87
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040aba07ba8aa25d0800000000000000
+      internalID: -3086469140325883840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_135
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 78
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c971256d382848f0800000000000000
+      internalID: -556150309825447484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_136
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 77
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145b314f2f7202610800000000000000
+      internalID: 1594318192519656769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_137
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 77
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a184a2b1d2858d0800000000000000
+      internalID: -2857484368869844372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_138
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 73
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f9c37dac26d41860800000000000000
+      internalID: 7499854766855670260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_139
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 61
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06ecc0d3ae70fcb0800000000000000
+      internalID: -4832223158120684022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_140
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 66
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0819c4814dfce6bf0800000000000000
+      internalID: -329097212903779968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_141
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 66
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac7038f5fb1cf2f0800000000000000
+      internalID: -937843879155041117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_142
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 61
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8987aa3d1228f2f0800000000000000
+      internalID: -938963013373294194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_143
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 67
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db52bf1886871130800000000000000
+      internalID: 3537443951528270806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_144
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b92bf6b28e6d5bc0800000000000000
+      internalID: -3792753803481372232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_145
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 47
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732e37496505f2090800000000000000
+      internalID: -8057132875554495945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_146
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 47
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5371653ec6e54aec0800000000000000
+      internalID: -3556613983952300235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_147
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 47
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9067e218f3d2b1240800000000000000
+      internalID: 4763450781647926793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_148
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 47
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3251e2dbfd847a470800000000000000
+      internalID: 8405767355299140899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_149
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 45
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3815991771c5c8600800000000000000
+      internalID: 471853316726935939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_150
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 53
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b342c46f04fbd7770800000000000000
+      internalID: 8610248348333253691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_151
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 49
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f673ced64d4e47700800000000000000
+      internalID: 537305856592328559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_152
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 32
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbfc316ee0fb0ce70800000000000000
+      internalID: 9133510115017871291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_153
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 31
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc37e83ced769dde0800000000000000
+      internalID: -1307900010313124913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_154
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 30
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9329c925a80e3b40800000000000000
+      internalID: 5421780506864329626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_155
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 36
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73855bce93cf89310800000000000000
+      internalID: 1412155808895293495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_156
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ee7d00193532360800000000000000
+      internalID: 7143645316189253156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_157
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5354bce6cb744f530800000000000000
+      internalID: 3887811252965819701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_158
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 15
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dcd50a8655d9e170800000000000000
+      internalID: 8208326363518983377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_159
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e504e818e90ea0a50800000000000000
+      internalID: 6488245184563658846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_160
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 13
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b7ae8d454e8e96f0800000000000000
+      internalID: -675946465753913415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_161
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 21
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abdb399cb254c450800000000000000
+      internalID: 6108097964599401379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_162
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 18
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c1674eb8858ac20800000000000000
+      internalID: 3217919291612863535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_163
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a523befb256461a0800000000000000
+      internalID: -6817212696300935771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_164
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4b54a50f7738f60800000000000000
+      internalID: 8035398034349470953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_165
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 2
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9806c8c8e7bebf010800000000000000
+      internalID: 1223830652517638281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_166
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 1
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1173d3dc6e4dc52c0800000000000000
+      internalID: -4441441044743244015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_167
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 6
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5408a585b8d6dc550800000000000000
+      internalID: 6182718308699766853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_168
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 0
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a0d980133e26de0800000000000000
+      internalID: -1341259939265574308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_169
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 4
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10924361eccaa8160800000000000000
+      internalID: 7028620169600837889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kanan_170
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 1864
+        width: 17
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9de56596fd0e634fb3e24c563592fef
+      internalID: 265433817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      buku_kanan_0: -6961474565698723184
+      buku_kanan_1: -2803796085505204374
+      buku_kanan_10: -5720218062496060599
+      buku_kanan_100: -6458117013980934377
+      buku_kanan_101: 3414570943849673826
+      buku_kanan_102: 4388645656812478802
+      buku_kanan_103: 7641872152372974410
+      buku_kanan_104: 6016846302044028111
+      buku_kanan_105: -6656393426462356657
+      buku_kanan_106: 8741189641637027403
+      buku_kanan_107: 495827899197577226
+      buku_kanan_108: -7603765509857510008
+      buku_kanan_109: 7256746883833179045
+      buku_kanan_11: -5879921480569622914
+      buku_kanan_110: 7912847043933297850
+      buku_kanan_111: -5401217671855112176
+      buku_kanan_112: -5224650541396213597
+      buku_kanan_113: 203771969535773926
+      buku_kanan_114: -3942330159826804737
+      buku_kanan_115: 7111653788153790685
+      buku_kanan_116: -302883167340216887
+      buku_kanan_117: -46828017437552640
+      buku_kanan_118: 6347983343584025758
+      buku_kanan_119: -514627726187916026
+      buku_kanan_12: 2314011500428830842
+      buku_kanan_120: -3717502833369769847
+      buku_kanan_121: 6436619171722666049
+      buku_kanan_122: 5472556136446416133
+      buku_kanan_123: 2064960919221886719
+      buku_kanan_124: 8886725269717516913
+      buku_kanan_125: -7397069303594122777
+      buku_kanan_126: 8558582796528042246
+      buku_kanan_127: -2318582044114535584
+      buku_kanan_128: 891257194402529815
+      buku_kanan_129: -5345518967158180518
+      buku_kanan_13: -5230688682543857590
+      buku_kanan_130: -8277593007214514310
+      buku_kanan_131: -7845253156452399559
+      buku_kanan_132: 5380131373015885637
+      buku_kanan_133: -6117135588458857817
+      buku_kanan_134: -3086469140325883840
+      buku_kanan_135: -556150309825447484
+      buku_kanan_136: 1594318192519656769
+      buku_kanan_137: -2857484368869844372
+      buku_kanan_138: 7499854766855670260
+      buku_kanan_139: -4832223158120684022
+      buku_kanan_14: -6586983167752255662
+      buku_kanan_140: -329097212903779968
+      buku_kanan_141: -937843879155041117
+      buku_kanan_142: -938963013373294194
+      buku_kanan_143: 3537443951528270806
+      buku_kanan_144: -3792753803481372232
+      buku_kanan_145: -8057132875554495945
+      buku_kanan_146: -3556613983952300235
+      buku_kanan_147: 4763450781647926793
+      buku_kanan_148: 8405767355299140899
+      buku_kanan_149: 471853316726935939
+      buku_kanan_15: -7748268764322774079
+      buku_kanan_150: 8610248348333253691
+      buku_kanan_151: 537305856592328559
+      buku_kanan_152: 9133510115017871291
+      buku_kanan_153: -1307900010313124913
+      buku_kanan_154: 5421780506864329626
+      buku_kanan_155: 1412155808895293495
+      buku_kanan_156: 7143645316189253156
+      buku_kanan_157: 3887811252965819701
+      buku_kanan_158: 8208326363518983377
+      buku_kanan_159: 6488245184563658846
+      buku_kanan_16: -3126840101311945669
+      buku_kanan_160: -675946465753913415
+      buku_kanan_161: 6108097964599401379
+      buku_kanan_162: 3217919291612863535
+      buku_kanan_163: -6817212696300935771
+      buku_kanan_164: 8035398034349470953
+      buku_kanan_165: 1223830652517638281
+      buku_kanan_166: -4441441044743244015
+      buku_kanan_167: 6182718308699766853
+      buku_kanan_168: -1341259939265574308
+      buku_kanan_169: 7028620169600837889
+      buku_kanan_17: -3010623363331936651
+      buku_kanan_170: 265433817
+      buku_kanan_18: -1778423536954998249
+      buku_kanan_19: -6346330056614806161
+      buku_kanan_2: 2125569575222874392
+      buku_kanan_20: 2916953872891816585
+      buku_kanan_21: -8223197928809418271
+      buku_kanan_22: 6491511142400148874
+      buku_kanan_23: -4841361109399673943
+      buku_kanan_24: -6152378248045168989
+      buku_kanan_25: -8501974718574650273
+      buku_kanan_26: 5290537471438429321
+      buku_kanan_27: 9020997575402267812
+      buku_kanan_28: -4811318744362437293
+      buku_kanan_29: -323452284449900947
+      buku_kanan_3: -4528506726121627451
+      buku_kanan_30: 5119705219904513281
+      buku_kanan_31: 4924795844635174011
+      buku_kanan_32: 80763390845748027
+      buku_kanan_33: -1688386583386684264
+      buku_kanan_34: -1920571732757572102
+      buku_kanan_35: -8793646791937350782
+      buku_kanan_36: 5109243994290163401
+      buku_kanan_37: -3901053965700726588
+      buku_kanan_38: 6790731653204560534
+      buku_kanan_39: -855850618765431391
+      buku_kanan_4: 6439835822635647747
+      buku_kanan_40: 4086856653912370616
+      buku_kanan_41: -5128885873665679495
+      buku_kanan_42: -7627884054649759293
+      buku_kanan_43: -780334066713893176
+      buku_kanan_44: 5138579659720277579
+      buku_kanan_45: 7396925638092401014
+      buku_kanan_46: 2861666330725318478
+      buku_kanan_47: -3423778769258434158
+      buku_kanan_48: 4146151345301028149
+      buku_kanan_49: 628727359638988294
+      buku_kanan_5: -3682679663025691112
+      buku_kanan_50: 6017988293448971274
+      buku_kanan_51: -1508655691939578092
+      buku_kanan_52: -8603381283817589887
+      buku_kanan_53: 6294090161915823079
+      buku_kanan_54: -2974337487321188322
+      buku_kanan_55: -168139033566723155
+      buku_kanan_56: -1761282157723918025
+      buku_kanan_57: -2010640667068375250
+      buku_kanan_58: 2888346730936564368
+      buku_kanan_59: -7560055578350003103
+      buku_kanan_6: 636193918166679098
+      buku_kanan_60: -8386483087855403666
+      buku_kanan_61: -5362691837852460970
+      buku_kanan_62: -8506337241723372741
+      buku_kanan_63: -6479071731042611098
+      buku_kanan_64: 355676606324332888
+      buku_kanan_65: 4614543447026923407
+      buku_kanan_66: 321784317942116916
+      buku_kanan_67: -5979946697523684937
+      buku_kanan_68: 6324723878057327099
+      buku_kanan_69: -7887880197063558859
+      buku_kanan_7: 3979598432048837864
+      buku_kanan_70: -2336373779952742842
+      buku_kanan_71: 1991448124828351311
+      buku_kanan_72: -1050830227659536870
+      buku_kanan_73: -1236628323196728221
+      buku_kanan_74: 4472305162556601391
+      buku_kanan_75: -8915073265639476376
+      buku_kanan_76: 7411841033738795211
+      buku_kanan_77: 3726821594326860181
+      buku_kanan_78: 6157375372887046431
+      buku_kanan_79: 3973517221962439160
+      buku_kanan_8: 1192499764205350186
+      buku_kanan_80: 8407580618325850553
+      buku_kanan_81: 6338056037932201163
+      buku_kanan_82: -7693868473556536642
+      buku_kanan_83: 1256474912684720657
+      buku_kanan_84: -1625945997592958806
+      buku_kanan_85: 6517582725124314405
+      buku_kanan_86: 3438663607453730144
+      buku_kanan_87: 4105294118516843948
+      buku_kanan_88: 1247805831178614311
+      buku_kanan_89: -2685345698411623798
+      buku_kanan_9: -4800753858931017521
+      buku_kanan_90: -4247536137741596216
+      buku_kanan_91: -2431656948741936278
+      buku_kanan_92: -4487587580143875595
+      buku_kanan_93: 9019957274918624534
+      buku_kanan_94: -5983725386719408023
+      buku_kanan_95: -3652899773932070680
+      buku_kanan_96: -3668873195586228379
+      buku_kanan_97: -4690974358180818617
+      buku_kanan_98: -7527073299620775784
+      buku_kanan_99: 2153712213616857963
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

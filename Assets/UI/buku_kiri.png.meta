@@ -1,0 +1,1835 @@
+fileFormatVersion: 2
+guid: 246916cd130f3e3449a8e93de90ec479
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1380622862268985763
+    second: buku_kiri_0
+  - first:
+      213: -6968752945012543176
+    second: buku_kiri_1
+  - first:
+      213: 4580087511191336547
+    second: buku_kiri_2
+  - first:
+      213: -2670493559177728642
+    second: buku_kiri_3
+  - first:
+      213: 3072204165342506021
+    second: buku_kiri_4
+  - first:
+      213: -3853082983203874798
+    second: buku_kiri_5
+  - first:
+      213: -1246593237704817992
+    second: buku_kiri_6
+  - first:
+      213: -1591147625496421377
+    second: buku_kiri_7
+  - first:
+      213: 6096273450380764649
+    second: buku_kiri_8
+  - first:
+      213: 6676456588864844196
+    second: buku_kiri_9
+  - first:
+      213: -6427664234397656916
+    second: buku_kiri_10
+  - first:
+      213: -35490505313057764
+    second: buku_kiri_11
+  - first:
+      213: 8286396517656312122
+    second: buku_kiri_12
+  - first:
+      213: 4964257688988017749
+    second: buku_kiri_13
+  - first:
+      213: -8141391120736499071
+    second: buku_kiri_14
+  - first:
+      213: -3313377996576670121
+    second: buku_kiri_15
+  - first:
+      213: 2069547505691779537
+    second: buku_kiri_16
+  - first:
+      213: -2450243376588210388
+    second: buku_kiri_17
+  - first:
+      213: 5968574409359262444
+    second: buku_kiri_18
+  - first:
+      213: 3370739202214540366
+    second: buku_kiri_19
+  - first:
+      213: -6167483821368150497
+    second: buku_kiri_20
+  - first:
+      213: 4888365150251744883
+    second: buku_kiri_21
+  - first:
+      213: 7070707288412422663
+    second: buku_kiri_22
+  - first:
+      213: 4038634173212807286
+    second: buku_kiri_23
+  - first:
+      213: -5315845190149397504
+    second: buku_kiri_24
+  - first:
+      213: -8603426378000028680
+    second: buku_kiri_25
+  - first:
+      213: 3839513448635797269
+    second: buku_kiri_26
+  - first:
+      213: 1257366188435645747
+    second: buku_kiri_27
+  - first:
+      213: 886099014635734280
+    second: buku_kiri_28
+  - first:
+      213: 6468339196693118860
+    second: buku_kiri_29
+  - first:
+      213: 7180428713699484121
+    second: buku_kiri_30
+  - first:
+      213: -7943243433397773790
+    second: buku_kiri_31
+  - first:
+      213: -193182299362095680
+    second: buku_kiri_32
+  - first:
+      213: -2342600729796529210
+    second: buku_kiri_33
+  - first:
+      213: -2333916717808638379
+    second: buku_kiri_34
+  - first:
+      213: 7759354539540902554
+    second: buku_kiri_35
+  - first:
+      213: 6346404686027917276
+    second: buku_kiri_36
+  - first:
+      213: -5542358635786961949
+    second: buku_kiri_37
+  - first:
+      213: 6608651765549253468
+    second: buku_kiri_38
+  - first:
+      213: -2871646208404371008
+    second: buku_kiri_39
+  - first:
+      213: -1271003057355173589
+    second: buku_kiri_40
+  - first:
+      213: -6410589741352024369
+    second: buku_kiri_41
+  - first:
+      213: -6915360005372547351
+    second: buku_kiri_42
+  - first:
+      213: -7640619075415447188
+    second: buku_kiri_43
+  - first:
+      213: 6222860270073311055
+    second: buku_kiri_44
+  - first:
+      213: 2966332110225897124
+    second: buku_kiri_45
+  - first:
+      213: 8940105747730001867
+    second: buku_kiri_46
+  - first:
+      213: 1040117728588860337
+    second: buku_kiri_47
+  - first:
+      213: 2277097203996703533
+    second: buku_kiri_48
+  - first:
+      213: 7281779679314988097
+    second: buku_kiri_49
+  - first:
+      213: 7713141844258917660
+    second: buku_kiri_50
+  - first:
+      213: 1038024675867749088
+    second: buku_kiri_51
+  - first:
+      213: -7324272561878201010
+    second: buku_kiri_52
+  - first:
+      213: -9118528532739105046
+    second: buku_kiri_53
+  - first:
+      213: 6506381050665880538
+    second: buku_kiri_54
+  - first:
+      213: -6768392509805058487
+    second: buku_kiri_55
+  - first:
+      213: 6209560770119492536
+    second: buku_kiri_56
+  - first:
+      213: -432585775377470163
+    second: buku_kiri_57
+  - first:
+      213: -1489545188316487702
+    second: buku_kiri_58
+  - first:
+      213: -4936216753435434381
+    second: buku_kiri_59
+  - first:
+      213: -6710654583569499566
+    second: buku_kiri_60
+  - first:
+      213: 8660391338916869470
+    second: buku_kiri_61
+  - first:
+      213: 5393445250460615339
+    second: buku_kiri_62
+  - first:
+      213: 3579830790995921685
+    second: buku_kiri_63
+  - first:
+      213: -7508148736376763975
+    second: buku_kiri_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 208, y: 133, z: 0, w: 242}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: buku_kiri_0
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 134
+        width: 1342
+        height: 1665
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1735aad25f82310800000000000000
+      internalID: 1380622862268985763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_1
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 1922
+        width: 107
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831f1195e140a4f90800000000000000
+      internalID: -6968752945012543176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_2
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1946
+        width: 45
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36633c8335dbf8f30800000000000000
+      internalID: 4580087511191336547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_3
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 1926
+        width: 132
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d2e3eb14080fad0800000000000000
+      internalID: -2670493559177728642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_4
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1937
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c27b04969a2aa20800000000000000
+      internalID: 3072204165342506021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_5
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1907
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 218d708f079178ac0800000000000000
+      internalID: -3853082983203874798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_6
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1891
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b243371e0633bee0800000000000000
+      internalID: -1246593237704817992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_7
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1876
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb54153aab1be9e0800000000000000
+      internalID: -1591147625496421377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_8
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1861
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5279757605a9450800000000000000
+      internalID: 6096273450380764649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1846
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1fa99e4e987ac50800000000000000
+      internalID: 6676456588864844196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_10
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1831
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca89e3d1f695cc6a0800000000000000
+      internalID: -6427664234397656916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_11
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 1817
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c148aedc299e18ff0800000000000000
+      internalID: -35490505313057764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1815
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3930f6cab13ff270800000000000000
+      internalID: 8286396517656312122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_13
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 1808
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554e1adf01694e440800000000000000
+      internalID: 4964257688988017749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_14
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 1803
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a4bfe19e7f30f80800000000000000
+      internalID: -8141391120736499071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_15
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 1803
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75eb37364448402d0800000000000000
+      internalID: -3313377996576670121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_16
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1810
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1ed82dd7288bc10800000000000000
+      internalID: 2069547505691779537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_17
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 1806
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fb43581acfefdd0800000000000000
+      internalID: -2450243376588210388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_18
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 1806
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2885d6dc2a4d250800000000000000
+      internalID: 5968574409359262444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_19
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 1803
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e443b7a027547ce20800000000000000
+      internalID: 3370739202214540366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_20
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 1804
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f16f1652422b86aa0800000000000000
+      internalID: -6167483821368150497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_21
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 1803
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e77295436f6d340800000000000000
+      internalID: 4888365150251744883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_22
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 1803
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702869c01d2302260800000000000000
+      internalID: 7070707288412422663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_23
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 1803
+        width: 14
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6705a18026c1c0830800000000000000
+      internalID: 4038634173212807286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_24
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 1803
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0042d20d6f25a36b0800000000000000
+      internalID: -5315845190149397504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_25
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1803
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb2518ca4d7a9880800000000000000
+      internalID: -8603426378000028680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_26
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 136
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f85409321b84530800000000000000
+      internalID: 3839513448635797269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_27
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 130
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3352b46f2ef037110800000000000000
+      internalID: 1257366188435645747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_28
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 123
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805cf2beb5e0c4c00800000000000000
+      internalID: 886099014635734280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_29
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 120
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8ff0a98a3824c950800000000000000
+      internalID: 6468339196693118860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_30
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 124
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1a21f1fd106a360800000000000000
+      internalID: 7180428713699484121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_31
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 107
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a1fd3be2ee3c190800000000000000
+      internalID: -7943243433397773790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_32
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 107
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd01a5e8bda15df0800000000000000
+      internalID: -193182299362095680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_33
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 109
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c338e14c096d7fd0800000000000000
+      internalID: -2342600729796529210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_34
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 104
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556abab5c134c9fd0800000000000000
+      internalID: -2333916717808638379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_35
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 90
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9276a7c7d3ceab60800000000000000
+      internalID: 7759354539540902554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_36
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 92
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd7819fef65f21850800000000000000
+      internalID: 6346404686027917276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_37
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 94
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb79187f269513b0800000000000000
+      internalID: -5542358635786961949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_38
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 98
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5342d144c5a6bb50800000000000000
+      internalID: 6608651765549253468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_39
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 77
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9c573fcfcd528d0800000000000000
+      internalID: -2871646208404371008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_40
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 78
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21d8e1147d7c5ee0800000000000000
+      internalID: -1271003057355173589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_41
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 79
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc603f158920907a0800000000000000
+      internalID: -6410589741352024369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_42
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 68
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee63d9d6b4b700a0800000000000000
+      internalID: -6915360005372547351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_43
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 62
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c69e9c1ce6117f590800000000000000
+      internalID: -7640619075415447188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_44
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 64
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f6c9c027a0c5650800000000000000
+      internalID: 6222860270073311055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_45
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 62
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a679d386578a2920800000000000000
+      internalID: 2966332110225897124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_46
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 54
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfefd39fc2a11c70800000000000000
+      internalID: 8940105747730001867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_47
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 56
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb0029309d3f6e00800000000000000
+      internalID: 1040117728588860337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_48
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 47
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b324ba7dfd99f10800000000000000
+      internalID: 2277097203996703533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_49
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 48
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c4a3ea9041e0560800000000000000
+      internalID: 7281779679314988097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_50
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 38
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d014134a59a0b60800000000000000
+      internalID: 7713141844258917660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_51
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 31
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eaef2961fdc76e00800000000000000
+      internalID: 1038024675867749088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_52
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 32
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d0c1f19e4fa5a90800000000000000
+      internalID: -7324272561878201010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_53
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 33
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee52db8c9a747180800000000000000
+      internalID: -9118528532739105046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_54
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 25
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbc542e71f4b4a50800000000000000
+      internalID: 6506381050665880538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_55
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 20
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946a7a07fd6d112a0800000000000000
+      internalID: -6768392509805058487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_56
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 18
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b36c2aee9acc2650800000000000000
+      internalID: 6209560770119492536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_57
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 16
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d2dbb77852ff9f0800000000000000
+      internalID: -432585775377470163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_58
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 18
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aefd08d0b82145be0800000000000000
+      internalID: -1489545188316487702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_59
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 8
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372262514090f7bb0800000000000000
+      internalID: -4936216753435434381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_60
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 11
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a3ef7f537fed2a0800000000000000
+      internalID: -6710654583569499566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_61
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 12
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55720cb904ef2870800000000000000
+      internalID: 8660391338916869470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_62
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba2093d21ed59da40800000000000000
+      internalID: 5393445250460615339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_63
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 2
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b415d332d1ea130800000000000000
+      internalID: 3579830790995921685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buku_kiri_64
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 2
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9077f0182bdc790800000000000000
+      internalID: -7508148736376763975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      buku_kiri_0: 1380622862268985763
+      buku_kiri_1: -6968752945012543176
+      buku_kiri_10: -6427664234397656916
+      buku_kiri_11: -35490505313057764
+      buku_kiri_12: 8286396517656312122
+      buku_kiri_13: 4964257688988017749
+      buku_kiri_14: -8141391120736499071
+      buku_kiri_15: -3313377996576670121
+      buku_kiri_16: 2069547505691779537
+      buku_kiri_17: -2450243376588210388
+      buku_kiri_18: 5968574409359262444
+      buku_kiri_19: 3370739202214540366
+      buku_kiri_2: 4580087511191336547
+      buku_kiri_20: -6167483821368150497
+      buku_kiri_21: 4888365150251744883
+      buku_kiri_22: 7070707288412422663
+      buku_kiri_23: 4038634173212807286
+      buku_kiri_24: -5315845190149397504
+      buku_kiri_25: -8603426378000028680
+      buku_kiri_26: 3839513448635797269
+      buku_kiri_27: 1257366188435645747
+      buku_kiri_28: 886099014635734280
+      buku_kiri_29: 6468339196693118860
+      buku_kiri_3: -2670493559177728642
+      buku_kiri_30: 7180428713699484121
+      buku_kiri_31: -7943243433397773790
+      buku_kiri_32: -193182299362095680
+      buku_kiri_33: -2342600729796529210
+      buku_kiri_34: -2333916717808638379
+      buku_kiri_35: 7759354539540902554
+      buku_kiri_36: 6346404686027917276
+      buku_kiri_37: -5542358635786961949
+      buku_kiri_38: 6608651765549253468
+      buku_kiri_39: -2871646208404371008
+      buku_kiri_4: 3072204165342506021
+      buku_kiri_40: -1271003057355173589
+      buku_kiri_41: -6410589741352024369
+      buku_kiri_42: -6915360005372547351
+      buku_kiri_43: -7640619075415447188
+      buku_kiri_44: 6222860270073311055
+      buku_kiri_45: 2966332110225897124
+      buku_kiri_46: 8940105747730001867
+      buku_kiri_47: 1040117728588860337
+      buku_kiri_48: 2277097203996703533
+      buku_kiri_49: 7281779679314988097
+      buku_kiri_5: -3853082983203874798
+      buku_kiri_50: 7713141844258917660
+      buku_kiri_51: 1038024675867749088
+      buku_kiri_52: -7324272561878201010
+      buku_kiri_53: -9118528532739105046
+      buku_kiri_54: 6506381050665880538
+      buku_kiri_55: -6768392509805058487
+      buku_kiri_56: 6209560770119492536
+      buku_kiri_57: -432585775377470163
+      buku_kiri_58: -1489545188316487702
+      buku_kiri_59: -4936216753435434381
+      buku_kiri_6: -1246593237704817992
+      buku_kiri_60: -6710654583569499566
+      buku_kiri_61: 8660391338916869470
+      buku_kiri_62: 5393445250460615339
+      buku_kiri_63: 3579830790995921685
+      buku_kiri_64: -7508148736376763975
+      buku_kiri_7: -1591147625496421377
+      buku_kiri_8: 6096273450380764649
+      buku_kiri_9: 6676456588864844196
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

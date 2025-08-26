@@ -1,3 +1,5 @@
+﻿using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,6 +14,11 @@ public class DialogueController : MonoBehaviour
     public Transform choicesContainer; // Container for dialogue choices
     public GameObject choiceButtonPrefab; // Prefab for choice buttons
 
+    [Header("Player Settings")]
+    public Sprite playerPortrait;
+    public AudioClip playerVoiceClip;
+
+
     //
     void Awake()
     {
@@ -25,10 +32,18 @@ public class DialogueController : MonoBehaviour
        
     }
 
-    public void SetNPCInfo(string npcName, Sprite portrait)
+    // Lama
+    //public void SetNPCInfo(string npcName, Sprite portrait)
+    //{
+    //    nameText.text = npcName;
+    //    portraitImage.sprite = portrait;
+    //}
+
+    // Baru
+    public void SetCharacterInfo(string charName, Sprite portrait)
     {
-        nameText.text = npcName; // Set the NPC name in the UI
-        portraitImage.sprite = portrait; // Set the NPC portrait image in the UI
+        nameText.text = charName;
+        portraitImage.sprite = portrait;
     }
 
     public void SetDialogueText(string text)
@@ -44,12 +59,41 @@ public class DialogueController : MonoBehaviour
         }
     }
 
-    public GameObject CreateChoiceButton(string choiceText, UnityEngine.Events.UnityAction onClick)
+    //lama
+    //public GameObject CreateChoiceButton(string choiceText, UnityEngine.Events.UnityAction onClick)
+    //{
+    //    GameObject choiceButton = Instantiate(choiceButtonPrefab, choicesContainer); // Instantiate a new choice button from the prefab
+    //    choiceButton.GetComponentInChildren<TMP_Text>().text = choiceText; // Set the text of the choice button
+    //    choiceButton.GetComponent<Button>().onClick.AddListener(onClick); // Add the click listener to the button
+    //    return choiceButton; // Return the created choice button
+    //}
+
+    //baru
+    public GameObject CreateChoiceButton(string choiceText, UnityEngine.Events.UnityAction onClick, string playerResponse = null)
     {
-        GameObject choiceButton = Instantiate(choiceButtonPrefab, choicesContainer); // Instantiate a new choice button from the prefab
-        choiceButton.GetComponentInChildren<TMP_Text>().text = choiceText; // Set the text of the choice button
-        choiceButton.GetComponent<Button>().onClick.AddListener(onClick); // Add the click listener to the button
-        return choiceButton; // Return the created choice button
+        GameObject choiceButton = Instantiate(choiceButtonPrefab, choicesContainer);
+        choiceButton.GetComponentInChildren<TMP_Text>().text = choiceText;
+
+        choiceButton.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            onClick?.Invoke();
+            // ✨ Player response tidak lagi dijalankan di sini, cukup di NPC.cs
+        });
+
+        return choiceButton;
     }
-    
+
+    public IEnumerator TypeLineForCharacter(string charName, Sprite portrait, string text, AudioClip voice, float pitch, float typingSpeed)
+    {
+        SetCharacterInfo(charName, portrait);
+        dialogueText.text = "";
+        foreach (char c in text)
+        {
+            dialogueText.text += c;
+            if (voice != null) SoundEffectManager.PlayVoice(voice, pitch);
+            yield return new WaitForSeconds(typingSpeed);
+        }
+    }
+
+
 }

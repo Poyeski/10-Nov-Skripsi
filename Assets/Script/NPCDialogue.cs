@@ -56,6 +56,9 @@ public class  DialogueChoice
     //[HideInInspector]
     //public string[] requiredQuestIDPerChoice; // Disembunyikan dari Inspector, nanti kita tampilkan pakai custom drawer
 
+    // Tambahan: jawaban detail Player
+    public string[] playerResponses;
+
     // ⬇️ Tambahan untuk syarat kemunculan tiap pilihan
     public string[] requiredQuestIDPerChoice;
 
