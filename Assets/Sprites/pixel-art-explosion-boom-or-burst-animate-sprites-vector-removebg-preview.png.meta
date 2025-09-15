@@ -1,0 +1,1027 @@
+fileFormatVersion: 2
+guid: 6c7a524ef04f716438c15e5dce2a43ce
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3968434397419218141
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_0
+  - first:
+      213: -4513210503080150108
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_1
+  - first:
+      213: 4454662962274506348
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_2
+  - first:
+      213: 5927805717335114975
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_3
+  - first:
+      213: -2151361929048217776
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_4
+  - first:
+      213: -4543827112202903836
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_5
+  - first:
+      213: -298613926898563456
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_6
+  - first:
+      213: -4079377731089181356
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_7
+  - first:
+      213: -3901515837094825712
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_8
+  - first:
+      213: -1067754464246660094
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_9
+  - first:
+      213: -3432956838550460997
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_10
+  - first:
+      213: 6031361360195167326
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_11
+  - first:
+      213: -1089381014970768902
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_12
+  - first:
+      213: -3072538580757826070
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_13
+  - first:
+      213: -1191703157168643304
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_14
+  - first:
+      213: 7373012395286462313
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_15
+  - first:
+      213: 83192543700817628
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_16
+  - first:
+      213: -1849223892163118378
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_17
+  - first:
+      213: -7861234869157496910
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_18
+  - first:
+      213: 6505208270345771683
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_19
+  - first:
+      213: -6467539991403610247
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_20
+  - first:
+      213: 5080294353875872646
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_21
+  - first:
+      213: -72762901791403658
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_22
+  - first:
+      213: -4588976687839797035
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_23
+  - first:
+      213: -493277060971302561
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_24
+  - first:
+      213: -773682226147521225
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_25
+  - first:
+      213: 4673745714178495703
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_26
+  - first:
+      213: -4998744105483136200
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_27
+  - first:
+      213: -4507855702393120676
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_28
+  - first:
+      213: -1344556061721067867
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_29
+  - first:
+      213: -109317301321247090
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_30
+  - first:
+      213: 9218026301821505379
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_31
+  - first:
+      213: 7268250414411055606
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_32
+  - first:
+      213: -5438987215696423734
+    second: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_0
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 228
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32bd263f0f94de8c0800000000000000
+      internalID: -3968434397419218141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_1
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 218
+        width: 57
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab785f95fadd51c0800000000000000
+      internalID: -4513210503080150108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 205
+        width: 90
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c661674cc5422dd30800000000000000
+      internalID: 4454662962274506348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 199
+        width: 111
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd40a4f94ebc34250800000000000000
+      internalID: 5927805717335114975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_4
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 255
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05728c359b3d422e0800000000000000
+      internalID: -2151361929048217776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_5
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 185
+        width: 109
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee5b50d05511f0c0800000000000000
+      internalID: -4543827112202903836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_6
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 246
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0860a32373c1bdbf0800000000000000
+      internalID: -298613926898563456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_7
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 246
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4555ac921932367c0800000000000000
+      internalID: -4079377731089181356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_8
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 218
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 011f66c64080bd9c0800000000000000
+      internalID: -3901515837094825712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_9
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 218
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2048d33d8f29e21f0800000000000000
+      internalID: -1067754464246660094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_10
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 51
+        width: 104
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5a3f4a1ffab50d0800000000000000
+      internalID: -3432956838550460997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_11
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54237a9333b3b350800000000000000
+      internalID: 6031361360195167326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_12
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 147
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1ec991dbdb1e0f0800000000000000
+      internalID: -1089381014970768902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_13
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 140
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae53f3790762c55d0800000000000000
+      internalID: -3072538580757826070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_14
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 144
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813604fda48367fe0800000000000000
+      internalID: -1191703157168643304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_15
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 60
+        width: 78
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ff999a5b3325660800000000000000
+      internalID: 7373012395286462313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_16
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 134
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd69f3f7d2f872100800000000000000
+      internalID: 83192543700817628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_17
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 70
+        width: 71
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dab37deaac3656e0800000000000000
+      internalID: -1849223892163118378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_18
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 74
+        width: 67
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7f3ff798847e290800000000000000
+      internalID: -7861234869157496910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_19
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 74
+        width: 61
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa94efa474274a50800000000000000
+      internalID: 6505208270345771683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_20
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 120
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f31c1f4aeae36a0800000000000000
+      internalID: -6467539991403610247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_21
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 117
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ba13d5cc4d08640800000000000000
+      internalID: 5080294353875872646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_22
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 111
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67195edb68e7dfef0800000000000000
+      internalID: -72762901791403658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_23
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 107
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0a2ce040ea050c0800000000000000
+      internalID: -4588976687839797035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_24
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 103
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51f4f460278729f0800000000000000
+      internalID: -493277060971302561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_25
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 97
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d817d4d145345f0800000000000000
+      internalID: -773682226147521225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_26
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 94
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d41d18e6fa7cd040800000000000000
+      internalID: 4673745714178495703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_27
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 84
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833999578b4e0aab0800000000000000
+      internalID: -4998744105483136200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_28
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 84
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5893205f11e071c0800000000000000
+      internalID: -4507855702393120676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_29
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 81
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae7488b26d275de0800000000000000
+      internalID: -1344556061721067867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_30
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 60
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8651fe5e70ab7ef0800000000000000
+      internalID: -109317301321247090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_31
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 67
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f474215120def70800000000000000
+      internalID: 9218026301821505379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_32
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 64
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f18e893e330ed460800000000000000
+      internalID: 7268250414411055606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_33
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 57
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4168eb1f5d484b0800000000000000
+      internalID: -5438987215696423734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_0: -3968434397419218141
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_1: -4513210503080150108
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_10: -3432956838550460997
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_11: 6031361360195167326
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_12: -1089381014970768902
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_13: -3072538580757826070
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_14: -1191703157168643304
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_15: 7373012395286462313
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_16: 83192543700817628
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_17: -1849223892163118378
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_18: -7861234869157496910
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_19: 6505208270345771683
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_2: 4454662962274506348
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_20: -6467539991403610247
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_21: 5080294353875872646
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_22: -72762901791403658
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_23: -4588976687839797035
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_24: -493277060971302561
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_25: -773682226147521225
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_26: 4673745714178495703
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_27: -4998744105483136200
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_28: -4507855702393120676
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_29: -1344556061721067867
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_3: 5927805717335114975
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_30: -109317301321247090
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_31: 9218026301821505379
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_32: 7268250414411055606
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_33: -5438987215696423734
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_4: -2151361929048217776
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_5: -4543827112202903836
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_6: -298613926898563456
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_7: -4079377731089181356
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_8: -3901515837094825712
+      pixel-art-explosion-boom-or-burst-animate-sprites-vector-removebg-preview_9: -1067754464246660094
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
