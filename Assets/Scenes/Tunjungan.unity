@@ -2212,7 +2212,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 933742934}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.99999785
+  m_Size: 0.99993855
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -30641,7 +30641,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0006721239}
+  m_AnchoredPosition: {x: 0, y: 0.00004864551}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &480609290
@@ -31426,7 +31426,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 824825025}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.9999686
+  m_Size: 0.9999598
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -45993,7 +45993,7 @@ Transform:
   m_GameObject: {fileID: 750022223}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.14686, y: 2.30298, z: 0}
+  m_LocalPosition: {x: -8.53, y: 2.30298, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46547,7 +46547,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0006137157}
+  m_AnchoredPosition: {x: 0, y: -0.00001120873}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &806365886
@@ -93698,6 +93698,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e69159ad06e829449c4a6c9f3416cb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveController
+  nextSpawnPoint: 
   enableDebug: 1
 --- !u!4 &1589791180
 Transform:
@@ -94142,7 +94143,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 649197294}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.9999684
+  m_Size: 0.99995977
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -99306,7 +99307,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 46.12823, y: 0}
+  m_AnchoredPosition: {x: 46.128304, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2131917999

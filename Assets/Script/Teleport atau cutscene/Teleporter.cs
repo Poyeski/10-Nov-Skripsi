@@ -44,8 +44,6 @@ public class Teleporter : MonoBehaviour
 
         SaveController.Instance.LoadGame();
 
-
-        // NEW: pindahkan player ke spawn point yang sesuai
         // NEW: pindahkan player ke spawn point yang sesuai
         if (!string.IsNullOrEmpty(SaveController.Instance.nextSpawnPoint))
         {
@@ -58,7 +56,8 @@ public class Teleporter : MonoBehaviour
                     if (player != null)
                     {
                         player.transform.position = sp.transform.position;
-                        if (enableDebug) Debug.Log($"[Teleporter] Player dipindahkan ke spawn point {sp.spawnPointID}");
+                        
+                        if (enableDebug) Debug.Log($"[Teleporter] Player dipindahkan ke spawn point {sp.spawnPointID} pada posisi {sp.transform.position}");
                     }
                     // reset nextSpawnPoint biar tidak dipakai lagi
                     SaveController.Instance.nextSpawnPoint = null;

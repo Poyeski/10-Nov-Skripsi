@@ -94,7 +94,7 @@ public class SaveController : MonoBehaviour
                 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
                 mapBoundary = confiner.BoundingShape2D.name,
                 inventorySaveData = inventoryController.GetInventoryItems(),
-                hotbarSaveData = hotbarController.GetHotbarItems(),
+                //hotbarSaveData = hotbarController.GetHotbarItems(),
                 chestSaveData = GetChestsState(), // Get the state of all chests in the scene
                 questProgressData = QuestController.Instance.activateQuests,
                 cancelledQuestData = QuestController.Instance.cancelledQuests, // ⬅ tambahan ini
@@ -134,24 +134,25 @@ public class SaveController : MonoBehaviour
         if (File.Exists(saveLocation)) // Check if the save file exists
         {
 
-            //SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation)); // Read the JSON data from the file and deserialize it into a SaveData object
-            // playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position = saveData.playerPosition; // Set the player's position to the saved position
-            //FindObjectOfType<CinemachineConfiner2D>().m_BoundingShape2D = gameObject.find(saveData.mapBoundary).GetComponent<BoxCollider2D>(); // Set the confiner's bounding shape to the saved map boundary
-
             string json = File.ReadAllText(saveLocation); // Read the JSON data from the file
             SaveData saveData = JsonUtility.FromJson<SaveData>(json); // Deserialize the JSON data into a SaveData object
             GameObject player = GameObject.FindGameObjectWithTag("Player"); // Find the player GameObject
             if (player != null)
             {
-                player.transform.position = saveData.playerPosition; // Set the player's position to the saved position
+                // ❌ jangan selalu pakai posisi saveData
+                if (string.IsNullOrEmpty(nextSpawnPoint))
+                {
+                    // kalau tidak teleport, pakai posisi terakhir dari save
+                    player.transform.position = saveData.playerPosition;
+                    if (enableDebug) Debug.Log("[SaveController] Player diposisikan ke saveData " + saveData.playerPosition);
+                }
+                else
+                {
+                    if (enableDebug) Debug.Log("[SaveController] Teleport aktif, player akan diposisikan via SpawnPoint.");
+                }
             }
             CinemachineConfiner2D confiner = FindFirstObjectByType<CinemachineConfiner2D>(); // Find the first CinemachineConfiner2D in the scene
-            
-            //if (confiner != null && confiner.BoundingShape2D != null)
-            //{
-            //    confiner.BoundingShape2D.name = saveData.mapBoundary; // Set the confiner's bounding shape to the saved map boundary
-            //}
-
+         
             if (confiner != null)
             {
                 GameObject boundaryObject = GameObject.Find(saveData.mapBoundary);
@@ -201,7 +202,7 @@ public class SaveController : MonoBehaviour
             SaveGame(); // If the save file does not exist, create a new save
 
             inventoryController.SetInventoryItems(new List<InventorySaveData>()); // Set the inventory items from the saved data
-            hotbarController.SetHotbarItems(new List<InventorySaveData>()); // Set the hotbar items from the saved data
+            //hotbarController.SetHotbarItems(new List<InventorySaveData>()); // Set the hotbar items from the saved data
 
             MapController_Dynamic.Instance?.GenerateMap();
 
