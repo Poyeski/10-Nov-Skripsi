@@ -40,23 +40,26 @@ public class SaveController : MonoBehaviour
         InitialiseComponents(); // Initialize components and set up save location
         StartCoroutine(DelayedLoad());
         PrintSaveLocation(); // Debug.Log the save file location
+        SceneManager.sceneLoaded += OnSceneLoaded_Teleport;
     }
 
     public void PrepareTeleport(string sceneName)
     {
-        SceneManager.sceneLoaded += OnSceneLoaded_Teleport;
+
+        //SceneManager.sceneLoaded += OnSceneLoaded_Teleport; //kata dika coba taruh di start
         SceneManager.LoadScene(sceneName);
     }
 
     private void OnSceneLoaded_Teleport(Scene scene, LoadSceneMode mode)
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded_Teleport;
+        SceneManager.sceneLoaded -= OnSceneLoaded_Teleport; //breakpoint
         StartCoroutine(DelayedLoadTeleport());
     }
 
     private IEnumerator DelayedLoadTeleport()
     {
-        yield return null;
+        yield return null; //breakpoint
+        InitialiseComponents() ;
         LoadGame();
 
         if (!string.IsNullOrEmpty(nextSpawnPoint))

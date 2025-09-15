@@ -18,7 +18,7 @@ public class Teleporter : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        if (enableDebug) Debug.Log($"[Teleporter] Player masuk trigger {gameObject.name}");
+        if (enableDebug) Debug.Log($"[Teleporter] Player masuk trigger {gameObject.name}"); //breakpoint
 
         if (CheckQuestCondition())
         {
@@ -28,7 +28,7 @@ public class Teleporter : MonoBehaviour
             SaveController.Instance.SaveGame();
 
             // Teleport pindah scene → tangani spawn lewat SaveController
-            SaveController.Instance.PrepareTeleport(nextScene);
+            SaveController.Instance.PrepareTeleport(nextScene); //breakpoint
         }
         else
         {

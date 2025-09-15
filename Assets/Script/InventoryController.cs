@@ -57,7 +57,7 @@ public class InventoryController : MonoBehaviour
     {
         // Update reference panel tiap scene jika null
         if (inventoryPanel == null)
-            inventoryPanel = GameObject.Find("InventoryPanel");
+            inventoryPanel = GameObject.Find("InventoryPage");
 
         if (inventoryPanel != null)
         {
@@ -208,7 +208,8 @@ public class InventoryController : MonoBehaviour
     //}
     public void SetInventoryItems(List<InventorySaveData> inventorySaveData)
     {
-        if (inventoryPanel == null) return;
+        //if (inventoryPanel == null) return;
+        if (inventoryPanel == null) throw new Exception();
 
         EnsureSlotsExist(); // pastikan slot cukup
 
