@@ -40,7 +40,7 @@ public class SaveController : MonoBehaviour
         InitialiseComponents(); // Initialize components and set up save location
         StartCoroutine(DelayedLoad());
         PrintSaveLocation(); // Debug.Log the save file location
-        SceneManager.sceneLoaded += OnSceneLoaded_Teleport;
+        SceneManager.sceneLoaded += OnSceneLoaded_Teleport;// kata dika taruh di start, tapi gk tahu posisinya di sini atau di atas intialise component
     }
 
     public void PrepareTeleport(string sceneName)
