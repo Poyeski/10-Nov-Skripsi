@@ -14,6 +14,7 @@ public class SaveData
     public List<QuestProgress> questProgressData; // quest aktif
     public List<QuestProgress> cancelledQuestData; // ⬅ quest yang dibatalkan/bypassed
     public List<string> handinQuestIDs;
+    public List<string> knownNPCs = new(); // <--- Tambahan;
 
     // Tambahan untuk sistem karakter
     public List<string> knownNPCNames = new();

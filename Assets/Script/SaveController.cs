@@ -13,15 +13,38 @@ public class SaveController : MonoBehaviour
     private HotbarController hotbarController; // Reference to the HotbarController script
     private Chest[] chests; // Array to hold all chests in the scene
 
+    public static SaveController Instance { get; private set; }
+    private SaveData currentData = new SaveData();
 
+    public string nextSpawnPoint; // temporary storage
+
+
+    [SerializeField] private bool enableDebug = true;
+
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         InitialiseComponents(); // Initialize components and set up save location
-        LoadGame(); // Load the game state when the script starts
-
+        StartCoroutine(DelayedLoad());
         PrintSaveLocation(); // Debug.Log the save file location
+    }
+
+    private IEnumerator DelayedLoad()
+    {
+        yield return null; // tunggu 1 frame
+        LoadGame();// Load the game state when the script starts
     }
 
     // This method initializes the components and sets the save location
@@ -50,6 +73,20 @@ public class SaveController : MonoBehaviour
     public void SaveGame()
     {
         CinemachineConfiner2D confiner = FindFirstObjectByType<CinemachineConfiner2D>();// Find the first CinemachineConfiner2D in the scene
+        // 🟢 NEW - Null safety
+        if (GameObject.FindGameObjectWithTag("Player") == null)
+        {
+            if (enableDebug) Debug.LogError("[SaveController] Player tidak ditemukan saat SaveGame!");
+            return;
+        }
+        if (inventoryController == null) inventoryController = FindObjectOfType<InventoryController>();
+        if (hotbarController == null) hotbarController = FindObjectOfType<HotbarController>();
+        if (QuestController.Instance == null)
+        {
+            if (enableDebug) Debug.LogError("[SaveController] QuestController.Instance masih null!");
+            return;
+        }
+
         if (confiner != null && confiner.BoundingShape2D != null)
         {
             SaveData saveData = new SaveData
@@ -69,6 +106,7 @@ public class SaveController : MonoBehaviour
 
 
             File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true)); // Serialize the save data to JSON and write it to the file
+            if (enableDebug) Debug.Log("[SaveController] Game saved ke " + saveLocation);
         }
     }
 

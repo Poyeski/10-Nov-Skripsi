@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3791140248817794921}
   m_Layer: 0
   m_Name: Bullet
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -274114435
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 2927598087243062319, guid: 71b13af958e31af4d922921f71adc30e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

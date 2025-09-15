@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -117,6 +117,26 @@ public class CharacterUIController : MonoBehaviour
 
         if (panelRoot != null)
             panelRoot.SetActive(false); // sembunyikan panel saat kosong
+    }
+
+    public void RestoreKnownNPCs(List<string> npcNames)
+    {
+        if (npcNames == null) return;
+
+        // 🔹 REPLACE inside CharacterUIController.RestoreKnownNPCs(...)
+        foreach (var npcName in npcNames)
+        {
+            // gunakan NPCDatabase yang sudah ada
+            NPCDialogue npc = NPCDatabase.Instance?.GetDialogueByName(npcName);
+            if (npc != null)
+            {
+                ShowNPC(npc.npcName, npc.npcPortrait, npc);
+            }
+            else
+            {
+                Debug.LogWarning($"[CharacterUIController] NPC '{npcName}' tidak ditemukan di NPCDatabase saat restore!");
+            }
+        }
     }
 
 }

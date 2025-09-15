@@ -32,20 +32,20 @@ public class WaypointMover : MonoBehaviour
         }
 
         //MoveToWayPoint
-        MoveToWayPoint();// Move towards the current waypoint
+        //MoveToWayPoint();// Move towards the current waypoint
     }
 
-    void MoveToWayPoint()
-    {
-        Transform target = waypoints[currentWaypointIndex]; // Get the current target waypoint
-        transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime); // Move towards the target waypoint
+    //void MoveToWayPoint()
+    //{
+    //    Transform target = waypoints[currentWaypointIndex]; // Get the current target waypoint
+    //    transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime); // Move towards the target waypoint
 
-        if (Vector2.Distance(transform.position, target.position) < 0.1f) // Check if close enough to the target waypoint
-        {
-            //WaitAtWayPoint
-            StartCoroutine(WaitAtWayPoint()); // Start waiting at the waypoint
-        }
-    }
+    //    if (Vector2.Distance(transform.position, target.position) < 0.1f) // Check if close enough to the target waypoint
+    //    {
+    //        //WaitAtWayPoint
+    //        StartCoroutine(WaitAtWayPoint()); // Start waiting at the waypoint
+    //    }
+    //}
 
     IEnumerator WaitAtWayPoint()
     {

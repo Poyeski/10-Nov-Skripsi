@@ -34,6 +34,8 @@ public class QuestController : MonoBehaviour
 
         QuestEvents.OnNPCTalked += HandleNPCTalked;
 
+
+
     }
 
 
@@ -80,6 +82,8 @@ public class QuestController : MonoBehaviour
 
         CheckInventoryForQuests();
         questUI.UpdateQuestUI();
+
+
     }
 
 
@@ -368,6 +372,12 @@ public class QuestController : MonoBehaviour
         }
 
         questUI.UpdateQuestUI();
+        //if (quest.IsQuestCompleted(quest.quest.questID))
+        //{
+        //    Debug.Log($"Quest {quest.quest.questName} selesai! Memulai cutscene...");
+        //    CutsceneController.Instance.StartCutscene("MallabyCutscene");
+        //}
+
     }
 
     private void HandleNPCTalked(string npcID)

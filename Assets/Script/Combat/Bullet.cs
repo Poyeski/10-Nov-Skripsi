@@ -90,8 +90,14 @@ public class Bullet : MonoBehaviour
 
                 // Panggil event baru untuk quest
                 QuestEvents.ObjectShotObject(collision.gameObject);
+                //QuestEvents.OnObjectShotObject?.Invoke(collision.gameObject);
+
+
+
             }
         }
+
+
 
         // ======== HANCURKAN PELURU SETELAH HIT VALID ========
         if (isFriendly || isEnemyType || collision.CompareTag("ShootableObject") || collision.CompareTag("Obstacle"))

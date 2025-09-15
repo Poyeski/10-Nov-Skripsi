@@ -14,6 +14,7 @@ TagManager:
   - ShootableObject
   - Plant
   - Zombie
+  - Bullet
   layers:
   - Default
   - TransparentFX
