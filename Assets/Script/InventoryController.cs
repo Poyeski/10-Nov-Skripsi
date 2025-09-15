@@ -1,8 +1,10 @@
-using NUnit.Framework;
-using UnityEngine;
+﻿using System;// Required for List<T>
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
-using System;// Required for List<T>
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.UI;
+
 
 public class InventoryController : MonoBehaviour
 {
@@ -29,14 +31,56 @@ public class InventoryController : MonoBehaviour
         }
 
         Instance = this; // Set the current instance as the singleton instance
-    }     
+        DontDestroyOnLoad(gameObject); // ✅ penting untuk cross-scene
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        itemDictionary = FindObjectOfType<ItemDictionary>(); // Find the ItemDictionary in the scene
-        RebuildItemCounts();// Rebuild the item counts cache at the start
+        itemDictionary = FindObjectOfType<ItemDictionary>();
+        EnsureSlotsExist(); // tambahkan ini
+        RebuildItemCounts();
     }
+
+
+    private void OnEnable()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+    {
+        // Update reference panel tiap scene jika null
+        if (inventoryPanel == null)
+            inventoryPanel = GameObject.Find("InventoryPanel");
+
+        if (inventoryPanel != null)
+        {
+            EnsureSlotsExist();
+            RebuildItemCounts();
+        }
+
+        // Pastikan itemDictionary masih valid
+        if (itemDictionary == null)
+            itemDictionary = FindObjectOfType<ItemDictionary>();
+    }
+
+    private void EnsureSlotsExist()
+    {
+        int currentSlotCount = inventoryPanel.transform.childCount;
+        for (int i = currentSlotCount; i < slotCount; i++)
+        {
+            GameObject slotObj = Instantiate(slotPrefab, inventoryPanel.transform);
+            slotObj.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+        }
+    }
+
+
 
     public void RebuildItemCounts()
     {
@@ -121,47 +165,96 @@ public class InventoryController : MonoBehaviour
         return invData; // Return the list of inventory data
     }
 
+    //public void SetInventoryItems(List<InventorySaveData> inventorySaveData)
+    //{
+    //    //clear inventory panel to avoid duplicates
+    //    foreach (Transform child in inventoryPanel.transform)
+    //    {
+    //        Destroy(child.gameObject); // Destroy each child slot in the inventory panel
+    //    }
+
+    //    //create new slots based on the provided inventory data
+    //    for (int i = 0; i < slotCount; i++)
+    //    {
+    //        Instantiate(slotPrefab, inventoryPanel.transform); // Instantiate a new slot for each index
+    //    }
+
+    //    //populate the slots with items based on the provided inventory data
+    //    foreach (InventorySaveData data in inventorySaveData)
+    //    {
+    //        if (data.slotIndex < slotCount) // Check if the slot index is within the valid range
+    //        {
+    //            Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>(); // Get the slot at the specified index
+    //            GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID); // Get the item prefab from the dictionary using the item ID
+    //            if (itemPrefab != null)
+    //            {
+    //                GameObject item = Instantiate(itemPrefab, slot.transform); // Instantiate the item prefab in the slot
+    //                item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
+
+    //                Item itemComponent = item.GetComponent<Item>(); // Get the Item component from the instantiated item
+    //                if (itemComponent != null && data.quantity > 1)
+    //                {
+    //                    itemComponent.quantity = data.quantity;
+    //                    itemComponent.UpdateQuantityDisplay(); // Update the quantity display for the item
+    //                }
+
+    //                slot.currentItem = item; // Assign the instantiated item to the slot
+    //            }
+
+    //        }
+    //    }
+
+    //    RebuildItemCounts(); // Rebuild the item counts cache after setting the inventory items
+    //}
     public void SetInventoryItems(List<InventorySaveData> inventorySaveData)
     {
-        //clear inventory panel to avoid duplicates
-        foreach (Transform child in inventoryPanel.transform)
-        {
-            Destroy(child.gameObject); // Destroy each child slot in the inventory panel
-        }
+        if (inventoryPanel == null) return;
 
-        //create new slots based on the provided inventory data
-        for (int i = 0; i < slotCount; i++)
-        {
-            Instantiate(slotPrefab, inventoryPanel.transform); // Instantiate a new slot for each index
-        }
+        EnsureSlotsExist(); // pastikan slot cukup
 
-        //populate the slots with items based on the provided inventory data
-        foreach (InventorySaveData data in inventorySaveData)
+        // Clear semua item, tapi jangan destroy slot
+        foreach (Transform slotTransform in inventoryPanel.transform)
         {
-            if (data.slotIndex < slotCount) // Check if the slot index is within the valid range
+            Slot slot = slotTransform.GetComponent<Slot>();
+            if (slot != null && slot.currentItem != null)
             {
-                Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>(); // Get the slot at the specified index
-                GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID); // Get the item prefab from the dictionary using the item ID
-                if (itemPrefab != null)
-                {
-                    GameObject item = Instantiate(itemPrefab, slot.transform); // Instantiate the item prefab in the slot
-                    item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Center the item in the slot
-                    
-                    Item itemComponent = item.GetComponent<Item>(); // Get the Item component from the instantiated item
-                    if (itemComponent != null && data.quantity > 1)
-                    {
-                        itemComponent.quantity = data.quantity;
-                        itemComponent.UpdateQuantityDisplay(); // Update the quantity display for the item
-                    }
-
-                    slot.currentItem = item; // Assign the instantiated item to the slot
-                }
-
+                Destroy(slot.currentItem);
+                slot.currentItem = null;
             }
         }
 
-        RebuildItemCounts(); // Rebuild the item counts cache after setting the inventory items
+        // Populate items dari save data
+        foreach (InventorySaveData data in inventorySaveData)
+        {
+            if (data.slotIndex < inventoryPanel.transform.childCount)
+            {
+                Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>();
+                if (slot != null)
+                {
+                    GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID);
+                    if (itemPrefab != null)
+                    {
+                        GameObject item = Instantiate(itemPrefab, slot.transform);
+                        item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+                        Item itemComponent = item.GetComponent<Item>();
+                        if (itemComponent != null && data.quantity > 1)
+                        {
+                            itemComponent.quantity = data.quantity;
+                            itemComponent.UpdateQuantityDisplay();
+                        }
+
+                        slot.currentItem = item;
+                    }
+                }
+            }
+        }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(inventoryPanel.GetComponent<RectTransform>());
+        RebuildItemCounts();
     }
+
+
 
     public void RemoveItemsFromInventory(int itemID, int amountToRemove)
     {
