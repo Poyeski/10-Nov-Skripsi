@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using UnityEngine;
 
 public class Teleporter : MonoBehaviour
 {
@@ -11,7 +9,7 @@ public class Teleporter : MonoBehaviour
     public QuestRequirementType questRequirement = QuestRequirementType.None;
 
     [Header("Teleport Settings")]
-    public string targetSpawnPoint; // NEW
+    public string targetSpawnPoint; // ID spawn point di scene tujuan
 
     [Header("Debug Settings")]
     public bool enableDebug = true;
@@ -26,77 +24,15 @@ public class Teleporter : MonoBehaviour
         {
             if (enableDebug) Debug.Log("[Teleporter] Quest OK → teleport ke " + nextScene);
 
-            SaveController.Instance.nextSpawnPoint = targetSpawnPoint; // simpan ID spawn point
-           
+            SaveController.Instance.nextSpawnPoint = targetSpawnPoint;
             SaveController.Instance.SaveGame();
-            SceneManager.sceneLoaded += OnSceneLoaded;
-            SceneManager.LoadScene(nextScene);
+
+            // Teleport pindah scene → tangani spawn lewat SaveController
+            SaveController.Instance.PrepareTeleport(nextScene);
         }
         else
         {
             if (enableDebug) Debug.Log("[Teleporter] Quest belum sesuai, teleporter terkunci.");
-        }
-    }
-
-    //private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    //{
-    //    if (enableDebug) Debug.Log("[Teleporter] Scene loaded → LoadGame()");
-    //    if (enableDebug) Debug.Log($"[Teleporter] Mencoba load scene: {nextScene}. Scene count in build: {SceneManager.sceneCountInBuildSettings}");
-
-    //    SaveController.Instance.LoadGame();
-
-    //    // NEW: pindahkan player ke spawn point yang sesuai
-    //    if (!string.IsNullOrEmpty(SaveController.Instance.nextSpawnPoint))
-    //    {
-    //        SpawnPoint[] spawnPoints = FindObjectsOfType<SpawnPoint>();
-    //        foreach (var sp in spawnPoints)
-    //        {
-    //            if (sp.spawnPointID == SaveController.Instance.nextSpawnPoint)
-    //            {
-    //                GameObject player = GameObject.FindGameObjectWithTag("Player");
-    //                if (player != null)
-    //                {
-    //                    player.transform.position = sp.transform.position;
-
-    //                    if (enableDebug) Debug.Log($"[Teleporter] Player dipindahkan ke spawn point {sp.spawnPointID} pada posisi {sp.transform.position}");
-    //                }
-    //                // reset nextSpawnPoint biar tidak dipakai lagi
-    //                SaveController.Instance.nextSpawnPoint = null;
-    //                break;
-    //            }
-    //        }
-    //    }
-
-
-    //    SceneManager.sceneLoaded -= OnSceneLoaded;
-    //}
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        StartCoroutine(DelayedLoad());
-    }
-
-    private IEnumerator DelayedLoad()
-    {
-        yield return null; // tunggu satu frame
-        SaveController.Instance.LoadGame();
-
-        // Pindahkan player ke spawn point
-        if (!string.IsNullOrEmpty(SaveController.Instance.nextSpawnPoint))
-        {
-            SpawnPoint[] spawnPoints = FindObjectsOfType<SpawnPoint>();
-            foreach (var sp in spawnPoints)
-            {
-                if (sp.spawnPointID == SaveController.Instance.nextSpawnPoint)
-                {
-                    GameObject player = GameObject.FindGameObjectWithTag("Player");
-                    if (player != null)
-                        player.transform.position = sp.transform.position;
-                    SaveController.Instance.nextSpawnPoint = null;
-                    break;
-                }
-            }
         }
     }
 

@@ -1,16 +1,17 @@
-﻿using System.IO;
-using Unity.Cinemachine;
-using UnityEngine;
+﻿using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using Unity.Cinemachine;
 using UnityEditor.Overlays;
-using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SaveController : MonoBehaviour
 {
     private string saveLocation;// Location where the save data will be stored
     private InventoryController inventoryController; // Reference to the InventoryController script
-    private HotbarController hotbarController; // Reference to the HotbarController script
+    //private HotbarController hotbarController; // Reference to the HotbarController script
     private Chest[] chests; // Array to hold all chests in the scene
 
     public static SaveController Instance { get; private set; }
@@ -41,6 +42,41 @@ public class SaveController : MonoBehaviour
         PrintSaveLocation(); // Debug.Log the save file location
     }
 
+    public void PrepareTeleport(string sceneName)
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded_Teleport;
+        SceneManager.LoadScene(sceneName);
+    }
+
+    private void OnSceneLoaded_Teleport(Scene scene, LoadSceneMode mode)
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded_Teleport;
+        StartCoroutine(DelayedLoadTeleport());
+    }
+
+    private IEnumerator DelayedLoadTeleport()
+    {
+        yield return null;
+        LoadGame();
+
+        if (!string.IsNullOrEmpty(nextSpawnPoint))
+        {
+            SpawnPoint[] spawnPoints = FindObjectsOfType<SpawnPoint>();
+            foreach (var sp in spawnPoints)
+            {
+                if (sp.spawnPointID == nextSpawnPoint)
+                {
+                    GameObject player = GameObject.FindGameObjectWithTag("Player");
+                    if (player != null)
+                        player.transform.position = sp.transform.position;
+                    nextSpawnPoint = null;
+                    break;
+                }
+            }
+        }
+    }
+
+
     private IEnumerator DelayedLoad()
     {
         yield return null; // tunggu 1 frame
@@ -53,7 +89,7 @@ public class SaveController : MonoBehaviour
         //define the save location
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
         inventoryController = FindObjectOfType<InventoryController>(); // Find the InventoryController in the scene
-        hotbarController = FindObjectOfType<HotbarController>(); // Find the HotbarController in the scene
+        //hotbarController = FindObjectOfType<HotbarController>(); // Find the HotbarController in the scene
         chests = FindObjectsOfType<Chest>(); // Find all chests in the scene
 
     }
@@ -80,7 +116,7 @@ public class SaveController : MonoBehaviour
             return;
         }
         if (inventoryController == null) inventoryController = FindObjectOfType<InventoryController>();
-        if (hotbarController == null) hotbarController = FindObjectOfType<HotbarController>();
+        //if (hotbarController == null) hotbarController = FindObjectOfType<HotbarController>();
         if (QuestController.Instance == null)
         {
             if (enableDebug) Debug.LogError("[SaveController] QuestController.Instance masih null!");
@@ -183,7 +219,7 @@ public class SaveController : MonoBehaviour
             
 
             inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
-            hotbarController.SetHotbarItems(saveData.hotbarSaveData); // Set the hotbar items from the saved data
+            //hotbarController.SetHotbarItems(saveData.hotbarSaveData); // Set the hotbar items from the saved data
 
             //Load chests state
             LoadChestStates(saveData.chestSaveData); // Load the states of all chests from the saved data
