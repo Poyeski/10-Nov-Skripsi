@@ -72,14 +72,24 @@ public class InventoryController : MonoBehaviour
 
     private void EnsureSlotsExist()
     {
+        Debug.Log($"[OnSceneLoaded] Slots count = {inventoryPanel.transform.childCount}");
+
         int currentSlotCount = inventoryPanel.transform.childCount;
         for (int i = currentSlotCount; i < slotCount; i++)
         {
-            GameObject slotObj = Instantiate(slotPrefab, inventoryPanel.transform);
-            slotObj.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-        }
-    }
+            // revisi 1 - buat benerin teleporter item gk bisa.
 
+            Instantiate(slotPrefab, inventoryPanel.transform);
+            //GameObject slotObj = Instantiate(slotPrefab, inventoryPanel.transform);
+            //slotObj.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+            //--------------------------------------------------
+
+        }
+
+
+    }
+    
 
 
     public void RebuildItemCounts()
@@ -206,12 +216,24 @@ public class InventoryController : MonoBehaviour
 
     //    RebuildItemCounts(); // Rebuild the item counts cache after setting the inventory items
     //}
+
+
+
     public void SetInventoryItems(List<InventorySaveData> inventorySaveData)
     {
-        //if (inventoryPanel == null) return;
-        if (inventoryPanel == null) throw new Exception();
 
-        EnsureSlotsExist(); // pastikan slot cukup
+
+        Debug.Log($"[SetInventoryItems] Restoring {inventorySaveData.Count} items...");
+
+        //if (inventoryPanel == null) return;
+        //if (inventoryPanel == null) throw new Exception(); //revisi 1
+        if (inventoryPanel == null)
+        {
+            Debug.LogError("[SetInventoryItems] ❌ inventoryPanel NULL!");
+            return;
+        }
+
+        EnsureSlotsExist(); // Pastikan jumlah slot sesuai slotCount
 
         // Clear semua item, tapi jangan destroy slot
         foreach (Transform slotTransform in inventoryPanel.transform)
@@ -224,32 +246,125 @@ public class InventoryController : MonoBehaviour
             }
         }
 
+        Debug.Log($"[SetInventoryItems] Start restoring items. Count={inventorySaveData.Count}, Slots={inventoryPanel.transform.childCount}");
+
         // Populate items dari save data
         foreach (InventorySaveData data in inventorySaveData)
         {
-            if (data.slotIndex < inventoryPanel.transform.childCount)
+            Debug.Log($"[SetInventoryItems] Try Slot={data.slotIndex}, ItemID={data.itemID}, Qty={data.quantity}");
+
+            // hasil revisi 1 - teleporter item
+
+            //if (data.slotIndex < inventoryPanel.transform.childCount)
+            //{
+            //    Debug.LogError($"[SetInventoryItems] ❌ SlotIndex {data.slotIndex} diluar jangkauan (Slot count={inventoryPanel.transform.childCount})");
+            //    continue;
+
+            //    Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>();
+            //    if (slot != null)
+            //    {
+            //        GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID);
+
+            //        if (itemPrefab == null)
+            //        {
+            //            Debug.LogError($"[SetInventoryItems] ❌ ItemID {data.itemID} tidak ditemukan di ItemDictionary!");
+            //            continue;
+            //        }
+
+            //        if (itemPrefab != null)
+            //        {
+            //            GameObject item = Instantiate(itemPrefab, slot.transform);
+            //            item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+            //            Item itemComponent = item.GetComponent<Item>();
+
+            //            //revisi 1 - buat benerin teleporter item gk bisa.
+
+            //            //if (itemComponent != null && data.quantity > 1)
+            //            //{
+            //            //    itemComponent.quantity = data.quantity;
+            //            //    itemComponent.UpdateQuantityDisplay();
+            //            //}
+
+            //            if (itemComponent != null)
+            //            {
+            //                itemComponent.quantity = data.quantity;
+            //                itemComponent.UpdateQuantityDisplay();
+            //            }
+            //            //--------------------------------------------------
+
+            //            slot.currentItem = item;
+            //            Debug.Log($"[SetInventoryItems] ✅ Restored Item={itemPrefab.name} ke Slot={data.slotIndex}, Qty={data.quantity}");
+            //        }
+            //        else
+            //        {
+            //            Debug.LogWarning($"[SetInventoryItems] SlotIndex {data.slotIndex} diluar range ({inventoryPanel.transform.childCount})");
+            //        }
+            //    }
+            //}
+
+            if (data.slotIndex < 0 || data.slotIndex >= inventoryPanel.transform.childCount)
             {
-                Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>();
-                if (slot != null)
-                {
-                    GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID);
-                    if (itemPrefab != null)
-                    {
-                        GameObject item = Instantiate(itemPrefab, slot.transform);
-                        item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-
-                        Item itemComponent = item.GetComponent<Item>();
-                        if (itemComponent != null && data.quantity > 1)
-                        {
-                            itemComponent.quantity = data.quantity;
-                            itemComponent.UpdateQuantityDisplay();
-                        }
-
-                        slot.currentItem = item;
-                    }
-                }
+                Debug.LogError($"[SetInventoryItems] ❌ SlotIndex {data.slotIndex} diluar range (0 - {inventoryPanel.transform.childCount - 1})");
+                continue;
             }
+
+            GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID);
+            if (itemPrefab == null)
+            {
+                Debug.LogError($"[SetInventoryItems] ❌ ItemID {data.itemID} tidak ditemukan di ItemDictionary!");
+                continue;
+            }
+
+            Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>();
+
+            if (slot == null)
+            {
+                Debug.LogError($"[SetInventoryItems] ❌ Slot object di index {data.slotIndex} tidak punya komponen Slot!");
+                continue;
+            }
+
+            GameObject item = Instantiate(itemPrefab, slot.transform);
+            item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+            Item itemComponent = item.GetComponent<Item>();
+            if (itemComponent != null)
+            {
+                itemComponent.quantity = data.quantity;
+                itemComponent.UpdateQuantityDisplay();
+            }
+
+            slot.currentItem = item;
+
+            Debug.Log($"[SetInventoryItems] ✅ Restored ItemID={data.itemID} Qty={data.quantity} ke Slot={data.slotIndex}");
+
+            //if (slot != null)
+            //{
+
+
+            //    if (itemPrefab == null)
+            //    {
+            //        Debug.LogError($"[SetInventoryItems] ❌ ItemID {data.itemID} tidak ditemukan di ItemDictionary!");
+            //        continue;
+            //    }
+
+            //    GameObject item = Instantiate(itemPrefab, slot.transform);
+            //    item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+            //    Item itemComponent = item.GetComponent<Item>();
+            //    if (itemComponent != null)
+            //    {
+            //        itemComponent.quantity = data.quantity;
+            //        itemComponent.UpdateQuantityDisplay();
+            //    }
+
+            //    slot.currentItem = item;
+            //    Debug.Log($"[SetInventoryItems] ✅ Restored Item={itemPrefab.name} ke Slot={data.slotIndex}, Qty={data.quantity}");
+            //}
+
         }
+
+        //-------
 
         LayoutRebuilder.ForceRebuildLayoutImmediate(inventoryPanel.GetComponent<RectTransform>());
         RebuildItemCounts();

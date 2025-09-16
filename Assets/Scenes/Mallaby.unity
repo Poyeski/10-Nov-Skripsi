@@ -2469,7 +2469,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 933742934}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.9999813
+  m_Size: 0.99998903
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -52247,6 +52247,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 768607020061841439, guid: abd4fade58ab1014587972d8fcd17f96, type: 3}
+      propertyPath: enableDebug
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1174186170269715302, guid: abd4fade58ab1014587972d8fcd17f96, type: 3}
       propertyPath: m_Name
       value: ShootGameObject
@@ -60777,6 +60781,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8111957282447133383, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
+      propertyPath: enableDebug
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8742029349657909176, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
       propertyPath: m_Name
       value: MobilMallaby
@@ -61209,7 +61217,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 46.12829, y: 0}
+  m_AnchoredPosition: {x: 46.128254, y: 0}
   m_SizeDelta: {x: -725.1787, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2131917999

@@ -128,7 +128,8 @@ public class SaveController : MonoBehaviour
 
         if (confiner != null && confiner.BoundingShape2D != null)
         {
-            SaveData saveData = new SaveData
+            //SaveData saveData = new SaveData
+            currentData = new SaveData
             {
                 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
                 mapBoundary = confiner.BoundingShape2D.name,
@@ -143,10 +144,17 @@ public class SaveController : MonoBehaviour
                 knownNPCNames = CharacterUIController.Instance.GetKnownNPCNames() // <-- ini ditambahkan
             };
 
+            Debug.Log($"[SaveGame] Inventory items saved: {InventoryController.Instance.GetInventoryItems().Count}");
+            foreach (var data in InventoryController.Instance.GetInventoryItems())
+            {
+                Debug.Log($"[SaveGame] Item ID={data.itemID}, Qty={data.quantity}, Slot={data.slotIndex}");
+            }
+            //File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true)); // Serialize the save data to JSON and write it to the file
+            File.WriteAllText(saveLocation, JsonUtility.ToJson(currentData, true));
+            if (enableDebug) Debug.Log("[SaveController] Game saved ke " + saveLocation);   
 
-            File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData, true)); // Serialize the save data to JSON and write it to the file
-            if (enableDebug) Debug.Log("[SaveController] Game saved ke " + saveLocation);
         }
+
     }
 
     // Get the state of all chests in the scene
@@ -174,16 +182,30 @@ public class SaveController : MonoBehaviour
         {
 
             string json = File.ReadAllText(saveLocation); // Read the JSON data from the file
-            SaveData saveData = JsonUtility.FromJson<SaveData>(json); // Deserialize the JSON data into a SaveData object
+            //SaveData saveData = JsonUtility.FromJson<SaveData>(json); // Deserialize the JSON data into a SaveData object
+            currentData = JsonUtility.FromJson<SaveData>(json) ?? new SaveData();
+            //Debug.Log($"[LoadGame] Loaded {saveData.inventorySaveData.Count} items...");
+
+            Debug.Log($"[LoadGame] Loaded {currentData.inventorySaveData.Count} items...");
+
+
+            //foreach (var data in saveData.inventorySaveData)
+            foreach (var data in currentData.inventorySaveData)
+            {
+                Debug.Log($"[LoadGame] Slot={data.slotIndex}, ItemID={data.itemID}, Qty={data.quantity}");
+            }
             GameObject player = GameObject.FindGameObjectWithTag("Player"); // Find the player GameObject
+
             if (player != null)
             {
                 // ❌ jangan selalu pakai posisi saveData
                 if (string.IsNullOrEmpty(nextSpawnPoint))
                 {
                     // kalau tidak teleport, pakai posisi terakhir dari save
-                    player.transform.position = saveData.playerPosition;
-                    if (enableDebug) Debug.Log("[SaveController] Player diposisikan ke saveData " + saveData.playerPosition);
+                    //player.transform.position = saveData.playerPosition;
+                    player.transform.position = currentData.playerPosition;
+                    //if (enableDebug) Debug.Log("[SaveController] Player diposisikan ke saveData " + saveData.playerPosition);
+                    if (enableDebug) Debug.Log("[SaveController] Player diposisikan ke saveData " + currentData.playerPosition);
                 }
                 else
                 {
@@ -194,10 +216,12 @@ public class SaveController : MonoBehaviour
          
             if (confiner != null)
             {
-                GameObject boundaryObject = GameObject.Find(saveData.mapBoundary);
+                //GameObject boundaryObject = GameObject.Find(saveData.mapBoundary);
+                GameObject boundaryObject = GameObject.Find(currentData.mapBoundary);
 
                 // Check if the boundary object exists
-                BoxCollider2D savedMapBoundary = GameObject.Find(saveData.mapBoundary)?.GetComponent<BoxCollider2D>(); // Find the saved map boundary by name and get its BoxCollider2D component
+                //BoxCollider2D savedMapBoundary = GameObject.Find(saveData.mapBoundary)?.GetComponent<BoxCollider2D>(); // Find the saved map boundary by name and get its BoxCollider2D component
+                BoxCollider2D savedMapBoundary = GameObject.Find(currentData.mapBoundary)?.GetComponent<BoxCollider2D>(); // Find the saved map boundary by name and get its BoxCollider2D component
                 MapController_Dynamic.Instance?.GenerateMap(savedMapBoundary); // Generate the map based on the current area
                
                 if (boundaryObject != null)
@@ -209,31 +233,43 @@ public class SaveController : MonoBehaviour
                     }
                     else
                     {
-                        Debug.LogWarning("Collider2D not found on boundary object: " + saveData.mapBoundary);
+                        //Debug.LogWarning("Collider2D not found on boundary object: " + saveData.mapBoundary);
+                        Debug.LogWarning("Collider2D not found on boundary object: " + currentData.mapBoundary);
                     }
                 }
                 else
                 {
-                    Debug.LogWarning("Boundary object not found: " + saveData.mapBoundary);
+                    //Debug.LogWarning("Boundary object not found: " + saveData.mapBoundary);
+                    Debug.LogWarning("Boundary object not found: " + currentData.mapBoundary);
                 }
             }
 
-            MapController_Manual.Instance?.HighlighArea(saveData.mapBoundary); // Highlight the area on the map based on the saved map boundary name
-            
+            //MapController_Manual.Instance?.HighlighArea(saveData.mapBoundary); // Highlight the area on the map based on the saved map boundary name
+            MapController_Manual.Instance?.HighlighArea(currentData.mapBoundary); // Highlight the area on the map based on the saved map boundary name
 
-            inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
+            //Debug.Log($"[LoadGame] Jumlah item di saveData = {saveData.inventorySaveData.Count}");
+            Debug.Log($"[LoadGame] Jumlah item di saveData = {currentData.inventorySaveData.Count}");
+
+            //inventoryController.SetInventoryItems(saveData.inventorySaveData); // Set the inventory items from the saved data
+            inventoryController.SetInventoryItems(currentData.inventorySaveData);
             //hotbarController.SetHotbarItems(saveData.hotbarSaveData); // Set the hotbar items from the saved data
 
             //Load chests state
-            LoadChestStates(saveData.chestSaveData); // Load the states of all chests from the saved data
+            //LoadChestStates(saveData.chestSaveData); // Load the states of all chests from the saved data
+            LoadChestStates(currentData.chestSaveData); // Load the states of all chests from the saved data
 
-            QuestController.Instance.LoadQuestProgress(saveData.questProgressData); // Load the quest progress from the saved data
-            QuestController.Instance.cancelledQuests = saveData.cancelledQuestData ?? new List<QuestProgress>();
-            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs; // Set the list of quest IDs that can be handed in
+            //QuestController.Instance.LoadQuestProgress(saveData.questProgressData); // Load the quest progress from the saved data
+            //QuestController.Instance.cancelledQuests = saveData.cancelledQuestData ?? new List<QuestProgress>();
+            //QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs; // Set the list of quest IDs that can be handed in
+
+            QuestController.Instance.LoadQuestProgress(currentData.questProgressData); // Load the quest progress from the saved data
+            QuestController.Instance.cancelledQuests = currentData.cancelledQuestData ?? new List<QuestProgress>();
+            QuestController.Instance.handinQuestIDs = currentData.handinQuestIDs; // Set the list of quest IDs that can be handed in
 
             //  add pengecekan null biar aman
             //StartCoroutine(RestoreCharacterList(saveData.knownNPCNames));
-            StartCoroutine(RestoreCharacterList(saveData.knownNPCNames ?? new List<string>()));
+            //StartCoroutine(RestoreCharacterList(saveData.knownNPCNames ?? new List<string>()));
+            StartCoroutine(RestoreCharacterList(currentData.knownNPCNames ?? new List<string>()));
 
         }
         else
