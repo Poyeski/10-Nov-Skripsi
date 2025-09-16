@@ -1,0 +1,133 @@
+﻿using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using System.IO;
+using System.Collections;
+
+public class MainMenuUI : MonoBehaviour
+{
+    [Header("Buttons")]
+    [SerializeField] private Button btnNewGame;
+    [SerializeField] private Button btnLoadGame;
+    [SerializeField] private Button btnSettings;
+    [SerializeField] private Button btnExit;
+
+    [Header("Scene Names")]
+    [SerializeField] private string coreSceneName = "Core";       // nama scene Core
+    [SerializeField] private string firstLevelScene;  // scene gameplay pertama
+
+    [Header("Spawn (Optional)")]
+    [SerializeField] private string firstSpawnId; // harus sama dg SpawnPoint.id di firstLevelScene (boleh kosong)
+
+    private string SavePath => Path.Combine(Application.persistentDataPath, "saveData.json");
+
+    private void Awake()
+    {
+        // Optional: matikan tombol Load jika belum ada save
+        if (btnLoadGame) btnLoadGame.interactable = File.Exists(SavePath);
+    }
+
+    // === NEW GAME ===
+    public void OnNewGame()
+    {
+        StartCoroutine(NewGameRoutine());
+    }
+
+    private IEnumerator NewGameRoutine()
+    {
+        // 1) hapus save lama (mulai fresh)
+        if (File.Exists(SavePath))
+        {
+            File.Delete(SavePath);
+            Debug.Log("[MainMenu] Old save deleted.");
+        }
+
+        // 2) pastikan Core sudah terload (ADDlTIVE), sekali saja
+        if (!IsSceneLoaded(coreSceneName))
+        {
+            var op = SceneManager.LoadSceneAsync(coreSceneName, LoadSceneMode.Additive);
+            yield return op;
+            yield return null; // beri 1 frame agar DDOL dari Core siap
+        }
+
+        // 3) siapkan spawn (opsional)
+        //TravelContext.TargetSpawnId = firstSpawnId;
+        //TravelContext.UseSpawnOverride = !string.IsNullOrEmpty(firstSpawnId);
+
+        // 4) pindah ke level pertama (SINGLE → mengganti Main Menu)
+        var load = SceneManager.LoadSceneAsync(firstLevelScene, LoadSceneMode.Single);
+        yield return load;
+    }
+
+    // === LOAD GAME ===
+    public void OnLoadGame()
+    {
+        StartCoroutine(LoadGameRoutine());
+    }
+
+    private IEnumerator LoadGameRoutine()
+    {
+        if (!File.Exists(SavePath))
+        {
+            Debug.LogWarning("[MainMenu] No save file found.");
+            yield break;
+        }
+
+        // 1) pastikan Core loaded (Additive)
+        if (!IsSceneLoaded(coreSceneName))
+        {
+            var op = SceneManager.LoadSceneAsync(coreSceneName, LoadSceneMode.Additive);
+            yield return op;
+            yield return null;
+        }
+
+        // 2) baca header save → tentukan scene tujuan
+        string json = File.ReadAllText(SavePath);
+        SaveHeader header = JsonUtility.FromJson<SaveHeader>(json);
+
+        // Tidak pakai spawn override saat load (biar posisi dari save dipakai)
+        //TravelContext.TargetSpawnId = null;
+        //TravelContext.UseSpawnOverride = false;
+
+        // 3) load scene tersimpan (prefer buildIndex)
+        bool loaded = false;
+        if (header.sceneBuildIndex >= 0 && header.sceneBuildIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            yield return SceneManager.LoadSceneAsync(header.sceneBuildIndex, LoadSceneMode.Single);
+            loaded = true;
+        }
+        else if (!string.IsNullOrEmpty(header.sceneName))
+        {
+            yield return SceneManager.LoadSceneAsync(header.sceneName, LoadSceneMode.Single);
+            loaded = true;
+        }
+
+        if (!loaded)
+        {
+            Debug.LogWarning("[MainMenu] Saved scene not found. Loading first level as fallback.");
+            yield return SceneManager.LoadSceneAsync(firstLevelScene, LoadSceneMode.Single);
+        }
+    }
+
+    public void OnExit()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
+
+    private bool IsSceneLoaded(string name)
+    {
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+            if (SceneManager.GetSceneAt(i).name == name) return true;
+        return false;
+    }
+
+    [System.Serializable]
+    private class SaveHeader
+    {
+        public string sceneName;
+        public int sceneBuildIndex = -1;
+    }
+}

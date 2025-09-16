@@ -6,6 +6,7 @@
 // - Tidak bisa menembak saat bergerak (opsional)
 
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -43,6 +44,10 @@ public class PlayerAimWeapon : MonoBehaviour
     [Header("Spread Settings")]
     [SerializeField] private float spreadAngle = 3f;
 
+    [Header("Camera Binding")]
+    [SerializeField] private bool autoBindCamera = true;
+
+
     private float nextFireTime = 0f;
     private GameObject currentWeaponVisual;
 
@@ -53,7 +58,21 @@ public class PlayerAimWeapon : MonoBehaviour
         public Vector3 shootPosition;
     }
 
-    private void Start()
+    //private void Start()
+    //{
+    //    currentHealth = maxHealth;
+    //    UpdateHealthBar();
+
+    //    if (firePoint == null)
+    //    {
+    //        GameObject firePointObj = new GameObject("FirePoint");
+    //        firePointObj.transform.SetParent(transform);
+    //        firePointObj.transform.localPosition = Vector3.right * 0.5f;
+    //        firePoint = firePointObj.transform;
+    //    }
+    //}
+
+    private void Awake()
     {
         currentHealth = maxHealth;
         UpdateHealthBar();
@@ -67,11 +86,15 @@ public class PlayerAimWeapon : MonoBehaviour
         }
     }
 
+
     private void Update()
     {
         if (mainCamera == null || aimTransform == null) return;
 
+        //------
         Vector3 mousePos = Mouse.current.position.ReadValue();
+        //------
+
         Vector3 worldMouse = mainCamera.ScreenToWorldPoint(new Vector3(mousePos.x, mousePos.y, aimDepth));
         Vector3 aimDirection = (worldMouse - aimTransform.position).normalized;
 
@@ -84,6 +107,66 @@ public class PlayerAimWeapon : MonoBehaviour
             gunSpriteRenderer.sortingOrder = (aimTransform.position.y > transform.position.y) ? -1 : 1;
         }
     }
+
+
+
+    //punya fauzan
+    private void OnEnable()
+    {
+        if (autoBindCamera)
+        {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoadedRebind;
+            StartCoroutine(DeferredBind());
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (autoBindCamera)
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoadedRebind;
+    }
+
+    private void OnSceneLoadedRebind(UnityEngine.SceneManagement.Scene s, UnityEngine.SceneManagement.LoadSceneMode m)
+    {
+        mainCamera = null;
+        TryBindCamera();
+        StartCoroutine(DeferredBind());
+    }
+
+    private System.Collections.IEnumerator DeferredBind()
+    {
+        yield return null; // tunggu 1 frame
+        yield return null; // tunggu kamera aktif
+        TryBindCamera();
+    }
+
+    //camera binding
+
+    private void TryBindCamera()
+    {
+        if (mainCamera != null && mainCamera.isActiveAndEnabled) return;
+
+        if (Camera.main != null && Camera.main.isActiveAndEnabled)
+        {
+            mainCamera = Camera.main;
+            return;
+        }
+
+#if UNITY_CINEMACHINE
+    var brain = FindObjectOfType<Unity.Cinemachine.CinemachineBrain>(true);
+    if (brain != null && brain.TryGetComponent(out Camera brainCam) && brainCam.isActiveAndEnabled)
+    {
+        mainCamera = brainCam;
+        return;
+    }
+#endif
+
+        var anyCam = FindObjectsOfType<Camera>(true).FirstOrDefault(c => c.isActiveAndEnabled);
+        if (anyCam != null) mainCamera = anyCam;
+    }
+
+
+    //--------------
 
     public void HandleShoot(InputAction.CallbackContext context)
     {
@@ -109,7 +192,9 @@ public class PlayerAimWeapon : MonoBehaviour
 
     private void ShootBullet()
     {
+        //------
         Vector3 mousePos = Mouse.current.position.ReadValue();
+        //------
         Vector3 worldMouse = mainCamera.ScreenToWorldPoint(new Vector3(mousePos.x, mousePos.y, aimDepth));
         Vector2 shootDirection = (worldMouse - firePoint.position).normalized;
 
