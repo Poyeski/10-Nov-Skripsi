@@ -12,38 +12,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
   m_Name: ShootMallabyCar
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
-  npcName: ShootMallabyCar
+  npcName: Budi
   npcPortrait: {fileID: -6158701302202823355, guid: d8103162fc9ac684197a353a15b17cee, type: 3}
   dialogueLines:
-  - Ayo bunuh Bosch
-  - Dia ada di dalam Mobil Mallaby
+  - Halo, Kau bisa panggil aku Budi. Pimpinan mu yang mengirimku
+  - Aku mendapatkan intel kalau Kolonel Bosch sekarang ada di dalam mobil Mallaby
+  - Kau tahu apa yang harus kau lakukan!
+  - Hei, tunggu!.....
+  - Tetap berhati-hati ok, jangan membuat kekacuan yang tidak diinginkan.
+  - Aku tahu kau ke sini untuk membalas dendam atas kematian Komandanmu
+  - Baiklah, semoga beruntung
+  - Apakah kau sudah siap?
   - semoga beruntung!
   - Baiklah, segera bersiap!
   - Aku menunggu kabar baik mu
   - Apa? Mallaby juga ikut tewas?
+  - Kok Bisa?!!!!
+  - Sial!.....
   - Kita harus pergi dari sini!
-  autoProgressLines: 01000000000000
-  endDialogueLines: 00000101010001
+  autoProgressLines: 010101010101010000000000010100
+  endDialogueLines: 000000000000000001010100000001
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: e6b9bba267bbd1a448fe4a166a12c2ae, type: 3}
   voicePitch: 1
   choices:
-  - dialogueIndex: 1
+  - dialogueIndex: 2
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - ....
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 8
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - Aku sudah menembak ke mobil Mallaby, dan membidik ke kursi Bosch
+    - Tapi setelah itu, mobilnya berjalan berusaha untuk melarikan diri
+    - Lalu, mobilnya meledak....
+    - Sepertinya mobil itu sudah disabotase oleh Rakyat Surabaya
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 7
     choices:
     - Akan saya lakukan!
     - Tunggu Sebentar!
-    nextDialogueIndexes: 0200000003000000
+    nextDialogueIndexes: 0800000009000000
     givesQuest: 0100
     questPerChoice:
     - {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
     - {fileID: 0}
     playerResponses: []
-    requiredQuestIDPerChoice:
-    - 
-    - 
-  questInProgressIndex: 4
-  questCompletedIndex: 5
+    requiredQuestIDPerChoice: []
+  questInProgressIndex: 10
+  questCompletedIndex: 11
   quest: {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
   displayMode: 0
   npcBiography: Laksanakan misimu untuk membunuh Kolonel Bosch di Mobil Brigjen Mallaby

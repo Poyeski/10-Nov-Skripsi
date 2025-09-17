@@ -38,19 +38,6 @@ public class QuestController : MonoBehaviour
 
     }
 
-
-    //public void AcceptQuest(Quest quest)
-    //{
-    //    if(IsQuestActive(quest.questID)) return; // If the quest is already active, do nothing
-
-    //    activateQuests.Add(new QuestProgress(quest)); // Add a new QuestProgress instance for the accepted quest
-
-    //    CheckInventoryForQuests();        
-    //    questUI.UpdateQuestUI(); // Update the quest UI to reflect the new quest
-
-
-    //}
-
     public void AcceptQuest(Quest quest)
     {
         if (IsQuestActive(quest.questID)) return;

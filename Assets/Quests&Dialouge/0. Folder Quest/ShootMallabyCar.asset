@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: ShootMallabyCar
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questID: ShootMallabyCarSafc8f6e7-b705-41f0-bcf9-e3bda83a8a65
+  questID: ShootMallabyCar
   questName: ShootMallabyCar
   description: Tembak Kolonel Bosch yang ada di mobil brigjen Mallaby
   questImage: {fileID: -3557589364904488678, guid: 9f513fd68b235a14b848cffed73c581d, type: 3}
@@ -30,3 +30,5 @@ MonoBehaviour:
     amount: 2
   prerequisiteQuests: []
   isSecret: 0
+  mutuallyExclusiveQuests: []
+  cancelType: 0

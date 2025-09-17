@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 937967188303102632, guid: 39bed10db9bcc03439502dd8ee98643d, type: 3}
       propertyPath: m_Name
-      value: ShootGameObject
+      value: Budi
       objectReference: {fileID: 0}
     - target: {fileID: 1721918955934011857, guid: 39bed10db9bcc03439502dd8ee98643d, type: 3}
       propertyPath: npcPortrait
