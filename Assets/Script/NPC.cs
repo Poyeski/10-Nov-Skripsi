@@ -294,7 +294,16 @@ public class NPC : MonoBehaviour, IInteractable
         dialogueUI.ShowDialogueUI(false);
         PauseController.SetPause(false);
 
-        DebugLog($"Dialogue ended with {npcName}");
+        // ✅ Trigger event quest untuk objective "TalkNPC"
+        Debug.Log($"[NPC] Player selesai bicara dengan {gameObject.name}, kirim event OnNPCTalked");
+        QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
+
+        // Kalau NPC ini juga ngasih quest baru (kayak sebelumnya)
+        if (dialogueData != null && dialogueData.quest != null)
+        {
+            // Aktifkan quest kalau belum ada
+            QuestController.Instance.AcceptQuest(dialogueData.quest);
+        }
     }
 
     void HandleQuestCompletion(Quest quest)

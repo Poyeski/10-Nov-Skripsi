@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Fauzn/F_Mallaby.unity
     guid: 61b2956b3d5ad59488d71113fba16a40
   - enabled: 1
+    path: Assets/Scenes/Fauzn/F_Tunnel.unity
+    guid: 4c46fa7267c682b478d7a3f3bbe40c88
+  - enabled: 1
     path: Assets/Scenes/Fauzn/F_Tunjungan.unity
     guid: 57cc7c5757478094b958fb3d3a43604f
   - enabled: 0
