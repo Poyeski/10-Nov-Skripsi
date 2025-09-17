@@ -14,6 +14,11 @@ public class SaveData
     public List<QuestProgress> questProgressData; // quest aktif
     public List<QuestProgress> cancelledQuestData; // ⬅ quest yang dibatalkan/bypassed
     public List<string> handinQuestIDs;
+
+    //tambahan dari fauzan
+    public string sceneName;
+    public int sceneBuildIndex;
+
     public List<string> knownNPCs = new(); // <--- Tambahan;
 
     // Tambahan untuk sistem karakter

@@ -140,6 +140,10 @@ public class SaveController : MonoBehaviour
                 cancelledQuestData = QuestController.Instance.cancelledQuests, // ⬅ tambahan ini
                 handinQuestIDs = QuestController.Instance.handinQuestIDs, // Get the list of quest IDs that can be handed in
 
+                //tambahan dari fauzan
+                sceneName = SceneManager.GetActiveScene().name,
+                sceneBuildIndex = SceneManager.GetActiveScene().buildIndex,
+
 
                 knownNPCNames = CharacterUIController.Instance.GetKnownNPCNames() // <-- ini ditambahkan
             };

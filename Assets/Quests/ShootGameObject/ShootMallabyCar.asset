@@ -38,6 +38,7 @@ MonoBehaviour:
     questPerChoice:
     - {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
     - {fileID: 0}
+    playerResponses: []
     requiredQuestIDPerChoice:
     - 
     - 
@@ -45,4 +46,4 @@ MonoBehaviour:
   questCompletedIndex: 5
   quest: {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
   displayMode: 0
-  npcBiography: 
+  npcBiography: Laksanakan misimu untuk membunuh Kolonel Bosch di Mobil Brigjen Mallaby
