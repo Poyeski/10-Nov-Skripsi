@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
   m_Name: TKRDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
+  requiredQuest: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  requireQuestCompleted: 1
   npcName: TKR
   npcPortrait: {fileID: -7527145504033472756, guid: 3da30315a5f15eb419d16ac6f0b2cbb0, type: 3}
   dialogueLines:
@@ -37,6 +43,7 @@ MonoBehaviour:
     questPerChoice:
     - {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
     - {fileID: 0}
+    playerResponses: []
     requiredQuestIDPerChoice: []
   questInProgressIndex: 4
   questCompletedIndex: 5

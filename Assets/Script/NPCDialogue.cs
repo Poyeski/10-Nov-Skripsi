@@ -17,6 +17,10 @@ public class NPCDialogue : ScriptableObject
     public QuestFlag setFlagOnStart;   // Flag yang diubah ketika dialog mulai
     public bool setFlagValue = true;
 
+    [Header("Quest Requirement")]
+    public Quest requiredQuest;            // Quest yang harus ada
+    public bool requireQuestCompleted = true; // True = harus completed, False = cukup active
+
 
     public string npcName; // Name of the NPC
     public Sprite npcPortrait; // Portrait of the NPC

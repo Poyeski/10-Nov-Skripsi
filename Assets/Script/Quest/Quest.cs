@@ -14,6 +14,10 @@ public enum CancelType
 [CreateAssetMenu(fileName = "New Quest", menuName = "Quest")]
 public class Quest : ScriptableObject
 {
+    [Header("Quest Flags")]
+    public QuestFlag setFlagOnComplete; // optional
+    public bool setFlagValue = true;
+
     public string questID;
     public string questName;
     public string description;

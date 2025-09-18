@@ -16,6 +16,8 @@ MonoBehaviour:
   requiredFlagValue: 1
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
+  requiredQuest: {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
+  requireQuestCompleted: 1
   npcName: ExclusiveNPC
   npcPortrait: {fileID: -6158701302202823355, guid: aaa493fb7d4c60943b35f1a65e8005b9, type: 3}
   dialogueLines:

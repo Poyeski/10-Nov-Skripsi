@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class QuestFlagManager : MonoBehaviour
 {
+    public bool IsQuestCompleted(string questID) => GetFlag($"quest_{questID}_completed");
+    public void MarkQuestCompleted(string questID) => SetFlag($"quest_{questID}_completed", true);
+
     public static QuestFlagManager Instance { get; private set; }
 
     private Dictionary<string, bool> flags = new();

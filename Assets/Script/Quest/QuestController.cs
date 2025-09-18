@@ -163,6 +163,38 @@ public class QuestController : MonoBehaviour
 
         return true;
     }
+    //public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
+    //{
+    //    QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
+    //    if (toRemove != null)
+    //    {
+    //        activateQuests.Remove(toRemove);
+    //        handinQuestIDs.Add(quest.questID);
+    //    }
+
+    //    if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
+    //    {
+    //        foreach (var exclQuest in quest.mutuallyExclusiveQuests)
+    //        {
+    //            // ⛔ Jangan bypass quest yang dipilih
+    //            if (questCabangDipilih != null && exclQuest.questID == questCabangDipilih.questID)
+    //                continue;
+
+    //            QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
+    //            if (exclToRemove != null)
+    //            {
+    //                if (exclToRemove.quest.cancelType == CancelType.None)
+    //                    exclToRemove.quest.cancelType = CancelType.Bypassed;
+
+    //                activateQuests.Remove(exclToRemove);
+    //                cancelledQuests.Add(exclToRemove);
+    //            }
+    //        }
+    //    }
+
+    //    questUI.UpdateQuestUI();
+    //}
+
     public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
     {
         QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
@@ -170,13 +202,15 @@ public class QuestController : MonoBehaviour
         {
             activateQuests.Remove(toRemove);
             handinQuestIDs.Add(quest.questID);
+
+            // 🔹 NEW: Set flag otomatis saat quest selesai
+            QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
         }
 
         if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
         {
             foreach (var exclQuest in quest.mutuallyExclusiveQuests)
             {
-                // ⛔ Jangan bypass quest yang dipilih
                 if (questCabangDipilih != null && exclQuest.questID == questCabangDipilih.questID)
                     continue;
 
@@ -188,6 +222,9 @@ public class QuestController : MonoBehaviour
 
                     activateQuests.Remove(exclToRemove);
                     cancelledQuests.Add(exclToRemove);
+
+                    // 🔹 NEW: Set flag untuk quest yang dibypass
+                    QuestFlagManager.Instance.SetFlag($"quest_{exclQuest.questID}_bypassed", true);
                 }
             }
         }
