@@ -291,6 +291,32 @@ public class NPC : MonoBehaviour, IInteractable
     }
 
 
+    //public void EndDialogue()
+    //{
+    //    if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
+    //        HandleQuestCompletion(dialogueData.quest);
+
+    //    QuestEvents.OnNPCTalked?.Invoke(npcName);
+
+    //    if (currentLineCoroutine != null) StopCoroutine(currentLineCoroutine);
+
+    //    isDialogueActive = false;
+    //    dialogueUI.SetDialogueText("");
+    //    dialogueUI.ShowDialogueUI(false);
+    //    PauseController.SetPause(false);
+
+    //    // ✅ Trigger event quest untuk objective "TalkNPC"
+    //    Debug.Log($"[NPC] Player selesai bicara dengan {gameObject.name}, kirim event OnNPCTalked");
+    //    QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
+
+    //    // Kalau NPC ini juga ngasih quest baru (kayak sebelumnya)
+    //    if (dialogueData != null && dialogueData.quest != null)
+    //    {
+    //        // Aktifkan quest kalau belum ada
+    //        QuestController.Instance.AcceptQuest(dialogueData.quest);
+    //    }
+    //}
+
     public void EndDialogue()
     {
         if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
@@ -305,17 +331,24 @@ public class NPC : MonoBehaviour, IInteractable
         dialogueUI.ShowDialogueUI(false);
         PauseController.SetPause(false);
 
-        // ✅ Trigger event quest untuk objective "TalkNPC"
         Debug.Log($"[NPC] Player selesai bicara dengan {gameObject.name}, kirim event OnNPCTalked");
         QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
 
-        // Kalau NPC ini juga ngasih quest baru (kayak sebelumnya)
+        // ❌ Jangan langsung accept quest lagi
         if (dialogueData != null && dialogueData.quest != null)
         {
-            // Aktifkan quest kalau belum ada
-            QuestController.Instance.AcceptQuest(dialogueData.quest);
+            string questID = dialogueData.quest.questID;
+
+            // ✅ Cek dulu: hanya accept kalau quest belum pernah aktif sama sekali
+            if (!QuestController.Instance.IsQuestActive(questID) &&
+                !QuestController.Instance.IsQuestCompleted(questID) &&
+                !QuestController.Instance.IsQuestHandedIn(questID))
+            {
+                QuestController.Instance.AcceptQuest(dialogueData.quest);
+            }
         }
     }
+
 
     void HandleQuestCompletion(Quest quest)
     {

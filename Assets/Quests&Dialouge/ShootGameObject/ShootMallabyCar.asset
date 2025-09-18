@@ -45,7 +45,7 @@ MonoBehaviour:
     playerResponses:
     - ....
     requiredQuestIDPerChoice: []
-  - dialogueIndex: 8
+  - dialogueIndex: 12
     choices: []
     nextDialogueIndexes: 
     givesQuest: 
