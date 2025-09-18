@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
   m_Name: ShootMallabyCar
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
   npcName: Budi
   npcPortrait: {fileID: -6158701302202823355, guid: d8103162fc9ac684197a353a15b17cee, type: 3}
   dialogueLines:

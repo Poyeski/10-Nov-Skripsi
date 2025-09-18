@@ -32,13 +32,7 @@ public class DialogueController : MonoBehaviour
        
     }
 
-    // Lama
-    //public void SetNPCInfo(string npcName, Sprite portrait)
-    //{
-    //    nameText.text = npcName;
-    //    portraitImage.sprite = portrait;
-    //}
-
+    
     // Baru
     public void SetCharacterInfo(string charName, Sprite portrait)
     {
@@ -58,17 +52,6 @@ public class DialogueController : MonoBehaviour
             Destroy(child.gameObject); // Destroy each choice button
         }
     }
-
-    //lama
-    //public GameObject CreateChoiceButton(string choiceText, UnityEngine.Events.UnityAction onClick)
-    //{
-    //    GameObject choiceButton = Instantiate(choiceButtonPrefab, choicesContainer); // Instantiate a new choice button from the prefab
-    //    choiceButton.GetComponentInChildren<TMP_Text>().text = choiceText; // Set the text of the choice button
-    //    choiceButton.GetComponent<Button>().onClick.AddListener(onClick); // Add the click listener to the button
-    //    return choiceButton; // Return the created choice button
-    //}
-
-    //baru
     public GameObject CreateChoiceButton(string choiceText, UnityEngine.Events.UnityAction onClick, string playerResponse = null)
     {
         GameObject choiceButton = Instantiate(choiceButtonPrefab, choicesContainer);

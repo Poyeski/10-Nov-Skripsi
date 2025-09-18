@@ -5,8 +5,19 @@ using System.Collections.Generic;
 
 // This script defines a ScriptableObject for NPC dialogue in a Unity game.
 [CreateAssetMenu(fileName = "NewNPCDialogue", menuName = "NPC Dialogue")]
+
+
 public class NPCDialogue : ScriptableObject 
 {
+    [Header("Dialogue Conditions")]
+    public QuestFlag requiredFlag;     // Flag yang harus ada
+    public bool requiredFlagValue = true;
+
+    [Header("Dialogue Effects")]
+    public QuestFlag setFlagOnStart;   // Flag yang diubah ketika dialog mulai
+    public bool setFlagValue = true;
+
+
     public string npcName; // Name of the NPC
     public Sprite npcPortrait; // Portrait of the NPC
     public string[] dialogueLines; // Array of dialogue lines
@@ -31,6 +42,8 @@ public class NPCDialogue : ScriptableObject
 
     [TextArea(3, 10)]
     public string npcBiography; // Biografi NPC untuk halaman deskripsi karakter
+
+
 }
 
 public enum CharacterUIDisplayMode

@@ -42,17 +42,37 @@ public class NPC : MonoBehaviour, IInteractable
 
     public bool CanInteract() => !isDialogueActive;
 
+
+
     public void Interact()
     {
-        if (dialogueData != null && dialogueData.displayMode == CharacterUIDisplayMode.OnInteract)
-            CharacterUIController.Instance?.ShowNPC(dialogueData.npcName, dialogueData.npcPortrait, dialogueData);
-
         if (dialogueData == null || (PauseController.IsGamePaused && !isDialogueActive))
             return;
+
+        // ✅ 1. Cek prerequisite flag duluan
+        if (dialogueData.requiredFlag != null)
+        {
+            bool currentValue = QuestFlagManager.Instance.GetFlag(dialogueData.requiredFlag.flagID);
+            if (currentValue != dialogueData.requiredFlagValue)
+            {
+                Debug.Log($"[NPC] {npcName} tidak bisa bicara, flag {dialogueData.requiredFlag.flagID} belum sesuai");
+                return; // langsung stop
+            }
+        }
+
+        // ✅ 2. Kalau lolos → lanjut proses
+        if (dialogueData.displayMode == CharacterUIDisplayMode.OnInteract)
+            CharacterUIController.Instance?.ShowNPC(dialogueData.npcName, dialogueData.npcPortrait, dialogueData);
 
         if (!isDialogueActive)
         {
             StartDialogue();
+
+            // ✅ Set flag saat mulai dialog (jika ada)
+            if (dialogueData.setFlagOnStart != null)
+            {
+                QuestFlagManager.Instance.SetFlag(dialogueData.setFlagOnStart.flagID, dialogueData.setFlagValue);
+            }
         }
         else
         {
@@ -79,6 +99,7 @@ public class NPC : MonoBehaviour, IInteractable
             }
         }
     }
+
 
     private void OnBecameVisible()
     {
@@ -264,58 +285,44 @@ public class NPC : MonoBehaviour, IInteractable
         dialogueUI.ClearChoices();
         DisplayCurrentLine();
     }
-
     IEnumerator PlayerResponseRoutine(string response)
     {
         waitingForPlayerInput = true;
 
-        yield return StartCoroutine(dialogueUI.TypeLineForCharacter(
-            "Bayu",
-            DialogueController.Instance.playerPortrait,
-            response,
-            DialogueController.Instance.playerVoiceClip,
-            1f,
-            dialogueData.typingSpeed
-        ));
+        string fullText = response;
+        dialogueUI.SetCharacterInfo("Bayu", DialogueController.Instance.playerPortrait);
+        dialogueUI.SetDialogueText("");
+
+        isTyping = true;
+        foreach (char c in fullText)
+        {
+            dialogueUI.SetDialogueText(dialogueUI.dialogueText.text + c);
+            if (DialogueController.Instance.playerVoiceClip != null)
+                SoundEffectManager.PlayVoice(DialogueController.Instance.playerVoiceClip, 1f);
+
+            // ✅ Revisi: kalau E ditekan di tengah typing → langsung tampilkan full text
+            if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                dialogueUI.SetDialogueText(fullText);
+                yield return null; // ✅ cegah E yang sama langsung skip ke next response
+                break;
+            }
+
+            yield return new WaitForSeconds(dialogueData.typingSpeed);
+        }
 
         isTyping = false;
 
-        // tunggu E dari player
+        // ✅ setelah teks selesai muncul, tunggu E baru untuk lanjut
         while (!Keyboard.current.eKey.wasPressedThisFrame)
             yield return null;
 
         waitingForPlayerInput = false;
 
         DebugLog($"Player response finished");
-        // ❌ jangan panggil DisplayCurrentLine() di sini
     }
 
 
-    //public void EndDialogue()
-    //{
-    //    if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
-    //        HandleQuestCompletion(dialogueData.quest);
-
-    //    QuestEvents.OnNPCTalked?.Invoke(npcName);
-
-    //    if (currentLineCoroutine != null) StopCoroutine(currentLineCoroutine);
-
-    //    isDialogueActive = false;
-    //    dialogueUI.SetDialogueText("");
-    //    dialogueUI.ShowDialogueUI(false);
-    //    PauseController.SetPause(false);
-
-    //    // ✅ Trigger event quest untuk objective "TalkNPC"
-    //    Debug.Log($"[NPC] Player selesai bicara dengan {gameObject.name}, kirim event OnNPCTalked");
-    //    QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
-
-    //    // Kalau NPC ini juga ngasih quest baru (kayak sebelumnya)
-    //    if (dialogueData != null && dialogueData.quest != null)
-    //    {
-    //        // Aktifkan quest kalau belum ada
-    //        QuestController.Instance.AcceptQuest(dialogueData.quest);
-    //    }
-    //}
 
     public void EndDialogue()
     {

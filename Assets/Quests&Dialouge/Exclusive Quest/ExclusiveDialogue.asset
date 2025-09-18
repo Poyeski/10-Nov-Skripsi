@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
   m_Name: ExclusiveDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
   npcName: ExclusiveNPC
   npcPortrait: {fileID: -6158701302202823355, guid: aaa493fb7d4c60943b35f1a65e8005b9, type: 3}
   dialogueLines:
@@ -19,7 +23,7 @@ MonoBehaviour:
   - ....Temui Intel atau TKR!
   - Ok.. Bergegaslah!
   - hmm, baiklah. Kutunggu
-  - Segera temua intel atau TKR!
+  - Segera temuai intel atau TKR!
   - Terima kasih!
   autoProgressLines: 
   endDialogueLines: 000001010101
@@ -37,6 +41,7 @@ MonoBehaviour:
     questPerChoice:
     - {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
     - {fileID: 0}
+    playerResponses: []
     requiredQuestIDPerChoice: []
   questInProgressIndex: 4
   questCompletedIndex: 5

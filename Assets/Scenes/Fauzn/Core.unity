@@ -23907,6 +23907,7 @@ GameObject:
   - component: {fileID: 1589791183}
   - component: {fileID: 1589791184}
   - component: {fileID: 1589791185}
+  - component: {fileID: 1589791186}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -24023,6 +24024,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   confiner2D: {fileID: 925890295}
+--- !u!114 &1589791186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1589791178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18b111d4dcb885e4b9f9445a500e38e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestFlagManager
 --- !u!1 &1615876400
 GameObject:
   m_ObjectHideFlags: 0
