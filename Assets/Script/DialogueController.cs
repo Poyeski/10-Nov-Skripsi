@@ -1,11 +1,19 @@
-﻿using System.Collections;
+﻿
+// Tambah di atas class:
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class DialogueController : MonoBehaviour
 {
+
+    // Tambah di dalam DialogueController class:
+    public static event Action<NPCDialogue> OnDialogueEnded;
+
     public static DialogueController Instance { get; private set; } // Singleton instance for easy access
     
     public GameObject dialoguePanel;// Reference to the UI panel that displays dialogue
@@ -77,6 +85,12 @@ public class DialogueController : MonoBehaviour
             yield return new WaitForSeconds(typingSpeed);
         }
     }
+
+    public static void TriggerDialogueEnded(NPCDialogue dialogue)
+    {
+        OnDialogueEnded?.Invoke(dialogue);
+    }
+
 
 
 }

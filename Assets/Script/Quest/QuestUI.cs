@@ -9,6 +9,8 @@ public class QuestUI : MonoBehaviour
     public GameObject questEntryPrefab;
     public GameObject objectiveTextPrefab;
 
+    public bool debugFilter = true; // 🔹 Toggle global untuk debug log hideOnComplete
+
     void Start()
     {
         UpdateQuestUI();
@@ -21,11 +23,33 @@ public class QuestUI : MonoBehaviour
             Destroy(child.gameObject);
         }
 
+       
+
         // 🟢 Quest Aktif
         foreach (var quest in QuestController.Instance.activateQuests)
         {
-            CreateQuestEntry(quest, Color.white, "", showProgress: true);
+            //// 🔹 REVISI: jangan tampilkan quest yang sudah selesai
+            //if (quest.IsCompleted) continue; // ✅ Tambahan
+
+            //CreateQuestEntry(quest, Color.white, "", showProgress: true);
+            // 🔹 REVISI: cek hideOnComplete
+            if (quest.IsCompleted && quest.quest.hideOnComplete)
+            {
+                if (debugFilter)
+                    Debug.Log($"[QuestUI] Quest '{quest.quest.questName}' disembunyikan karena hideOnComplete = true");
+                continue; // quest selesai dan harus disembunyikan
+            }
+
+            // Quest selesai yang tetap tampil bisa diberi warna opsional (misal hijau atau abu)
+            Color questColor = Color.white;
+            if (quest.IsCompleted && !quest.quest.hideOnComplete)
+            {
+                questColor = Color.gray; // warna opsional untuk quest selesai tetap tampil
+            }
+
+            CreateQuestEntry(quest, questColor, "", showProgress: true);
         }
+
 
         // 🔴 Quest Cancelled/Bypassed (versi lama tetap ada)
         foreach (var quest in QuestController.Instance.cancelledQuests)

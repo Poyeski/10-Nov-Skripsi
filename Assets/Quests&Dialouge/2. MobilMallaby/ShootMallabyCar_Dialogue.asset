@@ -10,12 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
-  m_Name: ShootMallabyCar
+  m_Name: ShootMallabyCar_Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
   requiredFlag: {fileID: 0}
   requiredFlagValue: 1
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
+  requiredQuest: {fileID: 0}
+  requireQuestCompleted: 0
   npcName: Budi
   npcPortrait: {fileID: -6158701302202823355, guid: d8103162fc9ac684197a353a15b17cee, type: 3}
   dialogueLines:
@@ -67,12 +70,13 @@ MonoBehaviour:
     nextDialogueIndexes: 0800000009000000
     givesQuest: 0100
     questPerChoice:
-    - {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
+    - {fileID: 11400000, guid: e5c508f339ccd8d4186180f09d2bf85d, type: 2}
     - {fileID: 0}
     playerResponses: []
     requiredQuestIDPerChoice: []
   questInProgressIndex: 10
   questCompletedIndex: 11
-  quest: {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
+  quest: {fileID: 11400000, guid: e5c508f339ccd8d4186180f09d2bf85d, type: 2}
   displayMode: 0
-  npcBiography: Laksanakan misimu untuk membunuh Kolonel Bosch di Mobil Brigjen Mallaby
+  npcBiography: Budi adalah salah satu utusan intel yang ada di Surabaya. Dia di
+    sini akan membantumu untuk melaksanakan misi pertamu

@@ -33,6 +33,10 @@ public class Quest : ScriptableObject
     public List<Quest> mutuallyExclusiveQuests;
     public CancelType cancelType = CancelType.None; // default None
 
+    // 🔹 NEW: Toggle untuk hide quest secara otomatis setelah selesai
+    [Header("UI Settings")]
+    public bool hideOnComplete = false; // default false
+
     private void OnValidate()
     {
         if (string.IsNullOrEmpty(questID))
@@ -80,6 +84,9 @@ public class QuestProgress
     public Quest quest; //Reference to the quest
     public List<QuestObjective> objectives; //List of objectives for the quest
 
+    // ✅ TAMBAHAN: properti untuk cek apakah quest sudah selesai
+    public bool IsCompleted => objectives.TrueForAll(o => o.isCompleted);
+
     public QuestProgress(Quest quest)
     {
         this.quest = quest;
@@ -106,9 +113,7 @@ public class QuestProgress
         }
     }
 
-
-
-    public bool IsCompleted => objectives.TrueForAll(o => o.isCompleted); //Check if all objectives are completed
+    //public bool IsCompleted => objectives.TrueForAll(o => o.isCompleted); //Check if all objectives are completed
 
     public string QuestID => quest.questID; //Get the quest ID
 }

@@ -59390,6 +59390,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1223836465}
   - component: {fileID: 1223836464}
+  - component: {fileID: 1223836466}
   m_Layer: 0
   m_Name: LevelController
   m_TagString: Untagged
@@ -59425,6 +59426,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1223836466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223836463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec15d48a5b7be624683af262a9531c6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestAutoStarter
+  questsToStart:
+  - {fileID: 11400000, guid: 24417b27843e4604e977bd7fa1fb71f8, type: 2}
 --- !u!1 &1243940890
 GameObject:
   m_ObjectHideFlags: 0
@@ -59469,12 +59484,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 768607020061841439, guid: abd4fade58ab1014587972d8fcd17f96, type: 3}
+      propertyPath: npcName
+      value: Budi
+      objectReference: {fileID: 0}
+    - target: {fileID: 768607020061841439, guid: abd4fade58ab1014587972d8fcd17f96, type: 3}
       propertyPath: enableDebug
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1174186170269715302, guid: abd4fade58ab1014587972d8fcd17f96, type: 3}
       propertyPath: m_Name
-      value: ShootGameObject
+      value: Budi
       objectReference: {fileID: 0}
     - target: {fileID: 3758475371046840389, guid: abd4fade58ab1014587972d8fcd17f96, type: 3}
       propertyPath: m_Enabled
@@ -60412,6 +60431,7 @@ MonoBehaviour:
   npcName: Default Name
   npcPortrait: {fileID: 0}
   dialogueData: {fileID: 11400000, guid: 6b23f9b5eecb29d40af86dbf228b93f5, type: 2}
+  defaultDialogue: {fileID: 0}
   enableDebug: 1
 --- !u!61 &1404957884
 BoxCollider2D:
@@ -62398,6 +62418,7 @@ MonoBehaviour:
   npcName: Default Name
   npcPortrait: {fileID: 0}
   dialogueData: {fileID: 11400000, guid: 238edaa68cfad9244998a9536a2bec39, type: 2}
+  defaultDialogue: {fileID: 0}
   enableDebug: 1
 --- !u!61 &1657944179
 BoxCollider2D:
@@ -63961,6 +63982,8 @@ PlayableDirector:
   - key: {fileID: 4112487280682115825, guid: 378a64b2d0072f84faf04929e80af106, type: 2}
     value: {fileID: 0}
   - key: {fileID: -6983198596854519911, guid: 378a64b2d0072f84faf04929e80af106, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: -7270978038154212183, guid: 378a64b2d0072f84faf04929e80af106, type: 2}
     value: {fileID: 0}
   m_ExposedReferences:
     m_References: []

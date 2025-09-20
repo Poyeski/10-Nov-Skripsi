@@ -12,9 +12,6 @@ public class QuestController : MonoBehaviour
 
     public List<QuestProgress> cancelledQuests = new(); // 🔹 List quest yang dibatalkan
 
-
-
-
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -33,8 +30,6 @@ public class QuestController : MonoBehaviour
         QuestEvents.OnObjectShotObject += HandleObjectShotObject;
 
         QuestEvents.OnNPCTalked += HandleNPCTalked;
-
-
 
     }
 
@@ -60,17 +55,12 @@ public class QuestController : MonoBehaviour
 
                 else if (obj.type == ObjectiveType.ProtectVIPAndDefeatBoss)
                     obj.requiredAmount = CountObjectsInCurrentArea("Boss");
-
-
             }
         }
-
         activateQuests.Add(progress);
 
         CheckInventoryForQuests();
         questUI.UpdateQuestUI();
-
-
     }
 
 
@@ -105,8 +95,6 @@ public class QuestController : MonoBehaviour
         Debug.Log(activateQuests.Count);
         QuestProgress quest = activateQuests.Find(q => q.QuestID == questID); // Find the quest with the given ID
         return quest != null && quest.objectives.TrueForAll(o => o.isCompleted); // Check if all objectives of the quest are completed
-        
-
     }
 
     public void HandInQuest(string questID)
@@ -119,14 +107,11 @@ public class QuestController : MonoBehaviour
             CompleteQuest(quest.quest);
             Debug.Log($"Quest {quest.quest.name} completed!");
         }
-
     }
-
     public bool IsQuestHandedIn(string questID)
     {
         return handinQuestIDs.Contains(questID); // Check if the quest ID is in the hand-in list
     }
-
     public bool RemoveRequiredItemsFromInventory(string questID)
     {
         QuestProgress quest = activateQuests.Find(q => q.QuestID == questID); // Find the quest with the given ID
@@ -163,47 +148,16 @@ public class QuestController : MonoBehaviour
 
         return true;
     }
-    //public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
-    //{
-    //    QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
-    //    if (toRemove != null)
-    //    {
-    //        activateQuests.Remove(toRemove);
-    //        handinQuestIDs.Add(quest.questID);
-    //    }
-
-    //    if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
-    //    {
-    //        foreach (var exclQuest in quest.mutuallyExclusiveQuests)
-    //        {
-    //            // ⛔ Jangan bypass quest yang dipilih
-    //            if (questCabangDipilih != null && exclQuest.questID == questCabangDipilih.questID)
-    //                continue;
-
-    //            QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
-    //            if (exclToRemove != null)
-    //            {
-    //                if (exclToRemove.quest.cancelType == CancelType.None)
-    //                    exclToRemove.quest.cancelType = CancelType.Bypassed;
-
-    //                activateQuests.Remove(exclToRemove);
-    //                cancelledQuests.Add(exclToRemove);
-    //            }
-    //        }
-    //    }
-
-    //    questUI.UpdateQuestUI();
-    //}
-
+   
     public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
     {
+        // 🔹 REVISI: remove quest hanya jika sudah selesai
         QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
-        if (toRemove != null)
+        if (toRemove != null && toRemove.IsCompleted) // ✅ Ditambah pengecekan IsCompleted
         {
             activateQuests.Remove(toRemove);
             handinQuestIDs.Add(quest.questID);
 
-            // 🔹 NEW: Set flag otomatis saat quest selesai
             QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
         }
 
@@ -228,11 +182,8 @@ public class QuestController : MonoBehaviour
                 }
             }
         }
-
         questUI.UpdateQuestUI();
     }
-
-
 
     public void LoadQuestProgress(List<QuestProgress> savedQuests)
     {
@@ -278,6 +229,31 @@ public class QuestController : MonoBehaviour
         return count;
     }
 
+
+    private void OnEnable()
+    {
+        DialogueController.OnDialogueEnded += HandleDialogueEnded;
+    }
+
+    private void OnDisable()
+    {
+        DialogueController.OnDialogueEnded -= HandleDialogueEnded;
+    }
+
+    // ✅ NEW FUNCTION
+    private void HandleDialogueEnded(NPCDialogue dialogue)
+    {
+        if (dialogue == null || dialogue.quest == null) return;
+
+        string questID = dialogue.quest.questID;
+
+        // cek apakah quest sudah pernah aktif
+        if (!IsQuestActive(questID) && !IsQuestCompleted(questID) && !IsQuestHandedIn(questID))
+        {
+            AcceptQuest(dialogue.quest);
+            Debug.Log($"[QuestController] Quest {dialogue.quest.questName} auto-accepted setelah dialogue end");
+        }
+    }
 
 
     //--------------------//
@@ -396,11 +372,6 @@ public class QuestController : MonoBehaviour
         }
 
         questUI.UpdateQuestUI();
-        //if (quest.IsQuestCompleted(quest.quest.questID))
-        //{
-        //    Debug.Log($"Quest {quest.quest.questName} selesai! Memulai cutscene...");
-        //    CutsceneController.Instance.StartCutscene("MallabyCutscene");
-        //}
 
     }
 
@@ -409,6 +380,8 @@ public class QuestController : MonoBehaviour
         Debug.Log($"[HandleNPCTalked] Player berbicara dengan NPC ID: {npcID}");
 
         List<(Quest questAwal, Quest questCabang)> questToProcess = new();
+
+        List<Quest> questsToComplete = new();
 
         foreach (var quest in activateQuests.ToList())
         {
@@ -423,6 +396,13 @@ public class QuestController : MonoBehaviour
                     questJustCompleted = true;
                     Debug.Log($"[HandleNPCTalked] Objective '{obj.description}' ({npcID}) completed untuk quest '{quest.quest.questName}'");
                 }
+            }
+
+            // Setelah objective TalkNPC selesai
+            if (questJustCompleted)
+            {
+                // 🔹 TAMBAHAN: panggil CompleteQuest agar quest hilang dari UI
+                CompleteQuest(quest.quest); // ✅ Ditambah
             }
 
             // Kalau quest ini punya cabang
@@ -457,6 +437,14 @@ public class QuestController : MonoBehaviour
             }
         }
 
+        // Setelah loop
+        foreach (var q in questsToComplete)
+        {
+            CompleteQuest(q); // ✅ tidak error lagi
+        }
+
+
+
         // Eksekusi langsung: quest awal hilang, quest cabang masuk
         foreach (var (questAwal, questCabang) in questToProcess)
         {
@@ -469,6 +457,8 @@ public class QuestController : MonoBehaviour
             QuestDescriptionUI.Instance?.SetQuestDetail(questCabang);
             QuestDescriptionUI.Instance?.ShowImage();
         }
+
+
 
         questUI.UpdateQuestUI();
     }

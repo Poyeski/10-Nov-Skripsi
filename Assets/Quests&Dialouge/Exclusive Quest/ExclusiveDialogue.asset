@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
   m_Name: ExclusiveDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
   requiredFlag: {fileID: 0}
   requiredFlagValue: 1
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
-  requiredQuest: {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
+  requiredQuest: {fileID: 11400000, guid: e5c508f339ccd8d4186180f09d2bf85d, type: 2}
   requireQuestCompleted: 1
   npcName: ExclusiveNPC
   npcPortrait: {fileID: -6158701302202823355, guid: aaa493fb7d4c60943b35f1a65e8005b9, type: 3}
@@ -49,4 +50,5 @@ MonoBehaviour:
   questCompletedIndex: 5
   quest: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
   displayMode: 0
-  npcBiography: 
+  npcBiography: Orang ini membantumu dengan memberikan pilihan mau ke Intel atau
+    pimpinan TKR

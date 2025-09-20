@@ -8,7 +8,13 @@ using System.Collections.Generic;
 
 
 public class NPCDialogue : ScriptableObject 
+
+
 {
+    [Header("Dialogue Type")]
+    public bool isDefaultDialogue = false;
+
+
     [Header("Dialogue Conditions")]
     public QuestFlag requiredFlag;     // Flag yang harus ada
     public bool requiredFlagValue = true;
@@ -49,6 +55,9 @@ public class NPCDialogue : ScriptableObject
 
 
 }
+
+
+
 
 public enum CharacterUIDisplayMode
 {

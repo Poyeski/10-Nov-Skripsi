@@ -10,25 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
-  m_Name: ShootMallabyCar
+  m_Name: TemuiBudi
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questID: ShootMallabyCar
-  questName: ShootMallabyCar
-  description: Tembak Kolonel Bosch yang ada di mobil brigjen Mallaby
-  questImage: {fileID: -3557589364904488678, guid: 9f513fd68b235a14b848cffed73c581d, type: 3}
+  setFlagOnComplete: {fileID: 0}
+  setFlagValue: 0
+  questID: TemuiBudi
+  questName: Temui Budi
+  description: Temui Budi untuk detail misi pertamamu
+  questImage: {fileID: -7050993540882883828, guid: 636463dfe0ff9134095660601305e9f3, type: 3}
   objectives:
-  - objectiveID: 6
-    description: Tembak Mobil Mallaby
-    type: 5
+  - objectiveID: Budi
+    description: Temui Budi
+    type: 7
     requiredAmount: 1
     currentAmount: 0
-    targetObject: {fileID: 8742029349657909176, guid: aaab9c00178b2ea46af33d90f0930aec, type: 3}
-    targetID: MobilMallaby
+    targetObject: {fileID: 0}
+    targetID: 
   questRewards:
   - type: 0
-    rewardID: 3
-    amount: 2
+    rewardID: 1
+    amount: 1
   prerequisiteQuests: []
   isSecret: 0
   mutuallyExclusiveQuests: []
   cancelType: 0
+  hideOnComplete: 1
