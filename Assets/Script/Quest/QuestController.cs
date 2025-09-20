@@ -1,6 +1,7 @@
-﻿using UnityEngine;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 public class QuestController : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class QuestController : MonoBehaviour
     public List<string> handinQuestIDs = new(); // List to hold quest IDs that can be handed in
 
     public List<QuestProgress> cancelledQuests = new(); // 🔹 List quest yang dibatalkan
+    
+
 
     private void Awake()
     {
@@ -233,6 +236,7 @@ public class QuestController : MonoBehaviour
     private void OnEnable()
     {
         DialogueController.OnDialogueEnded += HandleDialogueEnded;
+        
     }
 
     private void OnDisable()
@@ -241,7 +245,7 @@ public class QuestController : MonoBehaviour
     }
 
     // ✅ NEW FUNCTION
-    private void HandleDialogueEnded(NPCDialogue dialogue)
+    private void HandleDialogueEnded(NPCDialogue dialogue, int lastDialogueIndex)
     {
         //if (dialogue == null || dialogue.quest == null) return;
 
@@ -261,28 +265,35 @@ public class QuestController : MonoBehaviour
         }
 
         // 2️⃣ Accept follow-up quests
-        if (dialogue.followUpQuests != null && dialogue.followUpQuests.Length > 0)
-        {
-            foreach (var followUpQuest in dialogue.followUpQuests)
-            {
-                if (followUpQuest == null) continue;
+        //if (dialogue.followUpQuests != null && dialogue.followUpQuests.Length > 0)
+        //{
+        //    foreach (var followUpQuest in dialogue.followUpQuests)
+        //    {
+        //        if (followUpQuest == null) continue;
 
-                if (!IsQuestActive(followUpQuest.questID) &&
-                    !IsQuestCompleted(followUpQuest.questID) &&
-                    !IsQuestHandedIn(followUpQuest.questID))
+        //        if (!IsQuestActive(followUpQuest.questID) &&
+        //            !IsQuestCompleted(followUpQuest.questID) &&
+        //            !IsQuestHandedIn(followUpQuest.questID))
+        //        {
+        //            AcceptQuest(followUpQuest);
+        //            Debug.Log($"[QuestController] Follow-up quest {followUpQuest.questName} auto-accepted setelah dialogue end");
+        //        }
+        //    }
+        //}
+
+        if (dialogue == null) return;
+
+        // Sekarang lastDialogueIndex ada
+        foreach (var followUp in dialogue.followUpQuests)
+        {
+            if (lastDialogueIndex == followUp.triggerDialogueIndex)
+            {
+                if (!IsQuestActive(followUp.quest.questID) && !IsQuestCompleted(followUp.quest.questID))
                 {
-                    AcceptQuest(followUpQuest);
-                    Debug.Log($"[QuestController] Follow-up quest {followUpQuest.questName} auto-accepted setelah dialogue end");
+                    AcceptQuest(followUp.quest);
                 }
             }
         }
-
-        //// cek apakah quest sudah pernah aktif
-        //if (!IsQuestActive(questID) && !IsQuestCompleted(questID) && !IsQuestHandedIn(questID))
-        //{
-        //    AcceptQuest(dialogue.quest);
-        //    Debug.Log($"[QuestController] Quest {dialogue.quest.questName} auto-accepted setelah dialogue end");
-        //}
     }
 
 

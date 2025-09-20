@@ -50,8 +50,30 @@ public class NPCDialogue : ScriptableObject
     [TextArea(3, 10)]
     public string npcBiography; // Biografi NPC untuk halaman deskripsi karakter
 
+    //[Header("Quest After Dialogue End")]
+    //public Quest[] followUpQuests; // Quest yang otomatis diberikan setelah semua dialogue selesai
+
+    [System.Serializable]
+    public class FollowUpQuestCondition
+    {
+        public Quest quest;             // Quest yang diberikan
+        public int triggerDialogueIndex; // Index line dialogue yang memicu quest ini
+    }
+
+    //[TextArea] public string[] dialogueLines;
+
+    [Header("Quest Data")]
+    public bool hasQuest;
+    //public Quest quest; // ScriptableObject Quest
+
     [Header("Quest After Dialogue End")]
-    public Quest[] followUpQuests; // Quest yang otomatis diberikan setelah semua dialogue selesai
+    public List<FollowUpQuestCondition> followUpQuests;
+
+    [HideInInspector]
+    public Dictionary<string, bool> completedDialogueFlags = new Dictionary<string, bool>();
+
+    [HideInInspector]
+    public int currentDialogueIndex = 0;
 
 }
 
@@ -74,9 +96,6 @@ public class  DialogueChoice
     public bool[] givesQuest; // Array indicating if each choice gives a quest
 
     public Quest[] questPerChoice; // Quest spesifik yang diberikan untuk setiap pilihan
-
-    //[HideInInspector]
-    //public string[] requiredQuestIDPerChoice; // Disembunyikan dari Inspector, nanti kita tampilkan pakai custom drawer
 
     // Tambahan: jawaban detail Player
     public string[] playerResponses;

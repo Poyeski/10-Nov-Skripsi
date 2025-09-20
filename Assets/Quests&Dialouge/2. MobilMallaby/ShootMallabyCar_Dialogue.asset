@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   isDefaultDialogue: 0
   requiredFlag: {fileID: 0}
-  requiredFlagValue: 1
+  requiredFlagValue: 0
   setFlagOnStart: {fileID: 0}
-  setFlagValue: 1
+  setFlagValue: 0
   requiredQuest: {fileID: 0}
   requireQuestCompleted: 0
   npcName: Budi
@@ -80,5 +80,8 @@ MonoBehaviour:
   displayMode: 0
   npcBiography: Budi adalah salah satu utusan intel yang ada di Surabaya. Dia di
     sini akan membantumu untuk melaksanakan misi pertamu
+  hasQuest: 1
   followUpQuests:
-  - {fileID: 11400000, guid: 4703d5d728b21cd4eaaef6093d297716, type: 2}
+  - quest: {fileID: 11400000, guid: 4703d5d728b21cd4eaaef6093d297716, type: 2}
+    triggerDialogueIndex: 14
+  currentDialogueIndex: 0

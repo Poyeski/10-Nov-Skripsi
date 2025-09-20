@@ -23,11 +23,20 @@ public class NPC : MonoBehaviour, IInteractable
     private enum QuestState { NotStarted, InProgress, Completed }
     private QuestState questState = QuestState.NotStarted;
 
+    private Quest currentQuest;
+    private DialogueController dialogueController;
+
+
+
     private Coroutine currentLineCoroutine;
 
     private void Start()
     {
         dialogueUI = DialogueController.Instance;
+        dialogueController = DialogueController.Instance;
+
+
+        dialogueUI.OnDialogueEnd += HandleDialogueEnd; // <<--- BARU
 
         if (dialogueData != null && dialogueData.displayMode == CharacterUIDisplayMode.OnVisible)
             CharacterUIController.Instance.ShowNPC(dialogueData.npcName, dialogueData.npcPortrait, dialogueData);
@@ -95,6 +104,20 @@ public class NPC : MonoBehaviour, IInteractable
                 NextLine();
             }
         }
+        // Jika dialogue sudah selesai untuk quest ini
+        if (currentQuest != null && dialogueData.completedDialogueFlags.ContainsKey(currentQuest.questID))
+        {
+            dialogueController.npcDialogue = dialogueData; // pastikan data ter-set
+            dialogueController.StartDialogue();
+
+        }
+        else
+        {
+            dialogueController.npcDialogue = dialogueData; // pastikan data ter-set
+            dialogueController.StartDialogue();
+
+        }
+
     }
 
     private NPCDialogue GetActiveDialogue()
@@ -177,9 +200,11 @@ public class NPC : MonoBehaviour, IInteractable
         CharacterUIController.Instance?.ShowNPC(dialogueData.npcName, dialogueData.npcPortrait, dialogueData);
     }
 
+
     void StartDialogue()
     {
         SyncQuestState();
+        
 
         if (questState == QuestState.NotStarted) dialogueIndex = 0;
         else if (questState == QuestState.InProgress) dialogueIndex = dialogueData.questInProgressIndex;
@@ -400,6 +425,7 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void EndDialogue()
     {
+
         if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
             HandleQuestCompletion(dialogueData.quest);
 
@@ -415,8 +441,9 @@ public class NPC : MonoBehaviour, IInteractable
         Debug.Log($"[NPC] Player selesai bicara dengan {gameObject.name}, kirim event OnNPCTalked");
         QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
 
-        // ✅ NEW: invoke event saat dialogue selesai
-        DialogueController.TriggerDialogueEnded(dialogueData);
+        //baru
+        DialogueController.TriggerDialogueEnded(dialogueData, dialogueIndex);
+
 
     }
 
@@ -425,6 +452,22 @@ public class NPC : MonoBehaviour, IInteractable
         RewardsController.Instance.GiveQuestReward(quest);
         QuestController.Instance.HandInQuest(quest.questID);
         DebugLog($"Quest {quest.questID} handed in and reward given");
+    }
+
+    private void HandleDialogueEnd()
+    {
+        if (dialogueData.hasQuest)
+        {
+            string questID = dialogueData.quest.questID;
+
+            if (!QuestController.Instance.IsQuestActive(questID) &&
+                !QuestController.Instance.IsQuestCompleted(questID) &&
+                !QuestController.Instance.IsQuestHandedIn(questID))
+            {
+                QuestController.Instance.AcceptQuest(dialogueData.quest);
+                Debug.Log($"Quest {dialogueData.quest.questName} dimulai!");
+            }
+        }
     }
 }
 
