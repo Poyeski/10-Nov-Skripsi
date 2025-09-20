@@ -118,7 +118,33 @@ public class NPC : MonoBehaviour, IInteractable
             }
         }
 
-        // ✅ 2. Cek flag requirement
+        // ✅ 2. Cek status quest utama NPC ini
+        if (dialogueData != null && dialogueData.quest != null)
+        {
+            string questID = dialogueData.quest.questID;
+
+            if (QuestController.Instance.IsQuestActive(questID))
+            {
+                // Quest sedang berlangsung
+                if (dialogueData.questInProgressIndex >= 0 &&
+                    dialogueData.questInProgressIndex < dialogueData.dialogueLines.Length)
+                {
+                    dialogueIndex = dialogueData.questInProgressIndex;
+                }
+            }
+            else if (QuestController.Instance.IsQuestCompleted(questID) ||
+                     QuestController.Instance.IsQuestHandedIn(questID))
+            {
+                // Quest sudah selesai
+                if (dialogueData.questCompletedIndex >= 0 &&
+                    dialogueData.questCompletedIndex < dialogueData.dialogueLines.Length)
+                {
+                    dialogueIndex = dialogueData.questCompletedIndex;
+                }
+            }
+        }
+
+        // ✅ 3. Cek flag requirement
         if (dialogueData != null && dialogueData.requiredFlag != null)
         {
             bool flagOk = QuestFlagManager.Instance.GetFlag(dialogueData.requiredFlag.flagID) == dialogueData.requiredFlagValue;
@@ -168,7 +194,6 @@ public class NPC : MonoBehaviour, IInteractable
         DebugLog($"Dialogue started with {npcName}, index {dialogueIndex}");
     }
 
-    
     private void SyncQuestState()
     {
         if (dialogueData.quest == null)
@@ -179,10 +204,17 @@ public class NPC : MonoBehaviour, IInteractable
 
         string questID = dialogueData.quest.questID;
 
-        // 🔹 Prioritas cek flag
-        if (QuestFlagManager.Instance.GetFlag($"quest_{questID}_completed"))
+        //// 🔹 Prioritas cek flag
+
+        // ✅ Cek apakah quest sudah diserahkan (handed-in)
+        //if (QuestFlagManager.Instance.GetFlag($"quest_{questID}_completed"))
+        if (QuestController.Instance.IsQuestHandedIn(questID))
         {
             questState = QuestState.Completed;
+        }
+        else if (QuestController.Instance.IsQuestCompleted(questID))
+        {
+            questState = QuestState.Completed; // ✅ Tambahkan baris ini
         }
         else if (QuestController.Instance.IsQuestActive(questID))
         {
@@ -193,7 +225,6 @@ public class NPC : MonoBehaviour, IInteractable
             questState = QuestState.NotStarted;
         }
     }
-
 
     void NextLine()
     {
@@ -367,8 +398,6 @@ public class NPC : MonoBehaviour, IInteractable
         DebugLog($"Player response finished");
     }
 
-
-
     public void EndDialogue()
     {
         if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
@@ -387,12 +416,9 @@ public class NPC : MonoBehaviour, IInteractable
         QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
 
         // ✅ NEW: invoke event saat dialogue selesai
-        //DialogueController.OnDialogueEnded?.Invoke(dialogueData);
         DialogueController.TriggerDialogueEnded(dialogueData);
 
-
     }
-
 
     void HandleQuestCompletion(Quest quest)
     {

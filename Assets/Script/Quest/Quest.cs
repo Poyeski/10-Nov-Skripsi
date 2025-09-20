@@ -8,10 +8,9 @@ public enum CancelType
     None,
     Cancelled,
     Bypassed,
-
 }
 
-[CreateAssetMenu(fileName = "New Quest", menuName = "Quest")]
+[CreateAssetMenu(fileName = "New Quest", menuName = "Quest/quest")]
 public class Quest : ScriptableObject
 {
     [Header("Quest Flags")]

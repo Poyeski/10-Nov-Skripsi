@@ -8,12 +8,9 @@ using System.Collections.Generic;
 
 
 public class NPCDialogue : ScriptableObject 
-
-
 {
     [Header("Dialogue Type")]
     public bool isDefaultDialogue = false;
-
 
     [Header("Dialogue Conditions")]
     public QuestFlag requiredFlag;     // Flag yang harus ada
@@ -53,11 +50,10 @@ public class NPCDialogue : ScriptableObject
     [TextArea(3, 10)]
     public string npcBiography; // Biografi NPC untuk halaman deskripsi karakter
 
+    [Header("Quest After Dialogue End")]
+    public Quest[] followUpQuests; // Quest yang otomatis diberikan setelah semua dialogue selesai
 
 }
-
-
-
 
 public enum CharacterUIDisplayMode
 {
@@ -96,5 +92,4 @@ public class  DialogueChoice
         [Tooltip("Show character UI when visible on camera")]
         OnVisible
     }
-
 }

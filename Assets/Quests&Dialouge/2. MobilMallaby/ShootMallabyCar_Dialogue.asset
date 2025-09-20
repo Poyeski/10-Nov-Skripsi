@@ -80,3 +80,5 @@ MonoBehaviour:
   displayMode: 0
   npcBiography: Budi adalah salah satu utusan intel yang ada di Surabaya. Dia di
     sini akan membantumu untuk melaksanakan misi pertamu
+  followUpQuests:
+  - {fileID: 11400000, guid: 4703d5d728b21cd4eaaef6093d297716, type: 2}

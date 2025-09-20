@@ -243,16 +243,46 @@ public class QuestController : MonoBehaviour
     // ✅ NEW FUNCTION
     private void HandleDialogueEnded(NPCDialogue dialogue)
     {
-        if (dialogue == null || dialogue.quest == null) return;
+        //if (dialogue == null || dialogue.quest == null) return;
 
-        string questID = dialogue.quest.questID;
+        //string questID = dialogue.quest.questID;
 
-        // cek apakah quest sudah pernah aktif
-        if (!IsQuestActive(questID) && !IsQuestCompleted(questID) && !IsQuestHandedIn(questID))
+        if (dialogue == null) return;
+
+        // 1️⃣ Accept the main quest (sekarang sudah ada)
+        if (dialogue.quest != null)
         {
-            AcceptQuest(dialogue.quest);
-            Debug.Log($"[QuestController] Quest {dialogue.quest.questName} auto-accepted setelah dialogue end");
+            string questID = dialogue.quest.questID;
+            if (!IsQuestActive(questID) && !IsQuestCompleted(questID) && !IsQuestHandedIn(questID))
+            {
+                AcceptQuest(dialogue.quest);
+                Debug.Log($"[QuestController] Quest {dialogue.quest.questName} auto-accepted setelah dialogue end");
+            }
         }
+
+        // 2️⃣ Accept follow-up quests
+        if (dialogue.followUpQuests != null && dialogue.followUpQuests.Length > 0)
+        {
+            foreach (var followUpQuest in dialogue.followUpQuests)
+            {
+                if (followUpQuest == null) continue;
+
+                if (!IsQuestActive(followUpQuest.questID) &&
+                    !IsQuestCompleted(followUpQuest.questID) &&
+                    !IsQuestHandedIn(followUpQuest.questID))
+                {
+                    AcceptQuest(followUpQuest);
+                    Debug.Log($"[QuestController] Follow-up quest {followUpQuest.questName} auto-accepted setelah dialogue end");
+                }
+            }
+        }
+
+        //// cek apakah quest sudah pernah aktif
+        //if (!IsQuestActive(questID) && !IsQuestCompleted(questID) && !IsQuestHandedIn(questID))
+        //{
+        //    AcceptQuest(dialogue.quest);
+        //    Debug.Log($"[QuestController] Quest {dialogue.quest.questName} auto-accepted setelah dialogue end");
+        //}
     }
 
 
@@ -323,7 +353,6 @@ public class QuestController : MonoBehaviour
     }
 
     // 🆕 Handler untuk GameObject langsung
-    // 🆕 Handler untuk GameObject langsung
     private void HandleObjectShotObject(GameObject shotObject)
     {
         Debug.Log($"[QuestController] Event ObjectShotObject untuk {shotObject.name}");
@@ -370,9 +399,7 @@ public class QuestController : MonoBehaviour
                 }
             }
         }
-
         questUI.UpdateQuestUI();
-
     }
 
     private void HandleNPCTalked(string npcID)
@@ -443,8 +470,6 @@ public class QuestController : MonoBehaviour
             CompleteQuest(q); // ✅ tidak error lagi
         }
 
-
-
         // Eksekusi langsung: quest awal hilang, quest cabang masuk
         foreach (var (questAwal, questCabang) in questToProcess)
         {
@@ -457,12 +482,7 @@ public class QuestController : MonoBehaviour
             QuestDescriptionUI.Instance?.SetQuestDetail(questCabang);
             QuestDescriptionUI.Instance?.ShowImage();
         }
-
-
-
         questUI.UpdateQuestUI();
     }
-
-
 }
 
