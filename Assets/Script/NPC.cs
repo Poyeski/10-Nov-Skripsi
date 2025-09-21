@@ -69,40 +69,7 @@ public class NPC : MonoBehaviour, IInteractable
     {
         if ((PauseController.IsGamePaused && !isDialogueActive))
             return;
-        //baru
-        //NPCDialogue activeDialogue = GetActiveDialogue();
-        //if (activeDialogue == null)
-        //{
-        //    Debug.Log($"[NPC] {npcName}: tidak ada dialogue yang bisa ditampilkan");
-
-        //    if (hasFinishedDialogue && dialogueData.reInteractLines != null && dialogueData.reInteractLines.Length > 0)
-        //    {
-        //        dialogueIndex = 0;
-        //        isDialogueActive = true;
-
-        //        // Buat dummy dialogue untuk re-interact -> assign ke currentDialogueData (JANGAN timpa dialogueData)
-        //        NPCDialogue reInteractDialogue = ScriptableObject.CreateInstance<NPCDialogue>();
-        //        reInteractDialogue.npcName = dialogueData.npcName;
-        //        reInteractDialogue.npcPortrait = dialogueData.npcPortrait;
-        //        reInteractDialogue.dialogueLines = dialogueData.reInteractLines;
-        //        reInteractDialogue.autoProgressLines = new bool[dialogueData.reInteractLines.Length];
-        //        reInteractDialogue.endDialogueLines = new bool[dialogueData.reInteractLines.Length];
-        //        reInteractDialogue.voiceSound = dialogueData.voiceSound;
-        //        reInteractDialogue.voicePitch = dialogueData.voicePitch;
-        //        reInteractDialogue.typingSpeed = dialogueData.typingSpeed;
-
-        //        currentDialogueData = reInteractDialogue; // <-- CHANGED: pakai currentDialogueData
-
-        //        dialogueUI.SetCharacterInfo(currentDialogueData.npcName, currentDialogueData.npcPortrait);
-        //        dialogueUI.ShowDialogueUI(true);
-        //        PauseController.SetPause(true);
-
-        //        StartDialogue();
-        //    }
-
-        //    return;
-        //}
-
+      
         //lebih baru
         // revisi: dapatkan activeDialogue dulu
         NPCDialogue activeDialogue = GetActiveDialogue();
@@ -167,22 +134,7 @@ public class NPC : MonoBehaviour, IInteractable
     //revisi: pisahkan fungsi setup re-interact dialogue
     private void SetupReInteractDialogue()
     {
-        //dialogueIndex = 0;
-        //isDialogueActive = true;
-        //isReInteract = true;
-
-        //NPCDialogue reInteractDialogue = ScriptableObject.CreateInstance<NPCDialogue>();
-        //reInteractDialogue.npcName = dialogueData.npcName;
-        //reInteractDialogue.npcPortrait = dialogueData.npcPortrait;
-        //reInteractDialogue.dialogueLines = dialogueData.reInteractLines;
-        //currentDialogueData = reInteractDialogue;
-
-        //dialogueUI.SetCharacterInfo(currentDialogueData.npcName, currentDialogueData.npcPortrait);
-        //dialogueUI.ShowDialogueUI(true);
-        //PauseController.SetPause(true);
-
-        //StartDialogue();
-
+       
         //lebih baru
         //revisi: cek null & length dulu
         if (dialogueData?.reInteractLines == null || dialogueData.reInteractLines.Length == 0) return;
@@ -217,21 +169,6 @@ public class NPC : MonoBehaviour, IInteractable
 
     private NPCDialogue GetActiveDialogue()
     {
-        // Tetap gunakan dialogueData (inspector) untuk memeriksa requirement / re-interact.
-        // Fungsi tetap mengembalikan NPCDialogue yang harus dipakai (bisa dummy re-interact).
-        // PENTING: Interact() sekarang harus men-assign hasilnya ke currentDialogueData (lihat Interact()).
-        //if (CanUseReInteractLines())
-        //{
-        //    // kembalikan dummy dialogue re-interact
-        //    NPCDialogue reInteractDialogue = ScriptableObject.CreateInstance<NPCDialogue>();
-        //    reInteractDialogue.npcName = dialogueData.npcName;
-        //    reInteractDialogue.npcPortrait = dialogueData.npcPortrait;
-        //    reInteractDialogue.dialogueLines = dialogueData.reInteractLines;
-        //    reInteractDialogue.autoProgressLines = new bool[dialogueData.reInteractLines.Length];
-        //    reInteractDialogue.endDialogueLines = new bool[dialogueData.reInteractLines.Length];
-        //    return reInteractDialogue;
-        //}
-
         //lebih baru
         //revisi: pisahkan fungsi setup re-interact dialogue
         if (CanUseReInteractLines())
@@ -244,17 +181,18 @@ public class NPC : MonoBehaviour, IInteractable
         Quest relevantQuest = currentQuest;
         if (relevantQuest != null && QuestController.Instance.IsQuestCompleted(relevantQuest.questID))
         {
-            // buat salinan NPCDialogue agar index langsung ke questCompletedIndex
-            NPCDialogue completedDialogue = ScriptableObject.CreateInstance<NPCDialogue>();
-            completedDialogue.dialogueLines = activeDialogue.dialogueLines;
-            completedDialogue.questCompletedIndex = activeDialogue.questCompletedIndex;
-            completedDialogue.npcName = activeDialogue.npcName;
-            completedDialogue.npcPortrait = activeDialogue.npcPortrait;
-            completedDialogue.choices = activeDialogue.choices;
-            completedDialogue.endDialogueLines = activeDialogue.endDialogueLines;
-            completedDialogue.autoProgressLines = activeDialogue.autoProgressLines;
-            completedDialogue.questOnDialogueComplete = activeDialogue.questOnDialogueComplete;
-            return completedDialogue;
+            //// buat salinan NPCDialogue agar index langsung ke questCompletedIndex
+            //NPCDialogue completedDialogue = ScriptableObject.CreateInstance<NPCDialogue>();
+            //completedDialogue.dialogueLines = activeDialogue.dialogueLines;
+            //completedDialogue.questCompletedIndex = activeDialogue.questCompletedIndex;
+            //completedDialogue.npcName = activeDialogue.npcName;
+            //completedDialogue.npcPortrait = activeDialogue.npcPortrait;
+            //completedDialogue.choices = activeDialogue.choices;
+            //completedDialogue.endDialogueLines = activeDialogue.endDialogueLines;
+            //completedDialogue.autoProgressLines = activeDialogue.autoProgressLines;
+            //completedDialogue.questOnDialogueComplete = activeDialogue.questOnDialogueComplete;
+            //return completedDialogue;
+            return activeDialogue;
         }
 
         // ✅ Periksa quest requirement
@@ -306,23 +244,6 @@ public class NPC : MonoBehaviour, IInteractable
     //baru
     private bool CanUseReInteractLines()
     {
-        //if (!hasFinishedDialogue) return false;
-        //if (dialogueData.reInteractLines == null || dialogueData.reInteractLines.Length == 0) return false;
-
-        //// pastikan quest sudah di-HAND IN, bukan sekadar completed
-        //if (dialogueData.quest != null)
-        //{
-        //    string questID = dialogueData.quest.questID;
-        //    if (!QuestController.Instance.IsQuestHandedIn(questID)) return false;
-        //}
-
-        //lebih baru
-        //revisi: cek flag hasFinishedDialogue dulu
-        //if (hasFinishedDialogue == false) return false;
-        //if (dialogueData.reInteractLines == null || dialogueData.reInteractLines.Length == 0) return false;
-        //if (dialogueData.quest != null && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID)) return false;
-        //return true;
-
         if (!hasFinishedDialogue) return false;
         if (dialogueData?.reInteractLines == null || dialogueData.reInteractLines.Length == 0) return false;
         if (dialogueData.quest != null && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID)) return false;
@@ -368,12 +289,6 @@ public class NPC : MonoBehaviour, IInteractable
     //baru
     private void SyncQuestState()
     {
-        // Periksa currentQuest dulu (quest yang diberikan selama dialog), jika null gunakan currentDialogueData.quest
-        //Quest questToCheck = currentQuest != null ? currentQuest : (currentDialogueData != null ? currentDialogueData.quest : null);
-
-        //revisi: hanya pakai currentQuest, jangan fallback ke currentDialogueData.quest
-        //Quest questToCheck = currentQuest;
-
         //lebih baru
         //revisi:
         Quest questToCheck = currentQuest != null ? currentQuest : dialogueData.quest;
@@ -388,19 +303,6 @@ public class NPC : MonoBehaviour, IInteractable
 
         string questID = questToCheck.questID;
 
-        //if (QuestFlagManager.Instance.GetFlag($"quest_{questID}_completed")
-        //    || QuestController.Instance.IsQuestCompleted(questID))
-        //{
-        //    questState = QuestState.Completed;
-        //}
-        //else if (QuestController.Instance.IsQuestActive(questID))
-        //{
-        //    questState = QuestState.InProgress;
-        //}
-        //else
-        //{
-        //    questState = QuestState.NotStarted;
-        //}
 
         //lebih baru
         //revisi: pakai IsQuestHandedIn untuk status Completed
@@ -447,15 +349,6 @@ public class NPC : MonoBehaviour, IInteractable
 
         dialogueIndex++;
 
-        //baru
-        //// ✅ Pakai currentDialogueData, bukan dialogueData inspector
-        //if (currentDialogueData.reInteractLines != null && dialogueIndex < currentDialogueData.reInteractLines.Length)
-        //    DisplayCurrentLine();
-        //else if (currentDialogueData.dialogueLines != null && dialogueIndex < currentDialogueData.dialogueLines.Length)
-        //    DisplayCurrentLine();
-        //else
-        //    EndDialogue();
-
         //lebih baru
         //revisi: cek dulu apakah sedang re-interact
         // Pilih line yang ditampilkan: Re-Interact vs Main dialogue
@@ -482,13 +375,6 @@ public class NPC : MonoBehaviour, IInteractable
         // hentikan coroutine sebelumnya
         if (currentLineCoroutine != null) StopCoroutine(currentLineCoroutine);
 
-        //baru
-        //bool autoProgress = currentDialogueData.autoProgressLines != null 
-        //    && currentDialogueData.autoProgressLines.Length > dialogueIndex 
-        //    && currentDialogueData.autoProgressLines[dialogueIndex];
-        //AudioClip clipToPlay = currentDialogueData.voiceSound;
-        //float pitchToUse = currentDialogueData.voicePitch;
-
         //lebih baru
         //revisi:
         // ambil line dan voice yang benar
@@ -503,27 +389,6 @@ public class NPC : MonoBehaviour, IInteractable
 
         //baru, disable re-interact voice fallback dulu
         // handle re-interact voice fallback juga pada currentDialogueData
-
-        //// ✅ Re-interact voice fallback
-        //if (hasFinishedDialogue && dialogueData.reInteractLines != null)
-        //{
-        //    if (dialogueData.reInteractVoiceSounds != null
-        //        && dialogueIndex < dialogueData.reInteractVoiceSounds.Length
-        //        && dialogueData.reInteractVoiceSounds[dialogueIndex] != null)
-        //    {
-        //        clipToPlay = dialogueData.reInteractVoiceSounds[dialogueIndex];
-        //    }
-        //    else
-        //    {
-        //        clipToPlay = dialogueData.voiceSound;
-        //    }
-
-        //    if (dialogueData.reInteractVoicePitch != null
-        //        && dialogueIndex < dialogueData.reInteractVoicePitch.Length)
-        //    {
-        //        pitchToUse = dialogueData.reInteractVoicePitch[dialogueIndex];
-        //    }
-        //}
 
         //string line = GetCurrentDialogueLine();
         if (string.IsNullOrEmpty(line))
@@ -548,25 +413,6 @@ public class NPC : MonoBehaviour, IInteractable
     //baru
     string GetCurrentDialogueLine()
     {
-        //if (currentDialogueData == null) return "";
-
-        //if (hasFinishedDialogue && currentDialogueData.reInteractLines != null && dialogueIndex < currentDialogueData.reInteractLines.Length)
-        //    return currentDialogueData.reInteractLines[dialogueIndex];
-
-        //if (currentDialogueData.dialogueLines != null && dialogueIndex < currentDialogueData.dialogueLines.Length)
-        //    return currentDialogueData.dialogueLines[dialogueIndex];
-
-        //return "";
-
-        //lebih baru
-        // revisi: cek dulu apakah sedang re-interact
-        //if (currentDialogueData == null) return "";
-
-        //return (isReInteract && currentDialogueData.dialogueLines != null && dialogueIndex < currentDialogueData.dialogueLines.Length)
-        //    ? currentDialogueData.dialogueLines[dialogueIndex]
-        //    : (currentDialogueData.dialogueLines != null && dialogueIndex < currentDialogueData.dialogueLines.Length)
-        //        ? currentDialogueData.dialogueLines[dialogueIndex]
-        //        : "";
 
         if (currentDialogueData == null || currentDialogueData.dialogueLines == null)
             return "";
@@ -579,30 +425,6 @@ public class NPC : MonoBehaviour, IInteractable
 
     IEnumerator TypeLine(string line, string charName, Sprite portrait, AudioClip voice, float pitch, bool autoProgress)
     {
-        //isTyping = true;
-        //waitingForPlayerInput = false;
-        //dialogueUI.SetCharacterInfo(charName, portrait);
-        //dialogueUI.SetDialogueText("");
-
-        //foreach (char c in line)
-        //{
-        //    dialogueUI.SetDialogueText(dialogueUI.dialogueText.text + c);
-        //    if (voice != null) SoundEffectManager.PlayVoice(voice, pitch);
-        //    yield return new WaitForSeconds(currentDialogueData.typingSpeed);//revisi: pakai currentDialogueData
-        //}
-
-        //isTyping = false;
-
-        //if (autoProgress)
-        //{
-        //    yield return new WaitForSeconds(dialogueData.autoProgressDelay);
-        //    NextLine();
-        //}
-        //else if (charName != "Bayu") // NPC line, tunggu E
-        //{
-        //    waitingForPlayerInput = true;
-        //    DebugLog($"Waiting for player input on Line {dialogueIndex}");
-        //}
 
         //versi baru dengan fitur skip typing
         isTyping = true;
@@ -681,11 +503,6 @@ public class NPC : MonoBehaviour, IInteractable
     //baru
     void ChoiceOption(int nextIndex, bool givesQuest, Quest quest)
     {
-        //// simpan ke currentQuest supaya SyncQuestState / StartDialogue tahu quest mana yang sedang relevan
-        //currentQuest = givesQuest && quest != null ? quest : null;
-
-        //if (givesQuest && quest != null)
-        //    QuestController.Instance.AcceptQuest(quest);
 
         //revisi: simpan currentQuest hanya kalau pilihan ini memang memberi quest
         if (givesQuest && quest != null)
@@ -704,7 +521,6 @@ public class NPC : MonoBehaviour, IInteractable
 
         // tampilkan line berikutnya menggunakan currentDialogueData
         DisplayCurrentLine();
-
     }
 
     IEnumerator PlayerResponseRoutine(string response)
@@ -747,84 +563,6 @@ public class NPC : MonoBehaviour, IInteractable
     //baru
     public void EndDialogue()
     {
-        ////hasFinishedDialogue = true;
-
-        ////lebih baru
-        ////revisi: !isReInteract artinya main dialogue sudah selesai
-        //// hanya set hasFinishedDialogue = true jika main dialogue
-        //if (!isReInteract) hasFinishedDialogue = true;
-
-        ////lebih baru
-        //// revisi:
-        //// Quest on dialogue complete hanya trigger jika end index tercapai
-        //if (!isReInteract && currentDialogueData.questOnDialogueComplete != null)
-        //{
-        //    if (currentDialogueData.dialogueEndIndex != -1 && dialogueIndex == currentDialogueData.dialogueEndIndex)
-        //    {
-        //        QuestController.Instance.AcceptQuest(currentDialogueData.questOnDialogueComplete);
-        //        Debug.Log($"[NPC] Quest {currentDialogueData.questOnDialogueComplete.questID} diberikan setelah END dialogue");
-        //    }
-        //}
-
-        //// Tentukan quest yang relevan — prioritas ke currentQuest lalu currentDialogueData.quest
-        //Quest endedQuest = currentQuest != null ? currentQuest : (currentDialogueData != null ? currentDialogueData.quest : null);
-
-        //if (questState == QuestState.Completed && endedQuest != null && !QuestController.Instance.IsQuestHandedIn(endedQuest.questID))
-        //{
-        //    HandleQuestCompletion(endedQuest);
-        //}
-
-        //QuestEvents.OnNPCTalked?.Invoke(npcName);
-
-        //if (currentLineCoroutine != null) StopCoroutine(currentLineCoroutine);
-
-        //isDialogueActive = false;
-        //dialogueUI.SetDialogueText("");
-        //dialogueUI.ShowDialogueUI(false);
-        //PauseController.SetPause(false);
-
-        //Debug.Log($"[NPC] Player selesai bicara dengan {gameObject.name}, kirim event OnNPCTalked");
-        //QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
-
-        //// AFTER_END_DIALOGUE: trigger questOnDialogueComplete menggunakan currentDialogueData (dialogue yang benar-benar dimainkan)
-        ////if (currentDialogueData != null && currentDialogueData.questOnDialogueComplete != null)
-        ////{
-        ////    if (currentDialogueData.dialogueEndIndex == -1 || dialogueIndex == currentDialogueData.dialogueEndIndex)
-        ////    {
-        ////        QuestController.Instance.AcceptQuest(currentDialogueData.questOnDialogueComplete);
-        ////        Debug.Log($"[NPC] Quest {currentDialogueData.questOnDialogueComplete.questID} diberikan setelah dialog selesai");
-        ////    }
-        ////}
-
-        ////revisi: quest hanya diberikan kalau end index TERCAPAI
-        //if (currentDialogueData != null && currentDialogueData.questOnDialogueComplete != null)
-        //{
-        //    // Quest baru hanya spawn setelah end index TERCAPAI
-        //    if (currentDialogueData.dialogueEndIndex != -1 && dialogueIndex == currentDialogueData.dialogueEndIndex)
-        //    {
-        //        QuestController.Instance.AcceptQuest(currentDialogueData.questOnDialogueComplete);
-        //        Debug.Log($"[NPC] Quest {currentDialogueData.questOnDialogueComplete.questID} diberikan setelah END dialogue");
-        //    }
-        //}
-
-
-        //// Trigger event dengan dialogue yang benar-benar dimainkan
-        //DialogueController.TriggerDialogueEnded(currentDialogueData);
-
-        //// Reset sementara state runtime agar next interaction start dari data inspector lagi
-        ////currentDialogueData = dialogueData;
-        ////currentQuest = null;
-
-        ////lebih baru
-        ////revisi:  
-        //// reset Re-Interact flag
-        //isReInteract = false;
-
-        //isDialogueActive = false;
-        //dialogueUI.SetDialogueText("");
-        //dialogueUI.ShowDialogueUI(false);
-        //PauseController.SetPause(false);
-
         //versi lebih baru dengan perbaikan quest handling 
         // Revisi:  
         // Hanya set main dialogue sebagai finished
