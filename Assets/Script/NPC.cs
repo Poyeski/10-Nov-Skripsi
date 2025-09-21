@@ -144,34 +144,27 @@ public class NPC : MonoBehaviour, IInteractable
 
         NPCDialogue activeDialogue = dialogueData;
 
-        // ✅ 1. Cek quest requirement
+        // ✅ Periksa quest requirement
         if (dialogueData != null && dialogueData.requiredQuest != null)
         {
             string reqQuestID = dialogueData.requiredQuest.questID;
-
             bool questOk = dialogueData.requireQuestCompleted
-                ? QuestController.Instance.IsQuestCompleted(reqQuestID)
-                : QuestController.Instance.IsQuestActive(reqQuestID);
+                ? QuestController.Instance.IsQuestHandedIn(reqQuestID) // ✅ pakai HandedIn, bukan Completed
+                : QuestController.Instance.IsQuestActive(reqQuestID) || QuestController.Instance.IsQuestCompleted(reqQuestID);
+
 
             if (!questOk)
             {
-                Debug.Log($"[NPC] {npcName}: quest requirement gagal → fallback default");
                 if (defaultDialogue != null) return defaultDialogue;
                 else return null;
             }
         }
 
-        // ✅ 2. Cek flag requirement
+        // ✅ Periksa flag requirement
         if (dialogueData != null && dialogueData.requiredFlag != null)
         {
             bool flagOk = QuestFlagManager.Instance.GetFlag(dialogueData.requiredFlag.flagID) == dialogueData.requiredFlagValue;
-
-            if (!flagOk)
-            {
-                Debug.Log($"[NPC] {npcName}: flag requirement gagal → fallback default");
-                if (defaultDialogue != null) return defaultDialogue;
-                else return null;
-            }
+            if (!flagOk) return defaultDialogue ?? null;
         }
 
         return activeDialogue;
@@ -179,6 +172,7 @@ public class NPC : MonoBehaviour, IInteractable
 
     private bool CanUseReInteractLines()
     {
+        // hanya bisa dipakai jika dialog selesai, reInteractLines tersedia, dan quest sudah handed-in
         if (!hasFinishedDialogue) return false;
         if (dialogueData.reInteractLines == null || dialogueData.reInteractLines.Length == 0) return false;
         if (dialogueData.quest != null && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID)) return false;
@@ -230,8 +224,7 @@ public class NPC : MonoBehaviour, IInteractable
 
         string questID = dialogueData.quest.questID;
 
-        // 🔹 Prioritas cek flag
-        // 🔹 Perbaikan: cek QuestController.IsQuestCompleted() juga
+        // ✅ Prioritas cek flag + quest completed
         if (QuestFlagManager.Instance.GetFlag($"quest_{questID}_completed")
             || QuestController.Instance.IsQuestCompleted(questID))
         {

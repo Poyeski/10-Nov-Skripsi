@@ -26,7 +26,7 @@ MonoBehaviour:
   - ....Temui Intel atau TKR!
   - Ok.. Bergegaslah!
   - hmm, baiklah. Kutunggu
-  - Segera temuai intel atau TKR!
+  - Segera temui intel atau TKR!
   - Terima kasih!
   autoProgressLines: 
   endDialogueLines: 000001010101
@@ -52,3 +52,9 @@ MonoBehaviour:
   displayMode: 0
   npcBiography: Orang ini membantumu dengan memberikan pilihan mau ke Intel atau
     pimpinan TKR
+  reInteractLines:
+  - cari intel atau tkr
+  reInteractVoiceSounds:
+  - {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
+  reInteractVoicePitch:
+  - 1

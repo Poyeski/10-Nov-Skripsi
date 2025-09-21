@@ -150,9 +150,8 @@ public class QuestController : MonoBehaviour
    
     public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
     {
-        // 🔹 REVISI: remove quest hanya jika sudah selesai
         QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
-        if (toRemove != null && toRemove.IsCompleted) // ✅ Ditambah pengecekan IsCompleted
+        if (toRemove != null && toRemove.IsCompleted) // ✅ cek IsCompleted
         {
             activateQuests.Remove(toRemove);
             handinQuestIDs.Add(quest.questID);
@@ -165,7 +164,7 @@ public class QuestController : MonoBehaviour
             foreach (var exclQuest in quest.mutuallyExclusiveQuests)
             {
                 if (questCabangDipilih != null && exclQuest.questID == questCabangDipilih.questID)
-                    continue;
+                    continue; // skip quest cabang
 
                 QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
                 if (exclToRemove != null)
@@ -175,8 +174,6 @@ public class QuestController : MonoBehaviour
 
                     activateQuests.Remove(exclToRemove);
                     cancelledQuests.Add(exclToRemove);
-
-                    // 🔹 NEW: Set flag untuk quest yang dibypass
                     QuestFlagManager.Instance.SetFlag($"quest_{exclQuest.questID}_bypassed", true);
                 }
             }

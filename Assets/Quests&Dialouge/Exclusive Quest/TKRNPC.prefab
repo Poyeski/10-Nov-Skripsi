@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: dialogueData
       value: 
       objectReference: {fileID: 11400000, guid: 09d4e02b906ee1e4d853a8eb742f2052, type: 2}
+    - target: {fileID: 1721918955934011857, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
+      propertyPath: defaultDialogue
+      value: 
+      objectReference: {fileID: 11400000, guid: 31d58e6e10b7818448824ed7648d05ee, type: 2}
     - target: {fileID: 7263530836526043220, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
