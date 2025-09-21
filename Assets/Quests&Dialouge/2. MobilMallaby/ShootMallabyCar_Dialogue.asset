@@ -87,4 +87,4 @@ MonoBehaviour:
   reInteractVoicePitch:
   - 1
   questOnDialogueComplete: {fileID: 11400000, guid: 4703d5d728b21cd4eaaef6093d297716, type: 2}
-  dialogueEndIndex: -1
+  dialogueEndIndex: 14
