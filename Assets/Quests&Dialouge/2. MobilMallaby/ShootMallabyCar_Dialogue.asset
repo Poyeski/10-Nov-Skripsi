@@ -65,10 +65,10 @@ MonoBehaviour:
     requiredQuestIDPerChoice: []
   - dialogueIndex: 7
     choices:
-    - Akan saya lakukan!
-    - Tunggu Sebentar!
+    - 'Akan saya lakukan! '
+    - 'Tunggu Sebentar! '
     nextDialogueIndexes: 0800000009000000
-    givesQuest: 0100
+    givesQuest: 0101
     questPerChoice:
     - {fileID: 11400000, guid: e5c508f339ccd8d4186180f09d2bf85d, type: 2}
     - {fileID: 0}
@@ -86,3 +86,5 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e6b9bba267bbd1a448fe4a166a12c2ae, type: 3}
   reInteractVoicePitch:
   - 1
+  questOnDialogueComplete: {fileID: 11400000, guid: 4703d5d728b21cd4eaaef6093d297716, type: 2}
+  dialogueEndIndex: -1
