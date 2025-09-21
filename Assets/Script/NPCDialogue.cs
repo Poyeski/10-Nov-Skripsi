@@ -56,6 +56,11 @@ public class NPCDialogue : ScriptableObject
     public string[] reInteractLines;
     public AudioClip[] reInteractVoiceSounds; // <-- tambahkan
     public float[] reInteractVoicePitch; // opsional kalau tiap line punya pitch berbeda
+
+    //AFTER_END_DIALOGUE
+    [Header("Quest On Dialogue Complete")]
+    public Quest questOnDialogueComplete; // Quest yang diberikan saat dialog selesai
+    public int dialogueEndIndex = -1;     // Index line yang dianggap akhir untuk trigger quest
 }
 
 public enum CharacterUIDisplayMode

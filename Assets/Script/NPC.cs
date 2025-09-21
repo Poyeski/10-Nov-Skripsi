@@ -481,10 +481,18 @@ public class NPC : MonoBehaviour, IInteractable
         Debug.Log($"[NPC] Player selesai bicara dengan {gameObject.name}, kirim event OnNPCTalked");
         QuestEvents.OnNPCTalked?.Invoke(gameObject.name);
 
-        // ✅ NEW: invoke event saat dialogue selesai
-        //DialogueController.OnDialogueEnded?.Invoke(dialogueData);
+        // AFTER_END_DIALOGUE   
+        // ✅ NEW: check quest trigger saat dialog selesai
+        if (dialogueData.questOnDialogueComplete != null)
+        {
+            // Kalau dialogueEndIndex di-set, hanya jalankan kalau dialogIndex == dialogueEndIndex
+            if (dialogueData.dialogueEndIndex == -1 || dialogueIndex == dialogueData.dialogueEndIndex)
+            {
+                QuestController.Instance.AcceptQuest(dialogueData.questOnDialogueComplete);
+                Debug.Log($"[NPC] Quest {dialogueData.questOnDialogueComplete.questID} diberikan setelah dialog selesai");
+            }
+        }
         DialogueController.TriggerDialogueEnded(dialogueData);
-
 
     }
     void HandleQuestCompletion(Quest quest)
