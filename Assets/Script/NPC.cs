@@ -25,6 +25,9 @@ public class NPC : MonoBehaviour, IInteractable
 
     private Coroutine currentLineCoroutine;
 
+    private bool hasFinishedDialogue = false;
+
+
     private void Start()
     {
         dialogueUI = DialogueController.Instance;
@@ -52,6 +55,33 @@ public class NPC : MonoBehaviour, IInteractable
         if (activeDialogue == null)
         {
             Debug.Log($"[NPC] {npcName}: tidak ada dialogue yang bisa ditampilkan");
+
+            if (hasFinishedDialogue && dialogueData.reInteractLines != null && dialogueData.reInteractLines.Length > 0)
+            {
+                dialogueIndex = 0;
+                isDialogueActive = true;
+                //StartDialogue(); // gunakan TypeLine dengan voice per line
+
+                // Buat dummy dialogue untuk re-interact
+                NPCDialogue reInteractDialogue = ScriptableObject.CreateInstance<NPCDialogue>();
+                reInteractDialogue.npcName = dialogueData.npcName;
+                reInteractDialogue.npcPortrait = dialogueData.npcPortrait;
+                reInteractDialogue.dialogueLines = dialogueData.reInteractLines;
+                reInteractDialogue.autoProgressLines = new bool[dialogueData.reInteractLines.Length];
+                reInteractDialogue.endDialogueLines = new bool[dialogueData.reInteractLines.Length];
+                reInteractDialogue.voiceSound = dialogueData.voiceSound;
+                reInteractDialogue.voicePitch = dialogueData.voicePitch;
+                reInteractDialogue.typingSpeed = dialogueData.typingSpeed;
+
+                dialogueData = reInteractDialogue; // ganti sementara
+
+                dialogueUI.SetCharacterInfo(dialogueData.npcName, dialogueData.npcPortrait);
+                dialogueUI.ShowDialogueUI(true);
+                PauseController.SetPause(true);
+
+                StartDialogue(); // gunakan method ini agar suara dipakai
+            }
+
             return;
         }
 
@@ -99,6 +129,19 @@ public class NPC : MonoBehaviour, IInteractable
 
     private NPCDialogue GetActiveDialogue()
     {
+
+        if (CanUseReInteractLines())
+        {
+            // kembalikan dummy dialogue re-interact
+            NPCDialogue reInteractDialogue = ScriptableObject.CreateInstance<NPCDialogue>();
+            reInteractDialogue.npcName = dialogueData.npcName;
+            reInteractDialogue.npcPortrait = dialogueData.npcPortrait;
+            reInteractDialogue.dialogueLines = dialogueData.reInteractLines;
+            reInteractDialogue.autoProgressLines = new bool[dialogueData.reInteractLines.Length];
+            reInteractDialogue.endDialogueLines = new bool[dialogueData.reInteractLines.Length];
+            return reInteractDialogue;
+        }
+
         NPCDialogue activeDialogue = dialogueData;
 
         // ✅ 1. Cek quest requirement
@@ -134,6 +177,15 @@ public class NPC : MonoBehaviour, IInteractable
         return activeDialogue;
     }
 
+    private bool CanUseReInteractLines()
+    {
+        if (!hasFinishedDialogue) return false;
+        if (dialogueData.reInteractLines == null || dialogueData.reInteractLines.Length == 0) return false;
+        if (dialogueData.quest != null && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID)) return false;
+        return true;
+    }
+
+
     private void OnBecameVisible()
     {
         if (dialogueData != null && dialogueData.displayMode == CharacterUIDisplayMode.OnVisible)
@@ -168,7 +220,6 @@ public class NPC : MonoBehaviour, IInteractable
         DebugLog($"Dialogue started with {npcName}, index {dialogueIndex}");
     }
 
-    
     private void SyncQuestState()
     {
         if (dialogueData.quest == null)
@@ -180,7 +231,9 @@ public class NPC : MonoBehaviour, IInteractable
         string questID = dialogueData.quest.questID;
 
         // 🔹 Prioritas cek flag
-        if (QuestFlagManager.Instance.GetFlag($"quest_{questID}_completed"))
+        // 🔹 Perbaikan: cek QuestController.IsQuestCompleted() juga
+        if (QuestFlagManager.Instance.GetFlag($"quest_{questID}_completed")
+            || QuestController.Instance.IsQuestCompleted(questID))
         {
             questState = QuestState.Completed;
         }
@@ -194,59 +247,108 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
-
     void NextLine()
     {
         dialogueUI.ClearChoices();
 
         // cek end dialogue
-        if (dialogueData.endDialogueLines.Length > dialogueIndex && dialogueData.endDialogueLines[dialogueIndex])
+        if (dialogueData.endDialogueLines != null &&
+            dialogueIndex < dialogueData.endDialogueLines.Length &&
+            dialogueData.endDialogueLines[dialogueIndex])
         {
             EndDialogue();
             return;
         }
 
         // cek choices
-        foreach (DialogueChoice choice in dialogueData.choices)
+        if (dialogueData.choices != null) // ✅ Cek null sebelum foreach
         {
-            if (choice.dialogueIndex == dialogueIndex)
+            foreach (DialogueChoice choice in dialogueData.choices)
             {
-                if ((choice.choices != null && choice.choices.Length > 0) ||
-                    (choice.playerResponses != null && choice.playerResponses.Length > 0))
+                if (choice.dialogueIndex == dialogueIndex)
                 {
-                    DisplayChoices(choice);
-                    return;
+                    if ((choice.choices != null && choice.choices.Length > 0) ||
+                        (choice.playerResponses != null && choice.playerResponses.Length > 0))
+                    {
+                        DisplayChoices(choice);
+                        return;
+                    }
                 }
             }
         }
 
         dialogueIndex++;
-        if (dialogueIndex < dialogueData.dialogueLines.Length)
+
+        // ✅ Tampilkan re-interact line atau regular dialogue
+        if (dialogueData.reInteractLines != null && dialogueIndex < dialogueData.reInteractLines.Length)
+            DisplayCurrentLine();
+        else if (dialogueData.dialogueLines != null && dialogueIndex < dialogueData.dialogueLines.Length)
             DisplayCurrentLine();
         else
-            EndDialogue();
+            EndDialogue(); // ✅ Pastikan menutup dialogue walaupun hanya 1 line
     }
-
     void DisplayCurrentLine()
     {
+        if (dialogueData == null) return;
+
         if (currentLineCoroutine != null) StopCoroutine(currentLineCoroutine);
-        bool autoProgress = dialogueData.autoProgressLines.Length > dialogueIndex && dialogueData.autoProgressLines[dialogueIndex];
+
+        bool autoProgress = dialogueData.autoProgressLines != null
+                            && dialogueData.autoProgressLines.Length > dialogueIndex
+                            && dialogueData.autoProgressLines[dialogueIndex];
+
+        AudioClip clipToPlay = dialogueData.voiceSound; // default
+        float pitchToUse = dialogueData.voicePitch;
+
+        // ✅ Re-interact voice fallback
+        if (hasFinishedDialogue && dialogueData.reInteractLines != null)
+        {
+            if (dialogueData.reInteractVoiceSounds != null
+                && dialogueIndex < dialogueData.reInteractVoiceSounds.Length
+                && dialogueData.reInteractVoiceSounds[dialogueIndex] != null)
+            {
+                clipToPlay = dialogueData.reInteractVoiceSounds[dialogueIndex];
+            }
+            else
+            {
+                clipToPlay = dialogueData.voiceSound;
+            }
+
+            if (dialogueData.reInteractVoicePitch != null
+                && dialogueIndex < dialogueData.reInteractVoicePitch.Length)
+            {
+                pitchToUse = dialogueData.reInteractVoicePitch[dialogueIndex];
+            }
+        }
+
+        string line = GetCurrentDialogueLine();
+        if (string.IsNullOrEmpty(line))
+        {
+            Debug.LogWarning($"[NPC] dialogue line is null or empty for index {dialogueIndex} in {npcName}");
+            EndDialogue(); // ✅ Kalau kosong, langsung close dialogue
+            return;
+        }
+
         currentLineCoroutine = StartCoroutine(TypeLine(
-            GetCurrentDialogueLine(),
+            line,
             dialogueData.npcName,
             dialogueData.npcPortrait,
-            dialogueData.voiceSound,
-            dialogueData.voicePitch,
+            clipToPlay,
+            pitchToUse,
             autoProgress
         ));
-
-        DebugLog($"Displaying Line {dialogueIndex}, AutoProgress: {autoProgress}");
     }
+
+
 
     string GetCurrentDialogueLine()
     {
-        if (dialogueIndex >= 0 && dialogueIndex < dialogueData.dialogueLines.Length)
+        if (hasFinishedDialogue && dialogueData.reInteractLines != null && dialogueIndex < dialogueData.reInteractLines.Length)
+            return dialogueData.reInteractLines[dialogueIndex];
+
+        if (dialogueData.dialogueLines != null && dialogueIndex < dialogueData.dialogueLines.Length)
             return dialogueData.dialogueLines[dialogueIndex];
+
         return "";
     }
 
@@ -367,10 +469,10 @@ public class NPC : MonoBehaviour, IInteractable
         DebugLog($"Player response finished");
     }
 
-
-
     public void EndDialogue()
     {
+        hasFinishedDialogue = true; // ✅ tandai dialog sudah selesai
+
         if (questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
             HandleQuestCompletion(dialogueData.quest);
 
@@ -392,8 +494,6 @@ public class NPC : MonoBehaviour, IInteractable
 
 
     }
-
-
     void HandleQuestCompletion(Quest quest)
     {
         RewardsController.Instance.GiveQuestReward(quest);

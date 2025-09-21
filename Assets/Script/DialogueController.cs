@@ -7,10 +7,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-
 public class DialogueController : MonoBehaviour
 {
-
     // Tambah di dalam DialogueController class:
     public static event Action<NPCDialogue> OnDialogueEnded;
 
@@ -26,8 +24,6 @@ public class DialogueController : MonoBehaviour
     public Sprite playerPortrait;
     public AudioClip playerVoiceClip;
 
-
-    //
     void Awake()
     {
         if(Instance == null) Instance = this; // Initialize the singleton instance
@@ -40,7 +36,6 @@ public class DialogueController : MonoBehaviour
        
     }
 
-    
     // Baru
     public void SetCharacterInfo(string charName, Sprite portrait)
     {
@@ -90,7 +85,4 @@ public class DialogueController : MonoBehaviour
     {
         OnDialogueEnded?.Invoke(dialogue);
     }
-
-
-
 }

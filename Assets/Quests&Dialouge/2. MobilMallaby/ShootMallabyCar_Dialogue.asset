@@ -80,3 +80,9 @@ MonoBehaviour:
   displayMode: 0
   npcBiography: Budi adalah salah satu utusan intel yang ada di Surabaya. Dia di
     sini akan membantumu untuk melaksanakan misi pertamu
+  reInteractLines:
+  - Cari orang yang akan membantumu dan kabur dari sini!
+  reInteractVoiceSounds:
+  - {fileID: 8300000, guid: e6b9bba267bbd1a448fe4a166a12c2ae, type: 3}
+  reInteractVoicePitch:
+  - 1

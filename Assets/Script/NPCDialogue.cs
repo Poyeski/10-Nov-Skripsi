@@ -6,10 +6,7 @@ using System.Collections.Generic;
 // This script defines a ScriptableObject for NPC dialogue in a Unity game.
 [CreateAssetMenu(fileName = "NewNPCDialogue", menuName = "NPC Dialogue")]
 
-
 public class NPCDialogue : ScriptableObject 
-
-
 {
     [Header("Dialogue Type")]
     public bool isDefaultDialogue = false;
@@ -54,10 +51,12 @@ public class NPCDialogue : ScriptableObject
     public string npcBiography; // Biografi NPC untuk halaman deskripsi karakter
 
 
+    [Header("Re-Interact Lines")]
+    [Tooltip("Lines that appear when player interacts again after finishing dialogue")]
+    public string[] reInteractLines;
+    public AudioClip[] reInteractVoiceSounds; // <-- tambahkan
+    public float[] reInteractVoicePitch; // opsional kalau tiap line punya pitch berbeda
 }
-
-
-
 
 public enum CharacterUIDisplayMode
 {
@@ -96,5 +95,4 @@ public class  DialogueChoice
         [Tooltip("Show character UI when visible on camera")]
         OnVisible
     }
-
 }

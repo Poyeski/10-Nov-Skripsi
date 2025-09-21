@@ -63,7 +63,6 @@ public class QuestController : MonoBehaviour
         questUI.UpdateQuestUI();
     }
 
-
     public bool IsQuestActive(string questID) =>activateQuests.Exists(q => q.QuestID == questID); // Check if a quest with the given ID is active
 
     public void CheckInventoryForQuests()
@@ -229,7 +228,6 @@ public class QuestController : MonoBehaviour
         return count;
     }
 
-
     private void OnEnable()
     {
         DialogueController.OnDialogueEnded += HandleDialogueEnded;
@@ -254,7 +252,6 @@ public class QuestController : MonoBehaviour
             Debug.Log($"[QuestController] Quest {dialogue.quest.questName} auto-accepted setelah dialogue end");
         }
     }
-
 
     //--------------------//
     //HANDLER QUEST EVENTS//
@@ -323,7 +320,6 @@ public class QuestController : MonoBehaviour
     }
 
     // 🆕 Handler untuk GameObject langsung
-    // 🆕 Handler untuk GameObject langsung
     private void HandleObjectShotObject(GameObject shotObject)
     {
         Debug.Log($"[QuestController] Event ObjectShotObject untuk {shotObject.name}");
@@ -370,7 +366,6 @@ public class QuestController : MonoBehaviour
                 }
             }
         }
-
         questUI.UpdateQuestUI();
 
     }
@@ -443,8 +438,6 @@ public class QuestController : MonoBehaviour
             CompleteQuest(q); // ✅ tidak error lagi
         }
 
-
-
         // Eksekusi langsung: quest awal hilang, quest cabang masuk
         foreach (var (questAwal, questCabang) in questToProcess)
         {
@@ -457,12 +450,7 @@ public class QuestController : MonoBehaviour
             QuestDescriptionUI.Instance?.SetQuestDetail(questCabang);
             QuestDescriptionUI.Instance?.ShowImage();
         }
-
-
-
         questUI.UpdateQuestUI();
     }
-
-
 }
 
