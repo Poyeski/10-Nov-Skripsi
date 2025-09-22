@@ -271,6 +271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd80093ffebb22d4aafb2b92be760b51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  maxEnemyPerSpawner: 1
   enemyPrefab: {fileID: 4713778498754642673, guid: b606990ed4768514aa5597b162272410, type: 3}
   spawnPoint: {fileID: 1373631807}
   spawnInterval: 1
@@ -952,63 +953,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 112482712}
   m_CullTransparentMesh: 1
---- !u!1001 &131000442
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 34.332005
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3.8264225
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6630645804370583328, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_Name
-      value: IntelNPC (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
 --- !u!1 &164650224
 GameObject:
   m_ObjectHideFlags: 0
@@ -26360,55 +26304,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1296657761}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &806365886
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 806365887}
-  - component: {fileID: 806365888}
-  m_Layer: 0
-  m_Name: EnemyRifleSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &806365887
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806365886}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 4.95, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1667527771}
-  m_Father: {fileID: 1824742580}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &806365888
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806365886}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd80093ffebb22d4aafb2b92be760b51, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  enemyPrefab: {fileID: 7921049824860132762, guid: e2baba7542d27cf498832fb41a11a0d5, type: 3}
-  spawnPoint: {fileID: 1667527771}
-  spawnInterval: 1
-  maxEnemyCount: 1
 --- !u!1 &811206575
 GameObject:
   m_ObjectHideFlags: 0
@@ -30745,6 +30640,8 @@ PlayableDirector:
     value: {fileID: 519420033}
   - key: {fileID: -6983198596854519911, guid: 378a64b2d0072f84faf04929e80af106, type: 2}
     value: {fileID: 309438027}
+  - key: {fileID: -7270978038154212183, guid: 378a64b2d0072f84faf04929e80af106, type: 2}
+    value: {fileID: 0}
   m_ExposedReferences:
     m_References:
     - a8944afd5a7505648bd7703557bc786a: {fileID: 4801449}
@@ -31879,6 +31776,11 @@ MonoBehaviour:
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
+  requireQuest: 0
+  questCheckType: 0
+  questID: 
+  questSO: {fileID: 0}
+  bypassRequirements: 0
 --- !u!61 &1359453612
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -32037,6 +31939,7 @@ MonoBehaviour:
   npcName: Default Name
   npcPortrait: {fileID: 0}
   dialogueData: {fileID: 11400000, guid: 6b23f9b5eecb29d40af86dbf228b93f5, type: 2}
+  defaultDialogue: {fileID: 0}
   enableDebug: 1
 --- !u!61 &1404957884
 BoxCollider2D:
@@ -34051,7 +33954,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 32.053432
+      value: 34.6
       objectReference: {fileID: 0}
     - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -34206,6 +34109,7 @@ MonoBehaviour:
   npcName: Default Name
   npcPortrait: {fileID: 0}
   dialogueData: {fileID: 11400000, guid: 238edaa68cfad9244998a9536a2bec39, type: 2}
+  defaultDialogue: {fileID: 0}
   enableDebug: 1
 --- !u!61 &1657944179
 BoxCollider2D:
@@ -34396,37 +34300,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.006235, y: 0.520134}
   m_EdgeRadius: 0
---- !u!1 &1667527770
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1667527771}
-  m_Layer: 0
-  m_Name: EnemySpawnPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1667527771
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1667527770}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.03, y: -0.19, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 806365887}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1673139573
 GameObject:
   m_ObjectHideFlags: 0
@@ -34774,6 +34647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd80093ffebb22d4aafb2b92be760b51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  maxEnemyPerSpawner: 1
   enemyPrefab: {fileID: 553653980110261505, guid: 3289a53a94a926146b55888134ad4c5b, type: 3}
   spawnPoint: {fileID: 473721503}
   spawnInterval: 5
@@ -34807,7 +34681,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 806365887}
   - {fileID: 14582344}
   - {fileID: 2050770988}
   m_Father: {fileID: 1243940891}
@@ -35441,6 +35314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbf948bcaf3a50247be7d98fce84d4c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::New2EnemyController
+  enemyID: 
   moveSpeed: 2
   health: 50
   gunTransform: {fileID: 1583391463}
@@ -36178,4 +36052,3 @@ SceneRoots:
   - {fileID: 253393430}
   - {fileID: 674520320}
   - {fileID: 1639168267}
-  - {fileID: 131000442}

@@ -58,20 +58,7 @@ public class PlayerAimWeapon : MonoBehaviour
         public Vector3 shootPosition;
     }
 
-    //private void Start()
-    //{
-    //    currentHealth = maxHealth;
-    //    UpdateHealthBar();
-
-    //    if (firePoint == null)
-    //    {
-    //        GameObject firePointObj = new GameObject("FirePoint");
-    //        firePointObj.transform.SetParent(transform);
-    //        firePointObj.transform.localPosition = Vector3.right * 0.5f;
-    //        firePoint = firePointObj.transform;
-    //    }
-    //}
-
+    
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -86,9 +73,10 @@ public class PlayerAimWeapon : MonoBehaviour
         }
     }
 
-
     private void Update()
     {
+        if (PauseController.IsGamePaused) return; // 🔹 Tambah ini
+
         if (mainCamera == null || aimTransform == null) return;
 
         //------
@@ -170,6 +158,8 @@ public class PlayerAimWeapon : MonoBehaviour
 
     public void HandleShoot(InputAction.CallbackContext context)
     {
+        if (PauseController.IsGamePaused) return; // 🔹 Tambah ini
+
         if (!context.performed || Time.time < nextFireTime) return;
         if (mustStopToShoot && playerMovement != null && playerMovement.IsMoving()) return;
 
@@ -293,8 +283,6 @@ public class PlayerAimWeapon : MonoBehaviour
                 healthBarImage.color = Color.red;
         }
     }
-
-
     // ✅ Tambahkan fungsi ini di sini
     public float GetCurrentHealth()
     {

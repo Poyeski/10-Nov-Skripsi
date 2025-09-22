@@ -5,6 +5,9 @@ using System.Linq;
 
 public class New2EnemyController : MonoBehaviour
 {
+    [Header("Enemy Settings")]
+    [SerializeField] public string enemyID; // isi unik manual di Inspector
+
     [Header("General Settings")]
     public float moveSpeed = 2f;
     public float health = 50f;
@@ -61,6 +64,17 @@ public class New2EnemyController : MonoBehaviour
 
     void Start()
     {
+        // cek apakah musuh sudah mati di save
+        if (SaveController.Instance != null)
+        {
+            var enemyData = SaveController.Instance.GetEnemyState(enemyID);
+            if (enemyData != null && enemyData.isDead)
+            {
+                Destroy(gameObject); // langsung hapus
+                return;
+            }
+        }
+
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -84,6 +98,16 @@ public class New2EnemyController : MonoBehaviour
                     currentArea = area;
                     break;
                 }
+            }
+        }
+
+        // 🔹 Tambahan: cek save data apakah enemy sudah mati
+        if (SaveController.Instance != null)
+        {
+            var enemyData = SaveController.Instance.GetEnemyState(gameObject.name);
+            if (enemyData != null && enemyData.isDead)
+            {
+                Destroy(gameObject);
             }
         }
     }
@@ -281,17 +305,6 @@ public class New2EnemyController : MonoBehaviour
         return hit.collider == null;
     }
 
-    //public void TakeDamage(float damage)
-    //{
-    //    health -= damage;
-    //    if (healthBarFill != null)
-    //        healthBarFill.fillAmount = health / 50f;
-
-    //    StartCoroutine(FlashRed());
-
-    //    if (health <= 0) Destroy(gameObject);
-    //}
-
     public void TakeDamage(float damage)
     {
         health -= damage;
@@ -303,12 +316,16 @@ public class New2EnemyController : MonoBehaviour
 
         if (health <= 0)
         {
+            // 🔹 Catat musuh ini sudah mati ke save data
+            //SaveController.Instance?.RegisterEnemyDeath(gameObject.name);
+            SaveController.Instance?.RegisterEnemyDeath(enemyID);// pakai ID unik
+
             QuestEvents.EnemyDefeated(gameObject.name);
             Destroy(gameObject);
         }
+
+
     }
-
-
 
     IEnumerator FlashRed()
     {

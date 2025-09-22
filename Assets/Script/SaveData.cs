@@ -15,6 +15,8 @@ public class SaveData
     public List<QuestProgress> cancelledQuestData; // ⬅ quest yang dibatalkan/bypassed
     public List<string> handinQuestIDs;
 
+
+
     //tambahan dari fauzan
     public string sceneName;
     public int sceneBuildIndex;
@@ -23,12 +25,21 @@ public class SaveData
 
     // Tambahan untuk sistem karakter
     public List<string> knownNPCNames = new();
-}
 
+    // 🔹 Tambahan: daftar musuh
+    public List<EnemySaveData> enemyStates = new List<EnemySaveData>();
+}
 
 [System.Serializable]
 public class ChestSaveData
 {
     public string chestID; // Unique identifier for the chest
     public bool isOpened; // Indicates whether the chest has been opened
+}
+
+[System.Serializable]
+public class EnemySaveData
+{
+    public string enemyID; // unik per musuh
+    public bool isDead;
 }
