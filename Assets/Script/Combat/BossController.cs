@@ -5,6 +5,9 @@ using System.Linq;
 
 public class BossController : MonoBehaviour
 {
+    [Header("Enemy Settings")]
+    [SerializeField] public string bossID; // isi unik manual di Inspector
+
     [Header("General Settings")]
     public float moveSpeed = 2f;
     public float health = 100f; // Boss lebih tebal

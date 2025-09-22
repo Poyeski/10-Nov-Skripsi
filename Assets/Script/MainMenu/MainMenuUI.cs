@@ -30,6 +30,9 @@ public class MainMenuUI : MonoBehaviour
     // === NEW GAME ===
     public void OnNewGame()
     {
+        // Sebelum Load scene firstLevelScene
+        // pastikan hapus player atau enemy yang DDOL lama
+        CleanupPersistentObjects();
         StartCoroutine(NewGameRoutine());
     }
 
@@ -122,6 +125,25 @@ public class MainMenuUI : MonoBehaviour
         for (int i = 0; i < SceneManager.sceneCount; i++)
             if (SceneManager.GetSceneAt(i).name == name) return true;
         return false;
+    }
+
+    private void CleanupPersistentObjects()
+    {
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) Destroy(player);
+
+        var allies = GameObject.FindGameObjectsWithTag("Ally");
+        foreach (var a in allies) Destroy(a);
+
+        var enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        foreach (var e in enemies) Destroy(e);
+
+        // opsional: destroy VIP juga
+        var vip = GameObject.FindGameObjectsWithTag("VIP");
+        foreach (var e in vip) Destroy(e);
+
+        var boss = GameObject.FindGameObjectsWithTag("Boss");
+        foreach (var e in boss) Destroy(e);
     }
 
     [System.Serializable]

@@ -136,6 +136,22 @@ public class SaveController : MonoBehaviour
                 knownNPCNames = CharacterUIController.Instance.GetKnownNPCNames() // <-- ini ditambahkan
             };
 
+            // restore musuh
+            New2EnemyController[] enemies = FindObjectsOfType<New2EnemyController>();
+            foreach (var enemy in enemies)
+            {
+                var enemyData = currentData.enemyStates.Find(e => e.enemyID == enemy.enemyID);
+                if (enemyData != null)
+                {
+                    enemy.gameObject.SetActive(!enemyData.isDead); //comment: nonaktifkan jika mati
+                    enemy.transform.position = enemyData.position; //comment: apply posisi terakhir
+                }
+                else
+                {
+                    enemy.gameObject.SetActive(true); //comment: default aktif jika tidak ada di save
+                }
+            }
+
             Debug.Log($"[SaveGame] Inventory items saved: {InventoryController.Instance.GetInventoryItems().Count}");
             foreach (var data in InventoryController.Instance.GetInventoryItems())
             {
@@ -204,7 +220,7 @@ public class SaveController : MonoBehaviour
                 }
             }
             CinemachineConfiner2D confiner = FindFirstObjectByType<CinemachineConfiner2D>(); // Find the first CinemachineConfiner2D in the scene
-         
+
             if (confiner != null)
             {
                 //GameObject boundaryObject = GameObject.Find(saveData.mapBoundary);
@@ -214,7 +230,7 @@ public class SaveController : MonoBehaviour
                 //BoxCollider2D savedMapBoundary = GameObject.Find(saveData.mapBoundary)?.GetComponent<BoxCollider2D>(); // Find the saved map boundary by name and get its BoxCollider2D component
                 BoxCollider2D savedMapBoundary = GameObject.Find(currentData.mapBoundary)?.GetComponent<BoxCollider2D>(); // Find the saved map boundary by name and get its BoxCollider2D component
                 MapController_Dynamic.Instance?.GenerateMap(savedMapBoundary); // Generate the map based on the current area
-               
+
                 if (boundaryObject != null)
                 {
                     Collider2D newBoundary = boundaryObject.GetComponent<Collider2D>();
@@ -262,14 +278,20 @@ public class SaveController : MonoBehaviour
             //StartCoroutine(RestoreCharacterList(saveData.knownNPCNames ?? new List<string>()));
             StartCoroutine(RestoreCharacterList(currentData.knownNPCNames ?? new List<string>()));
 
-            // 🔹 Restore enemy states setelah karakter NPC
+            // 🔹 REVISI: disable enemy yang sudah mati berdasarkan enemyID
+            // restore musuh
             New2EnemyController[] enemies = FindObjectsOfType<New2EnemyController>();
             foreach (var enemy in enemies)
             {
-                var enemyData = GetEnemyState(enemy.enemyID);
-                if (enemyData != null && enemyData.isDead)
+                var enemyData = currentData.enemyStates.Find(e => e.enemyID == enemy.enemyID);
+                if (enemyData != null)
                 {
-                    Destroy(enemy.gameObject);
+                    enemy.gameObject.SetActive(!enemyData.isDead); //comment: nonaktifkan jika mati
+                    enemy.transform.position = enemyData.position; //comment: apply posisi terakhir
+                }
+                else
+                {
+                    enemy.gameObject.SetActive(true); //comment: default aktif jika tidak ada di save
                 }
             }
         }
@@ -335,21 +357,18 @@ public class SaveController : MonoBehaviour
 
     public EnemySaveData GetEnemyState(string enemyID)
     {
+        // 🔹 REVISI: ini sudah benar, memastikan cari berdasarkan ID statis
         return currentData.enemyStates.FirstOrDefault(e => e.enemyID == enemyID);
     }
 
     public void RegisterEnemyDeath(string enemyID)
     {
-        // cari musuh di list
+        // 🔹 REVISI: jika musuh mati, langsung update save
         var existing = currentData.enemyStates.FirstOrDefault(e => e.enemyID == enemyID);
         if (existing == null)
-        {
             currentData.enemyStates.Add(new EnemySaveData { enemyID = enemyID, isDead = true });
-        }
         else
-        {
             existing.isDead = true;
-        }
 
         SaveGame(); // langsung save biar aman
     }

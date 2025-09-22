@@ -5,6 +5,9 @@ using System.Linq;
 
 public class AllyController : MonoBehaviour
 {
+    [Header("Enemy Settings")]
+    [SerializeField] public string allyID; // isi unik manual di Inspector
+
     [Header("General Settings")]
     public float moveSpeed = 2f;
     public float health = 50f;

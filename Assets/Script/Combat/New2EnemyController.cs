@@ -1,12 +1,14 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
+using System.Runtime.ConstrainedExecution;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class New2EnemyController : MonoBehaviour
 {
     [Header("Enemy Settings")]
     [SerializeField] public string enemyID; // isi unik manual di Inspector
+    private bool isDead = false;
 
     [Header("General Settings")]
     public float moveSpeed = 2f;
@@ -62,17 +64,21 @@ public class New2EnemyController : MonoBehaviour
     public float flashDuration = 0.1f; // durasi warna merah
     private Color originalColor;       // simpan warna asli
 
+    void Awake()
+    {
+        // 🔹 REVISI: jangan selalu generate ID baru di runtime kalau pakai UniqueIDGenerator di Editor
+        // Jika kosong, generate baru (misal object baru runtime), tapi ID seharusnya sudah statis dari Editor
+        if (string.IsNullOrEmpty(enemyID))
+            enemyID = $"{gameObject.scene.name}_{gameObject.name}_{System.Guid.NewGuid()}"; //comment: biar ID statis jangan selalu generate di runtime
+    }
+
     void Start()
     {
-        // cek apakah musuh sudah mati di save
-        if (SaveController.Instance != null)
+        // 🔹 REVISI: cek SaveController untuk state musuh / boss / ally / vip
+        var enemyData = SaveController.Instance?.GetEnemyState(enemyID); //comment: ambil berdasarkan enemyID statis
+        if (enemyData != null && enemyData.isDead)
         {
-            var enemyData = SaveController.Instance.GetEnemyState(enemyID);
-            if (enemyData != null && enemyData.isDead)
-            {
-                Destroy(gameObject); // langsung hapus
-                return;
-            }
+            gameObject.SetActive(false); // langsung nonaktif
         }
 
         rb = GetComponent<Rigidbody2D>();
@@ -102,14 +108,14 @@ public class New2EnemyController : MonoBehaviour
         }
 
         // 🔹 Tambahan: cek save data apakah enemy sudah mati
-        if (SaveController.Instance != null)
-        {
-            var enemyData = SaveController.Instance.GetEnemyState(gameObject.name);
-            if (enemyData != null && enemyData.isDead)
-            {
-                Destroy(gameObject);
-            }
-        }
+        //if (SaveController.Instance != null)
+        //{
+        //    var enemyData = SaveController.Instance.GetEnemyState(gameObject.name);
+        //    if (enemyData != null && enemyData.isDead)
+        //    {
+        //        Destroy(gameObject);
+        //    }
+        //}
     }
 
     void Update()
@@ -307,6 +313,8 @@ public class New2EnemyController : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (isDead) return;
+
         health -= damage;
 
         if (healthBarFill != null)
@@ -315,16 +323,23 @@ public class New2EnemyController : MonoBehaviour
         StartCoroutine(FlashRed()); // 🔹 Tambahkan efek flash red
 
         if (health <= 0)
-        {
-            // 🔹 Catat musuh ini sudah mati ke save data
-            //SaveController.Instance?.RegisterEnemyDeath(gameObject.name);
-            SaveController.Instance?.RegisterEnemyDeath(enemyID);// pakai ID unik
+        {  
+            Die();
 
             QuestEvents.EnemyDefeated(gameObject.name);
-            Destroy(gameObject);
+            //Destroy(gameObject);
         }
+    }
 
+    private void Die()
+    {
+        isDead = true;
 
+        // 🔹 REVISI: update save agar musuh mati tetap tersimpan
+        SaveController.Instance?.RegisterEnemyDeath(enemyID);
+
+        // 🔹 REVISI: jangan Destroy, tapi disable agar load game bisa check ID
+        gameObject.SetActive(false);
     }
 
     IEnumerator FlashRed()

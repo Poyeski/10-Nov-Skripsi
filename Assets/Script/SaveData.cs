@@ -42,4 +42,5 @@ public class EnemySaveData
 {
     public string enemyID; // unik per musuh
     public bool isDead;
+    public Vector3 position; //comment: simpan posisi musuh
 }
