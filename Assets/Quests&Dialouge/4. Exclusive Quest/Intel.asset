@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: Intel
   m_EditorClassIdentifier: Assembly-CSharp::Quest
+  completionMode: 0
   questID: Intel
   questName: Intel
   description: Ambil 3 Potion untuk persiapan perang
@@ -35,5 +36,5 @@ MonoBehaviour:
   setFlagValue: 1
   mutuallyExclusiveQuests:
   - {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
-  cancelType: 2
+  cancelType: 1
   hideOnComplete: 0
