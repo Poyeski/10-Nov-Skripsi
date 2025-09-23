@@ -11,7 +11,6 @@ public class NPCDialogue : ScriptableObject
     [Header("Dialogue Type")]
     public bool isDefaultDialogue = false;
 
-
     [Header("Dialogue Conditions")]
     public QuestFlag requiredFlag;     // Flag yang harus ada
     public bool requiredFlagValue = true;
@@ -21,10 +20,16 @@ public class NPCDialogue : ScriptableObject
     public bool setFlagValue = true;
 
     [Header("Quest Requirement")]
-    public Quest requiredQuest;            // Quest yang harus ada
-    public bool requireQuestCompleted = true; // True = harus completed, False = cukup active
-
-
+    public Quest requiredQuest;               
+    public QuestRequirementMode requirementMode = QuestRequirementMode.None;
+    public enum QuestRequirementMode
+    {
+        None,       // Tidak butuh quest sama sekali
+        Active,     // Dialogue hanya muncul kalau quest sedang aktif
+        Completed   // Dialogue hanya muncul kalau quest sudah di-hand-in (handed in)
+    }
+    [Header("Quest Talk Settings")]
+    public string questTalkID; // ID untuk quest TalkNPC, default = npcName
     public string npcName; // Name of the NPC
     public Sprite npcPortrait; // Portrait of the NPC
     public string[] dialogueLines; // Array of dialogue lines

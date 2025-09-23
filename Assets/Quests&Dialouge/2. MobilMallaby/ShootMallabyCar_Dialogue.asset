@@ -18,7 +18,8 @@ MonoBehaviour:
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
   requiredQuest: {fileID: 0}
-  requireQuestCompleted: 0
+  requirementMode: 0
+  questTalkID: Budi
   npcName: Budi
   npcPortrait: {fileID: -6158701302202823355, guid: d8103162fc9ac684197a353a15b17cee, type: 3}
   dialogueLines:

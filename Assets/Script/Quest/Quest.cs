@@ -13,9 +13,7 @@ public enum CancelType
 [CreateAssetMenu(fileName = "New Quest", menuName = "Quest")]
 public class Quest : ScriptableObject
 {
-    [Header("Quest Flags")]
-    public QuestFlag setFlagOnComplete; // optional
-    public bool setFlagValue = true;
+    
 
     public string questID;
     public string questName;
@@ -27,6 +25,13 @@ public class Quest : ScriptableObject
     public List<Quest> prerequisiteQuests;
 
     public bool isSecret;
+
+    [Header("Completion Settings")]
+    public bool requireHandIn = true; // default true = harus ke NPC
+
+    [Header("Quest Flags")]
+    public QuestFlag setFlagOnComplete; // optional
+    public bool setFlagValue = true;
 
     [Header("Mutually Exclusive Quests")]
     public List<Quest> mutuallyExclusiveQuests;
@@ -58,10 +63,8 @@ public class QuestObjective
     public GameObject targetObject; // lama (opsional)
     public string targetID; // 🆕 ID unik untuk quest target
 
-
     public bool isCompleted => currentAmount >= requiredAmount;
 }
-
 
 public enum ObjectiveType
 {
@@ -75,7 +78,6 @@ public enum ObjectiveType
     TalkNPC,
     Custom
 }
-
 
 [System.Serializable]
 public class QuestProgress
@@ -113,7 +115,6 @@ public class QuestProgress
     }
 
     //public bool IsCompleted => objectives.TrueForAll(o => o.isCompleted); //Check if all objectives are completed
-
     public string QuestID => quest.questID; //Get the quest ID
 }
 

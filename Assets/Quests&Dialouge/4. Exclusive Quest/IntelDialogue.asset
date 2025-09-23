@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
   m_Name: IntelDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
   requiredFlag: {fileID: 0}
   requiredFlagValue: 1
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
   requiredQuest: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
-  requireQuestCompleted: 1
-  npcName: Intel
+  requirementMode: 1
+  questTalkID: IntelNPC
+  npcName: IntelNPC
   npcPortrait: {fileID: -7527145504033472756, guid: 1bcdd74e0bfbf8843b9474a9da0deb2a, type: 3}
   dialogueLines:
   - Hei, bisa bantu
@@ -50,3 +52,8 @@ MonoBehaviour:
   quest: {fileID: 11400000, guid: 875390d5be5a8f24691a340c91fb3f3e, type: 2}
   displayMode: 0
   npcBiography: Intel dari Jakarta
+  reInteractLines: []
+  reInteractVoiceSounds: []
+  reInteractVoicePitch: []
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1

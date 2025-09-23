@@ -12,9 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: TKR
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  setFlagOnComplete: {fileID: 0}
-  setFlagValue: 1
-  questID: TKRtdeee8205-98c7-4b0e-bc6a-b0eb17a85afb
+  questID: TKR
   questName: TKR
   description: Ambil 3 Hearth Potion untuk persiapan perah
   questImage: {fileID: 0}
@@ -33,6 +31,10 @@ MonoBehaviour:
   prerequisiteQuests:
   - {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
   isSecret: 0
+  requireHandIn: 1
+  setFlagOnComplete: {fileID: 0}
+  setFlagValue: 1
   mutuallyExclusiveQuests:
   - {fileID: 11400000, guid: 875390d5be5a8f24691a340c91fb3f3e, type: 2}
   cancelType: 2
+  hideOnComplete: 0

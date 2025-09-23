@@ -6,11 +6,12 @@
 
 // note: dialogueData sekarang digunakan sebagai penyimpanan dialogue sebenaranya yang seharusnya temporary
 
-using UnityEngine;
 using System.Collections;
 using TMPro;
-using UnityEngine.UI;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using static NPCDialogue;
 
 public class NPC : MonoBehaviour, IInteractable
 {
@@ -125,7 +126,16 @@ public class NPC : MonoBehaviour, IInteractable
             }
             else
             {
-                NextLine();
+                //NextLine();
+                // REVISI: cek apakah line terakhir
+                if (dialogueIndex >= currentDialogueData.dialogueLines.Length - 1)
+                {
+                    EndDialogue(); // trigger quest TalkNPC
+                }
+                else
+                {
+                    NextLine(); // lanjut ke line berikutnya
+                }
             }
         }
     }
@@ -185,9 +195,23 @@ public class NPC : MonoBehaviour, IInteractable
         if (dialogueData != null && dialogueData.requiredQuest != null)
         {
             string reqQuestID = dialogueData.requiredQuest.questID;
-            bool questOk = dialogueData.requireQuestCompleted
-                ? QuestController.Instance.IsQuestHandedIn(reqQuestID) // ✅ pakai HandedIn, bukan Completed
-                : QuestController.Instance.IsQuestActive(reqQuestID) || QuestController.Instance.IsQuestCompleted(reqQuestID);
+            bool questOk = false;
+
+            switch (dialogueData.requirementMode)
+            {
+                case QuestRequirementMode.Active:
+                    questOk = QuestController.Instance.IsQuestActive(reqQuestID);
+                    break;
+
+                case QuestRequirementMode.Completed:
+                    questOk = QuestController.Instance.IsQuestHandedIn(reqQuestID);
+                    break;
+
+                case QuestRequirementMode.None:
+                default:
+                    questOk = true; // tidak ada syarat quest
+                    break;
+            }
 
             if (!questOk)
             {
@@ -195,6 +219,7 @@ public class NPC : MonoBehaviour, IInteractable
                 else return null;
             }
         }
+
 
         // ✅ Periksa flag requirement
         if (dialogueData != null && dialogueData.requiredFlag != null)
@@ -529,6 +554,10 @@ public class NPC : MonoBehaviour, IInteractable
                 Debug.Log($"[NPC] Quest {currentDialogueData.questOnDialogueComplete.questID} diberikan setelah END dialogue");
             }
         }
+
+        // 🔹 REVISI: kirim ID questTalk yang sesuai, bukan npcName
+        string talkID = currentDialogueData?.questTalkID ?? npcName; // ✅ kalau ada questTalkID pakai itu
+        QuestEvents.OnNPCTalked?.Invoke(talkID);
 
         // Tentukan quest yang relevan
         Quest endedQuest = currentQuest ?? currentDialogueData?.quest;

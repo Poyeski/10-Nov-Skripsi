@@ -12,8 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: LariDariMallaby
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  setFlagOnComplete: {fileID: 0}
-  setFlagValue: 1
   questID: LariDariMallaby
   questName: LariDariMallaby
   description: LariDariMallaby
@@ -29,6 +27,9 @@ MonoBehaviour:
   questRewards: []
   prerequisiteQuests: []
   isSecret: 0
+  requireHandIn: 0
+  setFlagOnComplete: {fileID: 0}
+  setFlagValue: 1
   mutuallyExclusiveQuests: []
   cancelType: 0
   hideOnComplete: 1

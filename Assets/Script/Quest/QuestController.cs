@@ -55,6 +55,9 @@ public class QuestController : MonoBehaviour
 
                 else if (obj.type == ObjectiveType.ProtectVIPAndDefeatBoss)
                     obj.requiredAmount = CountObjectsInCurrentArea("Boss");
+
+                if (obj.type == ObjectiveType.TalkNPC)
+                    obj.currentAmount = 0;
             }
         }
         activateQuests.Add(progress);
@@ -154,9 +157,21 @@ public class QuestController : MonoBehaviour
         if (toRemove != null && toRemove.IsCompleted) // ✅ cek IsCompleted
         {
             activateQuests.Remove(toRemove);
-            handinQuestIDs.Add(quest.questID);
+            //handinQuestIDs.Add(quest.questID);
 
-            QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
+            //QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
+            if (quest.requireHandIn)
+            {
+                // COMMENT: Quest butuh hand-in ke NPC → masuk ke daftar handinQuestIDs
+                handinQuestIDs.Add(quest.questID);
+                Debug.Log($"[QuestController] Quest {quest.questName} selesai, menunggu hand-in ke NPC");
+            }
+            else
+            {
+                // COMMENT: Auto complete langsung tanpa perlu NPC
+                QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
+                Debug.Log($"[QuestController] Quest {quest.questName} auto-completed tanpa hand-in");
+            }
         }
 
         if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
@@ -384,17 +399,30 @@ public class QuestController : MonoBehaviour
             {
                 if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID == npcID && !obj.isCompleted)
                 {
-                    obj.currentAmount = obj.requiredAmount;
+                    obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount); // REVISI: naik +1 saja
                     questJustCompleted = true;
-                    Debug.Log($"[HandleNPCTalked] Objective '{obj.description}' ({npcID}) completed untuk quest '{quest.quest.questName}'");
+                    Debug.Log($"[HandleNPCTalked] Objective '{obj.description}' ({npcID}) progress: {obj.currentAmount}/{obj.requiredAmount}");
                 }
             }
 
             // Setelah objective TalkNPC selesai
             if (questJustCompleted)
             {
-                // 🔹 TAMBAHAN: panggil CompleteQuest agar quest hilang dari UI
-                CompleteQuest(quest.quest); // ✅ Ditambah
+                //// 🔹 TAMBAHAN: panggil CompleteQuest agar quest hilang dari UI
+                //CompleteQuest(quest.quest); // ✅ Ditambah
+
+                if (quest.quest.requireHandIn)
+                {
+                    // Kalau quest butuh hand-in → masuk ke daftar hand-in, belum auto complete
+                    handinQuestIDs.Add(quest.quest.questID);
+                    Debug.Log($"[HandleNPCTalked] Quest '{quest.quest.questName}' selesai, menunggu hand-in ke NPC quest giver.");
+                }
+                else
+                {
+                    // Kalau tidak butuh hand-in → langsung complete
+                    CompleteQuest(quest.quest);
+                    Debug.Log($"[HandleNPCTalked] Quest '{quest.quest.questName}' auto-complete tanpa hand-in.");
+                }
             }
 
             // Kalau quest ini punya cabang

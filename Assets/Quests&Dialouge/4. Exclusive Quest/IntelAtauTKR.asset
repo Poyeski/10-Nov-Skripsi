@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: IntelAtauTKR
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questID: IntelAtauTKRce4c57f5-0f92-40cf-811f-4969e04d6f71
+  questID: IntelAtauTKR
   questName: Intel Atau TKR
   description: Pilih untuk bertemu Intel dari Jakarta atau Pimpinan TKR Surabaya
   questImage: {fileID: 0}
@@ -35,10 +35,13 @@ MonoBehaviour:
   - type: 0
     rewardID: 3
     amount: 2
-  prerequisiteQuests:
-  - {fileID: 11400000, guid: 5a6559a4013bd7c48a1ace50a7eec2f5, type: 2}
+  prerequisiteQuests: []
   isSecret: 0
+  requireHandIn: 0
+  setFlagOnComplete: {fileID: 0}
+  setFlagValue: 1
   mutuallyExclusiveQuests:
-  - {fileID: 11400000, guid: 875390d5be5a8f24691a340c91fb3f3e, type: 2}
-  - {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
   cancelType: 2
+  hideOnComplete: 0

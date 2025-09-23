@@ -12,9 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: Intel
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  setFlagOnComplete: {fileID: 0}
-  setFlagValue: 1
-  questID: Intelfea5fd06-2924-49f4-806a-69d25e94921e
+  questID: Intel
   questName: Intel
   description: Ambil 3 Potion untuk persiapan perang
   questImage: {fileID: 0}
@@ -33,6 +31,10 @@ MonoBehaviour:
   prerequisiteQuests:
   - {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
   isSecret: 0
+  requireHandIn: 1
+  setFlagOnComplete: {fileID: 0}
+  setFlagValue: 1
   mutuallyExclusiveQuests:
   - {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
   cancelType: 2
+  hideOnComplete: 0

@@ -18,7 +18,8 @@ MonoBehaviour:
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
   requiredQuest: {fileID: 11400000, guid: e5c508f339ccd8d4186180f09d2bf85d, type: 2}
-  requireQuestCompleted: 1
+  requirementMode: 2
+  questTalkID: ExclusiveNPC
   npcName: ExclusiveNPC
   npcPortrait: {fileID: -6158701302202823355, guid: aaa493fb7d4c60943b35f1a65e8005b9, type: 3}
   dialogueLines:
@@ -58,3 +59,5 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
   reInteractVoicePitch:
   - 1
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1
