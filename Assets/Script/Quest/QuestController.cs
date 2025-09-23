@@ -35,6 +35,56 @@ public class QuestController : MonoBehaviour
 
     public void AcceptQuest(Quest quest)
     {
+        //if (IsQuestActive(quest.questID)) return;
+
+        //QuestProgress progress = new QuestProgress(quest);
+
+        //// 🔹 Fitur Tambahan: Auto-set jumlah musuh jika requiredAmount = 0
+        //foreach (var obj in progress.objectives)
+        //{
+        //    if (obj.requiredAmount == 0)
+        //    {
+        //        if (obj.type == ObjectiveType.DefeatEnemy)
+        //            obj.requiredAmount = CountObjectsInCurrentArea("Enemy");
+
+        //        else if (obj.type == ObjectiveType.DefeatBoss)
+        //            obj.requiredAmount = CountObjectsInCurrentArea("Boss");
+
+        //        else if (obj.type == ObjectiveType.ProtectVIPAndDefeatEnemies)
+        //            obj.requiredAmount = CountObjectsInCurrentArea("Enemy");
+
+        //        else if (obj.type == ObjectiveType.ProtectVIPAndDefeatBoss)
+        //            obj.requiredAmount = CountObjectsInCurrentArea("Boss");
+
+        //        if (obj.type == ObjectiveType.TalkNPC)
+        //            obj.currentAmount = 0;
+        //    }
+        //}
+        //activateQuests.Add(progress);
+
+        //CheckInventoryForQuests();
+        //questUI.UpdateQuestUI();
+        // COMMENT: Guard - jangan accept quest yang sudah hand-in atau sudah dibypass/cancelled
+        if (IsQuestHandedIn(quest.questID))
+        {
+            Debug.Log($"[QuestController] Tidak bisa accept {quest.questName} karena sudah handed-in.");
+            return;
+        }
+
+        // jika sudah ada flag bypassed, jangan accept lagi
+        if (QuestFlagManager.Instance.GetFlag($"quest_{quest.questID}_bypassed"))
+        {
+            Debug.Log($"[QuestController] Tidak bisa accept {quest.questName} karena sudah bypassed (flag).");
+            return;
+        }
+
+        // jika quest sudah di cancelledQuests list, jangan accept
+        if (cancelledQuests.Any(c => c.quest.questID == quest.questID))
+        {
+            Debug.Log($"[QuestController] Tidak bisa accept {quest.questName} karena sudah dibatalkan/bypassed.");
+            return;
+        }
+
         if (IsQuestActive(quest.questID)) return;
 
         QuestProgress progress = new QuestProgress(quest);
@@ -154,42 +204,91 @@ public class QuestController : MonoBehaviour
     public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
     {
         QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
-        if (toRemove != null && toRemove.IsCompleted) // ✅ cek IsCompleted
-        {
-            activateQuests.Remove(toRemove);
-            //handinQuestIDs.Add(quest.questID);
 
-            //QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
+        bool consideredCompleted = false;
+
+        // COMMENT: Jika quest ada di active list dan IsCompleted => normal completed
+        if (toRemove != null && toRemove.IsCompleted)
+        {
+            consideredCompleted = true;
+        }
+        else if (toRemove != null && quest.completionMode == QuestCompletionMode.Any)
+        {
+            // COMMENT: special mode 'Any' -> complete if any objective isCompleted
+            if (toRemove.objectives.Any(o => o.isCompleted))
+                consideredCompleted = true;
+        }
+        else
+        {
+            // COMMENT: Fallback: if no active quest progress but quest flagged completed (handed in) or flagged by name
+            // we do not auto-complete here — only active quests are processed
+        }
+
+        if (consideredCompleted && toRemove != null)
+        {
+            // COMMENT: Remove from active quests
+            activateQuests.Remove(toRemove);
+
+            // COMMENT: Handle hand-in vs auto-complete
             if (quest.requireHandIn)
             {
-                // COMMENT: Quest butuh hand-in ke NPC → masuk ke daftar handinQuestIDs
                 handinQuestIDs.Add(quest.questID);
                 Debug.Log($"[QuestController] Quest {quest.questName} selesai, menunggu hand-in ke NPC");
             }
             else
             {
-                // COMMENT: Auto complete langsung tanpa perlu NPC
                 QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
                 Debug.Log($"[QuestController] Quest {quest.questName} auto-completed tanpa hand-in");
             }
         }
 
+
+        // COMMENT: Proses mutually exclusive quests (bypass/cancel)
         if (quest.mutuallyExclusiveQuests != null && quest.mutuallyExclusiveQuests.Count > 0)
         {
             foreach (var exclQuest in quest.mutuallyExclusiveQuests)
             {
+                // COMMENT: Skip cabang yang dipilih (jika ada)
                 if (questCabangDipilih != null && exclQuest.questID == questCabangDipilih.questID)
-                    continue; // skip quest cabang
+                    continue;
 
+                // Try find if that exclusive quest is active
                 QuestProgress exclToRemove = activateQuests.Find(q => q.QuestID == exclQuest.questID);
+
                 if (exclToRemove != null)
                 {
+                    // COMMENT: if active -> mark cancelType on the quest instance, move to cancelledQuests
                     if (exclToRemove.quest.cancelType == CancelType.None)
                         exclToRemove.quest.cancelType = CancelType.Bypassed;
 
                     activateQuests.Remove(exclToRemove);
                     cancelledQuests.Add(exclToRemove);
                     QuestFlagManager.Instance.SetFlag($"quest_{exclQuest.questID}_bypassed", true);
+
+                    Debug.Log($"[QuestController] Exclusive quest {exclQuest.questName} removed (Bypassed)");
+                }
+                else
+                {
+                    // COMMENT: If exclusives not active, optionally add a placeholder to cancelledQuests so UI/state can show it's bypassed.
+                    // This avoids the situation where user still can accept the other branch unexpectedly.
+                    // Only add placeholder if not already in cancelledQuests or handin list
+                    bool alreadyCancelled = cancelledQuests.Any(c => c.quest.questID == exclQuest.questID);
+                    bool alreadyHanded = handinQuestIDs.Contains(exclQuest.questID);
+                    bool alreadyFlaggedBypassed = QuestFlagManager.Instance.GetFlag($"quest_{exclQuest.questID}_bypassed");
+
+                    if (!alreadyCancelled && !alreadyHanded && !alreadyFlaggedBypassed)
+                    {
+                        QuestProgress placeholder = new QuestProgress(exclQuest);
+                        placeholder.objectives.ForEach(o => o.currentAmount = 0); // reset progress for placeholder
+                                                                                  // mark placeholder cancel type on the quest SO (affects UI labeling)
+                        if (placeholder.quest.cancelType == CancelType.None)
+                            placeholder.quest.cancelType = CancelType.Bypassed;
+
+                        cancelledQuests.Add(placeholder);
+                        QuestFlagManager.Instance.SetFlag($"quest_{exclQuest.questID}_bypassed", true);
+
+                        Debug.Log($"[QuestController] Exclusive quest (not active) {exclQuest.questName} marked Bypassed (placeholder added)");
+                    }
                 }
             }
         }
@@ -384,97 +483,202 @@ public class QuestController : MonoBehaviour
 
     private void HandleNPCTalked(string npcID)
     {
+        //Debug.Log($"[HandleNPCTalked] Player berbicara dengan NPC ID: {npcID}");
+
+        //List<(Quest questAwal, Quest questCabang)> questToProcess = new();
+
+        //List<Quest> questsToComplete = new();
+
+        //foreach (var quest in activateQuests.ToList())
+        //{
+        //    bool questJustCompleted = false;
+
+        //    // Tandai objektif yang cocok complete
+        //    foreach (var obj in quest.objectives)
+        //    {
+        //        if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID == npcID && !obj.isCompleted)
+        //        {
+        //            obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount); // REVISI: naik +1 saja
+        //            questJustCompleted = true;
+        //            Debug.Log($"[HandleNPCTalked] Objective '{obj.description}' ({npcID}) progress: {obj.currentAmount}/{obj.requiredAmount}");
+        //        }
+        //    }
+
+        //    // Setelah objective TalkNPC selesai
+        //    if (questJustCompleted)
+        //    {
+        //        //// 🔹 TAMBAHAN: panggil CompleteQuest agar quest hilang dari UI
+        //        //CompleteQuest(quest.quest); // ✅ Ditambah
+
+        //        if (quest.quest.requireHandIn)
+        //        {
+        //            // Kalau quest butuh hand-in → masuk ke daftar hand-in, belum auto complete
+        //            handinQuestIDs.Add(quest.quest.questID);
+        //            Debug.Log($"[HandleNPCTalked] Quest '{quest.quest.questName}' selesai, menunggu hand-in ke NPC quest giver.");
+        //        }
+        //        else
+        //        {
+        //            // Kalau tidak butuh hand-in → langsung complete
+        //            CompleteQuest(quest.quest);
+        //            Debug.Log($"[HandleNPCTalked] Quest '{quest.quest.questName}' auto-complete tanpa hand-in.");
+        //        }
+        //    }
+
+        //    // Kalau quest ini punya cabang
+        //    if (questJustCompleted &&
+        //        quest.quest.mutuallyExclusiveQuests != null &&
+        //        quest.quest.mutuallyExclusiveQuests.Count > 0)
+        //    {
+        //        Quest questCabang = null;
+
+        //        // Cari quest cabang berdasarkan nama NPC
+        //        questCabang = quest.quest.mutuallyExclusiveQuests
+        //            .FirstOrDefault(q => q.questName.Replace(" ", "").ToLower().Contains(npcID.Replace("NPC", "").ToLower()));
+
+        //        // Kalau belum ketemu, coba match dengan objektif TalkNPC di quest cabang
+        //        if (questCabang == null)
+        //        {
+        //            questCabang = quest.quest.mutuallyExclusiveQuests
+        //                .FirstOrDefault(q => q.objectives.Any(o => o.type == ObjectiveType.TalkNPC && o.objectiveID == npcID));
+        //        }
+
+        //        // Kalau tetap null, fallback ke default
+        //        if (questCabang == null)
+        //        {
+        //            questCabang = quest.quest.mutuallyExclusiveQuests.FirstOrDefault();
+        //            Debug.LogWarning($"[HandleNPCTalked] Tidak bisa menemukan quest cabang spesifik untuk NPC {npcID}. Default: {questCabang?.questName}");
+        //        }
+
+        //        if (questCabang != null)
+        //        {
+        //            questToProcess.Add((quest.quest, questCabang));
+        //        }
+        //    }
+        //}
+
+        //// Setelah loop
+        //foreach (var q in questsToComplete)
+        //{
+        //    CompleteQuest(q); // ✅ tidak error lagi
+        //}
+
+        //// Eksekusi langsung: quest awal hilang, quest cabang masuk
+        //foreach (var (questAwal, questCabang) in questToProcess)
+        //{
+        //    Debug.Log($"[HandleNPCTalked] Ganti quest '{questAwal.questName}' ➡ '{questCabang.questName}'");
+
+        //    CompleteQuest(questAwal, questCabang);
+        //    AcceptQuest(questCabang);
+
+        //    // Auto switch UI
+        //    QuestDescriptionUI.Instance?.SetQuestDetail(questCabang);
+        //    QuestDescriptionUI.Instance?.ShowImage();
+        //}
+
         Debug.Log($"[HandleNPCTalked] Player berbicara dengan NPC ID: {npcID}");
 
+        // List untuk menampung quest cabang yang akan diproses setelah loop utama
         List<(Quest questAwal, Quest questCabang)> questToProcess = new();
 
-        List<Quest> questsToComplete = new();
-
-        foreach (var quest in activateQuests.ToList())
+        foreach (var quest in activateQuests.ToList()) // QuestProgress
         {
-            bool questJustCompleted = false;
+            bool thisObjectiveProgressed = false;
 
-            // Tandai objektif yang cocok complete
+            // Tandai objektif yang cocok naik progress (+1)
             foreach (var obj in quest.objectives)
             {
                 if (obj.type == ObjectiveType.TalkNPC && obj.objectiveID == npcID && !obj.isCompleted)
                 {
-                    obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount); // REVISI: naik +1 saja
-                    questJustCompleted = true;
+                    obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount);
+                    thisObjectiveProgressed = true;
                     Debug.Log($"[HandleNPCTalked] Objective '{obj.description}' ({npcID}) progress: {obj.currentAmount}/{obj.requiredAmount}");
                 }
             }
 
-            // Setelah objective TalkNPC selesai
-            if (questJustCompleted)
-            {
-                //// 🔹 TAMBAHAN: panggil CompleteQuest agar quest hilang dari UI
-                //CompleteQuest(quest.quest); // ✅ Ditambah
+            if (!thisObjectiveProgressed) continue; // tidak ada progress, lanjut quest berikutnya
 
+            // Tentukan apakah quest dianggap selesai
+            bool isConsideredFinished = false;
+
+            // REVISI: akses properti Quest melalui quest.quest
+            if (quest.quest.completionMode == QuestCompletionMode.All)
+            {
+                if (quest.objectives.All(o => o.isCompleted))
+                    isConsideredFinished = true;
+            }
+            else if (quest.quest.completionMode == QuestCompletionMode.Any)
+            {
+                if (quest.objectives.Any(o => o.isCompleted))
+                    isConsideredFinished = true;
+            }
+
+            if (isConsideredFinished)
+            {
+                // REVISI: gunakan quest.quest untuk akses requireHandIn
                 if (quest.quest.requireHandIn)
                 {
-                    // Kalau quest butuh hand-in → masuk ke daftar hand-in, belum auto complete
-                    handinQuestIDs.Add(quest.quest.questID);
-                    Debug.Log($"[HandleNPCTalked] Quest '{quest.quest.questName}' selesai, menunggu hand-in ke NPC quest giver.");
+                    if (!handinQuestIDs.Contains(quest.quest.questID))
+                    {
+                        handinQuestIDs.Add(quest.quest.questID);
+                        Debug.Log($"[HandleNPCTalked] Quest '{quest.quest.questName}' selesai, menunggu hand-in ke NPC quest giver.");
+                    }
                 }
                 else
                 {
-                    // Kalau tidak butuh hand-in → langsung complete
+                    // REVISI: langsung completeQuest gunakan Quest bukan QuestProgress
                     CompleteQuest(quest.quest);
                     Debug.Log($"[HandleNPCTalked] Quest '{quest.quest.questName}' auto-complete tanpa hand-in.");
                 }
-            }
 
-            // Kalau quest ini punya cabang
-            if (questJustCompleted &&
-                quest.quest.mutuallyExclusiveQuests != null &&
-                quest.quest.mutuallyExclusiveQuests.Count > 0)
-            {
-                Quest questCabang = null;
-
-                // Cari quest cabang berdasarkan nama NPC
-                questCabang = quest.quest.mutuallyExclusiveQuests
-                    .FirstOrDefault(q => q.questName.Replace(" ", "").ToLower().Contains(npcID.Replace("NPC", "").ToLower()));
-
-                // Kalau belum ketemu, coba match dengan objektif TalkNPC di quest cabang
-                if (questCabang == null)
+                // REVISI: proses mutually exclusive quests (quest cabang)
+                if (quest.quest.mutuallyExclusiveQuests != null && quest.quest.mutuallyExclusiveQuests.Count > 0)
                 {
+                    Quest questCabang = null;
+
+                    // Cari quest cabang berdasarkan nama NPC
                     questCabang = quest.quest.mutuallyExclusiveQuests
-                        .FirstOrDefault(q => q.objectives.Any(o => o.type == ObjectiveType.TalkNPC && o.objectiveID == npcID));
-                }
+                        .FirstOrDefault(q => q.questName.Replace(" ", "").ToLower().Contains(npcID.Replace("NPC", "").ToLower()));
 
-                // Kalau tetap null, fallback ke default
-                if (questCabang == null)
-                {
-                    questCabang = quest.quest.mutuallyExclusiveQuests.FirstOrDefault();
-                    Debug.LogWarning($"[HandleNPCTalked] Tidak bisa menemukan quest cabang spesifik untuk NPC {npcID}. Default: {questCabang?.questName}");
-                }
+                    // fallback: match berdasarkan objektif TalkNPC
+                    if (questCabang == null)
+                    {
+                        questCabang = quest.quest.mutuallyExclusiveQuests
+                            .FirstOrDefault(q => q.objectives.Any(o => o.type == ObjectiveType.TalkNPC && o.objectiveID == npcID));
+                    }
 
-                if (questCabang != null)
-                {
-                    questToProcess.Add((quest.quest, questCabang));
+                    // fallback default: ambil quest pertama
+                    if (questCabang == null)
+                    {
+                        questCabang = quest.quest.mutuallyExclusiveQuests.FirstOrDefault();
+                        Debug.LogWarning($"[HandleNPCTalked] Tidak bisa menemukan quest cabang spesifik untuk NPC {npcID}. Default: {questCabang?.questName}");
+                    }
+
+                    if (questCabang != null)
+                    {
+                        // REVISI: simpan Quest, bukan QuestProgress, untuk diproses setelah loop
+                        questToProcess.Add((quest.quest, questCabang));
+                    }
                 }
             }
         }
 
-        // Setelah loop
-        foreach (var q in questsToComplete)
-        {
-            CompleteQuest(q); // ✅ tidak error lagi
-        }
-
-        // Eksekusi langsung: quest awal hilang, quest cabang masuk
+        // Eksekusi branch processing setelah loop
         foreach (var (questAwal, questCabang) in questToProcess)
         {
             Debug.Log($"[HandleNPCTalked] Ganti quest '{questAwal.questName}' ➡ '{questCabang.questName}'");
 
+            // REVISI: pass questCabang ke CompleteQuest agar skip branch jika diperlukan
             CompleteQuest(questAwal, questCabang);
-            AcceptQuest(questCabang);
 
-            // Auto switch UI
-            QuestDescriptionUI.Instance?.SetQuestDetail(questCabang);
-            QuestDescriptionUI.Instance?.ShowImage();
+            // REVISI: terima quest cabang jika syarat terpenuhi
+            if (CanAcceptQuest(questCabang))
+            {
+                AcceptQuest(questCabang);
+                QuestDescriptionUI.Instance?.SetQuestDetail(questCabang);
+                QuestDescriptionUI.Instance?.ShowImage();
+            }
         }
+
         questUI.UpdateQuestUI();
     }
 }

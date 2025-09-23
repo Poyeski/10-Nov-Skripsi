@@ -13,7 +13,9 @@ public enum CancelType
 [CreateAssetMenu(fileName = "New Quest", menuName = "Quest")]
 public class Quest : ScriptableObject
 {
-    
+    // COMMENT: Add this field inside class Quest (ScriptableObject)
+    [Header("Completion Behavior (All vs Any)")]
+    public QuestCompletionMode completionMode = QuestCompletionMode.All; // default All
 
     public string questID;
     public string questName;
@@ -133,3 +135,10 @@ public enum RewardType
     Gold, //Reward is gold
     Custom //Custom reward type, can be used for any other purpose
 }
+
+public enum QuestCompletionMode
+{
+    All, // default behavior: all objectives must be completed
+    Any  // new behavior: quest completes when any single objective is completed (useful for "choice" quests)
+}
+

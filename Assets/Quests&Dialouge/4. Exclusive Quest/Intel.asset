@@ -28,8 +28,7 @@ MonoBehaviour:
   - type: 0
     rewardID: 3
     amount: 2
-  prerequisiteQuests:
-  - {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  prerequisiteQuests: []
   isSecret: 0
   requireHandIn: 1
   setFlagOnComplete: {fileID: 0}

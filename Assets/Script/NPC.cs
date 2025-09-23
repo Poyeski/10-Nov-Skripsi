@@ -25,8 +25,10 @@ public class NPC : MonoBehaviour, IInteractable
     private NPCDialogue currentDialogueData;                     // ADDED: runtime dialogue pointer
     private DialogueController dialogueUI;
     private Quest currentQuest;                                  // ADDED: quest yang diberikan di runtime
-    //lebih baru
     private bool isReInteract = false;         // FLAG: apakah sedang main Re-Interact Lines
+
+    // Tambahkan field runtime untuk tracking cabang
+    private Quest selectedBranchQuest = null;
 
     //lama
     private int dialogueIndex;
@@ -489,6 +491,7 @@ public class NPC : MonoBehaviour, IInteractable
         if (givesQuest && quest != null)
         {
             currentQuest = quest;                     // simpan quest runtime
+            selectedBranchQuest = quest; // 🔹 Simpan cabang yang dipilih
             QuestController.Instance.AcceptQuest(quest);
             DebugLog($"Quest {quest.questID} diterima dari pilihan dialogue");
         }
@@ -591,6 +594,8 @@ public class NPC : MonoBehaviour, IInteractable
     void HandleQuestCompletion(Quest quest)
     {
         RewardsController.Instance.GiveQuestReward(quest);
+        // 🔹 Pass cabang dipilih ke CompleteQuest biar cancel otomatis
+        QuestController.Instance.CompleteQuest(quest, selectedBranchQuest);
         QuestController.Instance.HandInQuest(quest.questID);
         DebugLog($"Quest {quest.questID} handed in and reward given");
     }
