@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
+  m_Name: Budi2_Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
+  requiredQuest: {fileID: 0}
+  requirementMode: 0
+  questTalkID: Budi2
+  npcName: Budi
+  npcPortrait: {fileID: -7050993540882883828, guid: 636463dfe0ff9134095660601305e9f3, type: 3}
+  dialogueLines:
+  - Oh halo akhirnya kita ketemu lagi
+  - Bagaimana Kabarmu?
+  - Uhm, kau pasti sudah tahu kalau petinggi TKR marah kepadamu kan?
+  - Huh, dilihat dari ekspresi mu, sepertinya kau sudah tahu..
+  - 'Aku mendapatkan informasi kalau sekutu akan memberikan ULTIMATUM pada 9 NOVEMBER
+    nanti '
+  - Jadi aku berharap kau segera bersiap
+  - Untuk sekarang, kau bisa beristirahat dulu
+  - Oh baiklah...
+  - Hati Hati kalau begitu! (HATI-HATI, JIKA MEMILIH "YA", PEMAIN TIDAK AKAN BISA
+    KEMBALI KE SCENE INI LAGI!)
+  - sampai jumpa!
+  - Oh ok...
+  - Baiklah
+  - Terima kasih
+  autoProgressLines: 
+  endDialogueLines: 00000000000000000001010101
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: e6b9bba267bbd1a448fe4a166a12c2ae, type: 3}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - Agak pusing, tapi tak apa-apa
+    - Apa ada info terbaru mengenai situasi di luar
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 2
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - .......
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 6
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - Akan lebih baik kalau aku bersiap
+    - Aku akan keluar kalau begitu
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 8
+    choices:
+    - Ya, aku pergi dulu
+    - mungkin nanti...
+    nextDialogueIndexes: 090000000a000000
+    givesQuest: 0000
+    questPerChoice:
+    - {fileID: 0}
+    - {fileID: 0}
+    playerResponses:
+    - Akan lebih baik kalau aku bersiap
+    - Aku akan keluar kalau begitu
+    requiredQuestIDPerChoice: []
+  questInProgressIndex: 11
+  questCompletedIndex: 12
+  quest: {fileID: 0}
+  displayMode: 1
+  npcBiography: 
+  reInteractLines: []
+  reInteractVoiceSounds: []
+  reInteractVoicePitch: []
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1

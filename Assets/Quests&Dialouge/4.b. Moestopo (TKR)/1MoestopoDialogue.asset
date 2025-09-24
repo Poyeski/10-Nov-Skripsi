@@ -12,29 +12,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
   m_Name: 1MoestopoDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
+  requiredQuest: {fileID: 0}
+  requirementMode: 1
+  questTalkID: Moestopo
   npcName: Mayjen Moestopo
   npcPortrait: {fileID: 21300000, guid: 320fb006595b4d14d8e5c59bf28bc602, type: 3}
   dialogueLines:
-  - Akhirnya kau datang juga
-  - Sebagaimana yang kau ketahui, jendral2 di sini marah karena kau membunuh Mallaby...
+  - Akhirnya kau datang juga!
+  - Perkenalkan Aku Brigjen Moestopo. Komandan tertinggi pasukan TKR di Surabaya!
+  - Sebagaimana yang kau ketahui, para jendral di sini marah karena kau membunuh
+    Mallaby...
   - ...Dan pastinya Sekutu akan membalas dendam
-  - Ketidaksengajaanmu itu berakibat fatal bagi rakyat Surabaya, tahu tidak?!!
-  - Lagipula, anggap aja kau berhasil membunuh Kolonel Bosch atau siapalah itu. Kau
-    pikir, sekutu dan rakyat surabaya yang ada di depan markas sekutu akan diam saja
+  - Tapi tetap saja, kau yang menembak duluan bukan??
+  - Lagipula, anggap aja kau berhasil membunuh Kolonel Bosch atau siapalah itu, tanpa
+    melukai Mallaby. Kau pikir, sekutu dan rakyat surabaya yang ada di depan markas
+    sekutu akan diam saja
   - Tentunya tidak! Hal yang sama pasti akan terjadi, mobil Mallaby itu tetap akan
     meledak karena chaosnya situasi saat itu!
-  - Sebagai bentuk pertanggung jawabanmu, Aku ingin agar kamu ikut serta dalam membantu
+  - Sebagai bentuk pertanggung jawabanmu, Saya ingin agar kamu ikut serta dalam membantu
     pertahanan Surabaya apabila sekutu berencana untuk menyerang kota ini
   - Bagus!
-  - aku dengar-dengar, kemampuanmu itu lumayan hebat. jangan sampai kecewakan kami!
-  - Baiklah, cukup basa-basinya, apakah kau sudah siap?
+  - Saya dengar-dengar, kemampuanmu itu lumayan hebat. jangan sampai kecewakan kami!
+  - Oh iya, saya baru mendapat kabar kalau temanmu sedang menunggu di gedung dekat
+    perempatan
+  - Kau bisa temui dia, sekalian istirahat dan bersiap
+  - Baiklahlah kalau begitu, apakah kau ingin pergi sekarang?
   - Bagus. Kutunggu kabar baik dari mu!
   - Baiklah. Bergegaslah!
   - TKR akan menunggu kabar baikmu!
   - kerja bagus!
   - dengan ini, kita bisa mempertahankan surabaya!
-  autoProgressLines: 000000000000000000000000000000
-  endDialogueLines: 000000000000000000000101010001
+  autoProgressLines: 000000000000000000000000000000000000
+  endDialogueLines: 000000000000000000000000000101010001
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: fe1fb9543d2fd694898e1c36c6edb26d, type: 3}
@@ -48,15 +62,18 @@ MonoBehaviour:
     playerResponses:
     - ...
     requiredQuestIDPerChoice: []
-  - dialogueIndex: 2
+  - dialogueIndex: 3
     choices: []
     nextDialogueIndexes: 
     givesQuest: 
     questPerChoice: []
     playerResponses:
-    - Seranganku meleset, dan aku tidak sengaja....
+    - Aku hanya menembak mobilnya saja
+    - Dan tiba tiba Mobilnya meledak
+    - Aku melihat saat mobil itu pergi
+    - Ada orang yang melempar granat ke mobil itu....
     requiredQuestIDPerChoice: []
-  - dialogueIndex: 6
+  - dialogueIndex: 7
     choices: []
     nextDialogueIndexes: 
     givesQuest: 
@@ -64,21 +81,26 @@ MonoBehaviour:
     playerResponses:
     - Baiklah, akan aku lakukan...
     requiredQuestIDPerChoice: []
-  - dialogueIndex: 9
+  - dialogueIndex: 12
     choices:
     - Siap!
     - Tunggu Sebentar!
-    nextDialogueIndexes: 0a0000000b000000
+    nextDialogueIndexes: 0d0000000e000000
     givesQuest: 0100
     questPerChoice:
-    - {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}
+    - {fileID: 11400000, guid: c38f366de5bc8f44f8d364e2f8cc2bb7, type: 2}
     - {fileID: 0}
     playerResponses:
     - Saya sudah siap
     - Sebentar, ada yang harus saya siapkan
     requiredQuestIDPerChoice: []
-  questInProgressIndex: 12
-  questCompletedIndex: 13
-  quest: {fileID: 11400000, guid: ca249b5ef89065f41a894394768cb228, type: 2}
+  questInProgressIndex: 15
+  questCompletedIndex: 16
+  quest: {fileID: 11400000, guid: c38f366de5bc8f44f8d364e2f8cc2bb7, type: 2}
   displayMode: 0
   npcBiography: Komandan tertinggi TKR di Surabaya
+  reInteractLines: []
+  reInteractVoiceSounds: []
+  reInteractVoicePitch: []
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1

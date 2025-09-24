@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
+  m_Name: Intel
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  completionMode: 0
+  questID: Intel
+  questName: Temui Budi
+  description: Budi sudah memunggumu, bicara dengannya skaragn
+  questImage: {fileID: 127334309553222232, guid: 5552cb9d384945644be1d0ca7653603b, type: 3}
+  objectives:
+  - objectiveID: Budi2
+    description: Bicara dengan Budi di gedung
+    type: 7
+    requiredAmount: 1
+    currentAmount: 0
+    targetObject: {fileID: 0}
+    targetID: 
+  questRewards:
+  - type: 0
+    rewardID: 3
+    amount: 2
+  prerequisiteQuests: []
+  isSecret: 0
+  requireHandIn: 0
+  setFlagOnComplete: {fileID: 0}
+  setFlagValue: 1
+  mutuallyExclusiveQuests:
+  - {fileID: 11400000, guid: c38f366de5bc8f44f8d364e2f8cc2bb7, type: 2}
+  cancelType: 1
+  hideOnComplete: 0

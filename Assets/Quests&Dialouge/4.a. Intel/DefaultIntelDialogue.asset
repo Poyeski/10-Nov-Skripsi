@@ -18,8 +18,9 @@ MonoBehaviour:
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
   requiredQuest: {fileID: 0}
-  requireQuestCompleted: 1
-  npcName: IntelNPC
+  requirementMode: 0
+  questTalkID: IntelNPC
+  npcName: Intel
   npcPortrait: {fileID: -7527145504033472756, guid: 1bcdd74e0bfbf8843b9474a9da0deb2a, type: 3}
   dialogueLines:
   - Halo!
@@ -38,3 +39,5 @@ MonoBehaviour:
   reInteractLines: []
   reInteractVoiceSounds: []
   reInteractVoicePitch: []
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1

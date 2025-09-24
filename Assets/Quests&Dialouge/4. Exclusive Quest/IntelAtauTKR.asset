@@ -25,8 +25,8 @@ MonoBehaviour:
     currentAmount: 0
     targetObject: {fileID: 0}
     targetID: 
-  - objectiveID: TKRNPC
-    description: Berbicara dengan TKR
+  - objectiveID: Moestopo
+    description: Berbicara dengan Pimpinan TKR
     type: 7
     requiredAmount: 1
     currentAmount: 0

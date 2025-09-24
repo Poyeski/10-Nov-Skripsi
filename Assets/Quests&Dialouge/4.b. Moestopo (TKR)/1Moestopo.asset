@@ -10,31 +10,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
-  m_Name: Intel
+  m_Name: 1Moestopo
   m_EditorClassIdentifier: Assembly-CSharp::Quest
   completionMode: 0
-  questID: Intel
-  questName: Intel
-  description: Ambil 3 Potion untuk persiapan perang
-  questImage: {fileID: 0}
+  questID: 1Moestopo
+  questName: Temui Budi
+  description: Pergi ke gedung yang sudah ditentukan dan beristirahat di sana. Oh
+    sepertinya ada Budi di situ. Coba tanya ke dia, tentang situasi saat ini!
+  questImage: {fileID: 127334309553222232, guid: 5552cb9d384945644be1d0ca7653603b, type: 3}
   objectives:
-  - objectiveID: 1
-    description: Ambil 3 Potion
-    type: 0
-    requiredAmount: 3
+  - objectiveID: Budi2
+    description: Coba bicara dengan budi.
+    type: 7
+    requiredAmount: 1
     currentAmount: 0
     targetObject: {fileID: 0}
     targetID: 
   questRewards:
   - type: 0
     rewardID: 3
-    amount: 2
+    amount: 1
   prerequisiteQuests: []
   isSecret: 0
-  requireHandIn: 1
+  requireHandIn: 0
   setFlagOnComplete: {fileID: 0}
   setFlagValue: 1
   mutuallyExclusiveQuests:
-  - {fileID: 11400000, guid: 7ac44fe172310274ab3288ce01042e34, type: 2}
+  - {fileID: 11400000, guid: 875390d5be5a8f24691a340c91fb3f3e, type: 2}
   cancelType: 1
   hideOnComplete: 0
