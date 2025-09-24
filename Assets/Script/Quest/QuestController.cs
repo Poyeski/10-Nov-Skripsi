@@ -23,44 +23,18 @@ public class QuestController : MonoBehaviour
         QuestEvents.OnEnemyDefeated += HandleEnemyDefeated;
         QuestEvents.OnBossDefeated += HandleBossDefeated;
         QuestEvents.OnVIPSurvived += HandleVIPSurvived;
-
         // Lama
         QuestEvents.OnObjectShot += HandleObjectShot;
         // Baru
         QuestEvents.OnObjectShotObject += HandleObjectShotObject;
-
         QuestEvents.OnNPCTalked += HandleNPCTalked;
+        // 🆕 Tambah event ReachLocation
+       // QuestEvents.OnLocationReached += HandleLocationReached; // ✅ baru
 
     }
 
     public void AcceptQuest(Quest quest)
     {
-        //if (IsQuestActive(quest.questID)) return;
-
-        //QuestProgress progress = new QuestProgress(quest);
-
-        //// 🔹 Fitur Tambahan: Auto-set jumlah musuh jika requiredAmount = 0
-        //foreach (var obj in progress.objectives)
-        //{
-        //    if (obj.requiredAmount == 0)
-        //    {
-        //        if (obj.type == ObjectiveType.DefeatEnemy)
-        //            obj.requiredAmount = CountObjectsInCurrentArea("Enemy");
-
-        //        else if (obj.type == ObjectiveType.DefeatBoss)
-        //            obj.requiredAmount = CountObjectsInCurrentArea("Boss");
-
-        //        else if (obj.type == ObjectiveType.ProtectVIPAndDefeatEnemies)
-        //            obj.requiredAmount = CountObjectsInCurrentArea("Enemy");
-
-        //        else if (obj.type == ObjectiveType.ProtectVIPAndDefeatBoss)
-        //            obj.requiredAmount = CountObjectsInCurrentArea("Boss");
-
-        //        if (obj.type == ObjectiveType.TalkNPC)
-        //            obj.currentAmount = 0;
-        //    }
-        //}
-        //activateQuests.Add(progress);
 
         //CheckInventoryForQuests();
         //questUI.UpdateQuestUI();
@@ -338,15 +312,15 @@ public class QuestController : MonoBehaviour
         Debug.Log($"[QuestController] Auto-set jumlah {tag}: {count} di area {playerArea.name}");
         return count;
     }
-
     private void OnEnable()
     {
         DialogueController.OnDialogueEnded += HandleDialogueEnded;
     }
-
     private void OnDisable()
     {
         DialogueController.OnDialogueEnded -= HandleDialogueEnded;
+        // 🆕 Pastikan unsub juga
+        QuestEvents.OnLocationReached -= HandleLocationReached; // ✅ baru
     }
 
     // ✅ NEW FUNCTION
@@ -589,5 +563,39 @@ public class QuestController : MonoBehaviour
 
         questUI.UpdateQuestUI();
     }
+
+    // 🆕 NEW HANDLER: Reach Location
+    // ✅ Fungsi baru untuk objektif ReachLocation
+    public void HandleLocationReached(string locationID)
+    {
+        Debug.Log($"[QuestController] Player mencapai lokasi: {locationID}");
+
+        foreach (var quest in activateQuests.ToList())
+        {
+            foreach (var obj in quest.objectives)
+            {
+                if (obj.type == ObjectiveType.ReachLocation &&
+                    obj.objectiveID == locationID &&
+                    !obj.isCompleted)
+                {
+                    obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount); // progress
+                    Debug.Log($"[QuestController] Objective '{obj.description}' progress: {obj.currentAmount}/{obj.requiredAmount}");
+                }
+            }
+
+            // cek quest completion setelah update
+            if (quest.IsCompleted) // ✅ pakai IsCompleted
+            {
+                if (quest.quest.requireHandIn)
+                    handinQuestIDs.Add(quest.quest.questID);
+                else
+                    CompleteQuest(quest.quest);
+            }
+        }
+
+        questUI.UpdateQuestUI();
+    }
+
+
 }
 

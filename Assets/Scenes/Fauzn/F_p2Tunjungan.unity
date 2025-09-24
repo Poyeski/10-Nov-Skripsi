@@ -12676,6 +12676,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Budi2
       objectReference: {fileID: 0}
+    - target: {fileID: 1174186170269715302, guid: 956ae431f1e29424788d479f1520c415, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8755814502033136026, guid: 956ae431f1e29424788d479f1520c415, type: 3}
       propertyPath: m_LocalPosition.x
       value: 85.66905
@@ -42155,7 +42159,7 @@ Transform:
   m_GameObject: {fileID: 750022223}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 83.88, y: -12.93, z: 0}
+  m_LocalPosition: {x: 86.95, y: -8.88, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46183,6 +46187,7 @@ GameObject:
   - component: {fileID: 1429483658}
   - component: {fileID: 1429483660}
   - component: {fileID: 1429483659}
+  - component: {fileID: 1429483661}
   m_Layer: 0
   m_Name: RumahBudi
   m_TagString: Untagged
@@ -46219,7 +46224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelBounds
   confinerShape: {fileID: 1429483660}
-  isPrimaryBounds: 0
+  isPrimaryBounds: 1
 --- !u!61 &1429483660
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -46266,6 +46271,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 15.350067, y: 10.8034935}
   m_EdgeRadius: 0
+--- !u!114 &1429483661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429483657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8521d685b6a7ac243b67c1c1e16b7bde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestLocationTrigger
+  locationID: RumahBudi_P2Tunjungan
 --- !u!1 &1432046715
 GameObject:
   m_ObjectHideFlags: 0
@@ -46735,7 +46753,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   confinerShape: {fileID: 1507744611}
-  isPrimaryBounds: 1
+  isPrimaryBounds: 0
 --- !u!1 &1520085285
 GameObject:
   m_ObjectHideFlags: 0

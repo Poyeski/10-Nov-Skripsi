@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Fauzn/F_Tunjungan.unity
     guid: 57cc7c5757478094b958fb3d3a43604f
+  - enabled: 1
+    path: Assets/Scenes/Fauzn/F_p2Tunjungan.unity
+    guid: a80f614473d06ec459279fba7ed0cbdf
   - enabled: 0
     path: Assets/Scenes/Mallaby.unity
     guid: 743817e5547f8fb42a48f5015f17e08a

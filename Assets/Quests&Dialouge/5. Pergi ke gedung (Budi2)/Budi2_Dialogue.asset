@@ -76,9 +76,9 @@ MonoBehaviour:
     - Ya, aku pergi dulu
     - mungkin nanti...
     nextDialogueIndexes: 090000000a000000
-    givesQuest: 0000
+    givesQuest: 0100
     questPerChoice:
-    - {fileID: 0}
+    - {fileID: 11400000, guid: 20a84e54010e98546a830a3096b7fe7e, type: 2}
     - {fileID: 0}
     playerResponses:
     - Akan lebih baik kalau aku bersiap
@@ -86,9 +86,9 @@ MonoBehaviour:
     requiredQuestIDPerChoice: []
   questInProgressIndex: 11
   questCompletedIndex: 12
-  quest: {fileID: 0}
+  quest: {fileID: 11400000, guid: 20a84e54010e98546a830a3096b7fe7e, type: 2}
   displayMode: 1
-  npcBiography: 
+  npcBiography: Ketemu Budi lagi
   reInteractLines: []
   reInteractVoiceSounds: []
   reInteractVoicePitch: []

@@ -30,12 +30,14 @@ MonoBehaviour:
   - ...Dan pastinya Sekutu akan membalas dendam
   - Tapi tetap saja, kau yang menembak duluan bukan??
   - Lagipula, anggap aja kau berhasil membunuh Kolonel Bosch atau siapalah itu, tanpa
-    melukai Mallaby. Kau pikir, sekutu dan rakyat surabaya yang ada di depan markas
-    sekutu akan diam saja
+    melukai Mallaby.
+  - ' Kau pikir, sekutu dan rakyat surabaya yang ada di depan markas sekutu akan
+    diam saja'
   - Tentunya tidak! Hal yang sama pasti akan terjadi, mobil Mallaby itu tetap akan
     meledak karena chaosnya situasi saat itu!
-  - Sebagai bentuk pertanggung jawabanmu, Saya ingin agar kamu ikut serta dalam membantu
-    pertahanan Surabaya apabila sekutu berencana untuk menyerang kota ini
+  - Saya mendapat kabar kalau sekutu berencana untuk menyerang kota ini
+  - 'Sebagai bentuk pertanggung jawabanmu, Saya ingin agar kamu ikut serta dalam
+    membantu pertahanan Surabaya. '
   - Bagus!
   - Saya dengar-dengar, kemampuanmu itu lumayan hebat. jangan sampai kecewakan kami!
   - Oh iya, saya baru mendapat kabar kalau temanmu sedang menunggu di gedung dekat
@@ -48,13 +50,13 @@ MonoBehaviour:
   - kerja bagus!
   - dengan ini, kita bisa mempertahankan surabaya!
   autoProgressLines: 000000000000000000000000000000000000
-  endDialogueLines: 000000000000000000000000000101010001
+  endDialogueLines: 0000000000000000000000000000000101010001
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: fe1fb9543d2fd694898e1c36c6edb26d, type: 3}
   voicePitch: 1
   choices:
-  - dialogueIndex: 0
+  - dialogueIndex: 1
     choices: []
     nextDialogueIndexes: 
     givesQuest: 
@@ -73,7 +75,7 @@ MonoBehaviour:
     - Aku melihat saat mobil itu pergi
     - Ada orang yang melempar granat ke mobil itu....
     requiredQuestIDPerChoice: []
-  - dialogueIndex: 7
+  - dialogueIndex: 9
     choices: []
     nextDialogueIndexes: 
     givesQuest: 
@@ -81,11 +83,11 @@ MonoBehaviour:
     playerResponses:
     - Baiklah, akan aku lakukan...
     requiredQuestIDPerChoice: []
-  - dialogueIndex: 12
+  - dialogueIndex: 14
     choices:
     - Siap!
     - Tunggu Sebentar!
-    nextDialogueIndexes: 0d0000000e000000
+    nextDialogueIndexes: 0f00000010000000
     givesQuest: 0100
     questPerChoice:
     - {fileID: 11400000, guid: c38f366de5bc8f44f8d364e2f8cc2bb7, type: 2}

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 public static class QuestEvents
@@ -20,6 +20,8 @@ public static class QuestEvents
     public static void VIPSurvived() => OnVIPSurvived?.Invoke();
     public static void ObjectShot(string objectID) => OnObjectShot?.Invoke(objectID);
     public static void ObjectShot(GameObject obj) => OnObjectShotObject?.Invoke(obj);
+    // 🆕 Tambah event baru
+    public static Action<string> OnLocationReached; // ✅ baru
 
     // Event lain yang sudah ada...
     public static System.Action<string> OnNPCTalked;
