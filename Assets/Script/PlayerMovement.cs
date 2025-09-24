@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     private bool playingFootsteps = false; // Flag to check if footsteps sound is playing
     public float footstepSpeed = 0.5f; // Speed at which footsteps sound plays
 
+
     public Vector2 MoveInput => moveInput;
 
 
@@ -97,6 +98,17 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 GetVelocity()
     {
         return rb != null ? rb.linearVelocity : Vector2.zero;
+    }
+
+    // --- Penting: berhenti saat komponen/GO dinonaktifkan/dihancurkan ---
+    private void OnDisable()
+    {
+        StopFootsteps();                           // pastikan invoke berhenti saat Player dimatikan
+    }
+
+    private void OnDestroy()
+    {
+        StopFootsteps();                           // jaga-jaga saat object dihancurkan
     }
 
 }

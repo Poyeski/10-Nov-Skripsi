@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
+  m_Name: SoengkonoDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
+  requiredQuest: {fileID: 0}
+  requirementMode: 0
+  questTalkID: Soengkono
+  npcName: Letkol Soengkono
+  npcPortrait: {fileID: -4048377170448078307, guid: 2b8b95f6908c13d468fd78b7f8db3fc3, type: 3}
+  dialogueLines: []
+  autoProgressLines: 
+  endDialogueLines: 
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: e6b9bba267bbd1a448fe4a166a12c2ae, type: 3}
+  voicePitch: 1
+  choices: []
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}
+  displayMode: 1
+  npcBiography: Letkol Soengkono adalah seorang perwira TNI yang berani dan gigih
+    dalam pertempuran Surabaya pada 10 November 1945. Ia memimpin pasukan Indonesia
+    untuk menghadapi tentara Sekutu dan mempertahankan kota Surabaya dari serangan.
+    Soengkono terkenal karena keberanian dan strategi yang cerdik, termasuk mengatur
+    posisi pasukannya dan memberi semangat kepada para pejuang. .
+  reInteractLines: []
+  reInteractVoiceSounds: []
+  reInteractVoicePitch: []
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1

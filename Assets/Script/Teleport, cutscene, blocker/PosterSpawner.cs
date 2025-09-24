@@ -7,6 +7,7 @@ public class PosterSpawner : MonoBehaviour
     public int posterCount = 10;          // Jumlah poster yang ingin di-spawn
     public Vector2 spawnRangeX = new Vector2(-5f, 5f); // Range horizontal spawn
     public float spawnHeightOffset = 2f;  // Offset vertikal dari pesawat
+    public float posterLifeTime = 10f;    // Berapa lama poster ada di scene sebelum dihancurkan
 
     [Header("Physics Settings")]
     public float minTorque = -50f;        // Random torque minimum
@@ -40,7 +41,9 @@ public class PosterSpawner : MonoBehaviour
                 rb.gravityScale = 1f; // Pastikan gravitasi ON
                 rb.AddTorque(Random.Range(minTorque, maxTorque)); // Tambahkan putaran acak
             }
+
+            // Auto destroy poster setelah beberapa detik
+            Destroy(posterInstance, posterLifeTime);
         }
     }
 }
-

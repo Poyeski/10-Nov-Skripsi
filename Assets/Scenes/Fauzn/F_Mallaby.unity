@@ -59515,6 +59515,7 @@ GameObject:
   - component: {fileID: 1223836464}
   - component: {fileID: 1223836466}
   - component: {fileID: 1223836467}
+  - component: {fileID: 1223836468}
   m_Layer: 0
   m_Name: LevelController
   m_TagString: Untagged
@@ -59576,6 +59577,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51d1de60c8565e646b50a1b02a9da9fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseController
+--- !u!114 &1223836468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223836463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08676676eae44ad43bb50994d432bea6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneSettings
+  enablePlayer: 1
+  enableUI: 1
+  enableCombat: 1
 --- !u!1 &1243940890
 GameObject:
   m_ObjectHideFlags: 0
@@ -60001,7 +60017,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1340973002
 Transform:
   m_ObjectHideFlags: 0

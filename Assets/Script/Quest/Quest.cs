@@ -10,7 +10,7 @@ public enum CancelType
 
 }
 
-[CreateAssetMenu(fileName = "New Quest", menuName = "Quest")]
+[CreateAssetMenu(fileName = "New Quest", menuName = "Quest/Quest")]
 public class Quest : ScriptableObject
 {
     // COMMENT: Add this field inside class Quest (ScriptableObject)

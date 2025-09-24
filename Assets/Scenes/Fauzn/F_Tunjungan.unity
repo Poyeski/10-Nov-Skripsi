@@ -42194,6 +42194,7 @@ GameObject:
   - component: {fileID: 762123489}
   - component: {fileID: 762123488}
   - component: {fileID: 762123490}
+  - component: {fileID: 762123491}
   m_Layer: 0
   m_Name: LevelController
   m_TagString: Untagged
@@ -42243,6 +42244,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestAutoStarter
   questsToStart:
   - {fileID: 0}
+--- !u!114 &762123491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762123487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08676676eae44ad43bb50994d432bea6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneSettings
+  enablePlayer: 1
+  enableUI: 1
+  enableCombat: 0
 --- !u!1 &767483012
 GameObject:
   m_ObjectHideFlags: 0
@@ -45370,7 +45386,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1340973002
 Transform:
   m_ObjectHideFlags: 0
