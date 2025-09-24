@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 148655261f8236842ae3b55831c524c7
+guid: 365f6cc5ff19cd54392e12573abb430c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5177735460449192956
-    second: Bayangan_Pesawat-removebg_0
+      213: 1347684090439013232
+    second: UltimatumSekutu_removebg-preview_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bayangan_Pesawat-removebg_0
+      name: UltimatumSekutu_removebg-preview_0
       rect:
         serializedVersion: 2
-        x: 120
-        y: 8
-        width: 234
-        height: 248
+        x: 158
+        y: 166
+        width: 183
+        height: 168
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cfb840de7f20bd740800000000000000
-      internalID: 5177735460449192956
+      spriteID: 07310183a8fe3b210800000000000000
+      internalID: 1347684090439013232
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Bayangan_Pesawat-removebg_0: 5177735460449192956
+      UltimatumSekutu_removebg-preview_0: 1347684090439013232
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
