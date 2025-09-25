@@ -130,7 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a645073605e053649aa74afc3be20a97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plant
-  health: 10
+  health: 20
   parentTile: {fileID: 0}
   enableDebug: 1
   slot: {fileID: 0}

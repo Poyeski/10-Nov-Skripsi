@@ -101,10 +101,13 @@ namespace PVZ
         {
             zombiesKilled++;
             globalZombiesKilled++;
+            Debug.Log($"[WaveManager] Zombie killed. Wave progress: {zombiesKilled}/{totalZombiesInWave}, Global: {globalZombiesKilled}/{globalTotalZombies}");
+
             UpdateProgressBar();
 
             if (zombiesKilled >= totalZombiesInWave && !spawningWave)
             {
+                Debug.Log("[WaveManager] Semua zombie wave ini mati, mulai wave berikutnya.");
                 StartNextWave();
             }
         }
@@ -113,23 +116,22 @@ namespace PVZ
         {
             if (currentWave >= waveConfigs.Count)
             {
-                Debug.Log("All waves completed!");
+                Debug.Log("[WaveManager] Semua wave selesai. Tidak ada wave baru.");
                 return;
             }
 
-            WaveConfig wave = waveConfigs[currentWave];
+            Debug.Log($"[WaveManager] Mulai wave {currentWave + 1}/{waveConfigs.Count}");
 
-            // Hitung total zombie untuk wave ini
+            WaveConfig wave = waveConfigs[currentWave];
             totalZombiesInWave = 0;
             if (wave.firstZombie != null) totalZombiesInWave++;
             foreach (var data in wave.zombies)
                 totalZombiesInWave += data.count;
 
+            Debug.Log($"[WaveManager] Wave {currentWave + 1} punya {totalZombiesInWave} zombie.");
+
             zombiesKilled = 0;
-
-            // Spawn wave
             StartCoroutine(SpawnWaveRoutine(wave));
-
             currentWave++;
         }
 
