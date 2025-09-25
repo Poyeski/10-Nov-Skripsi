@@ -23,6 +23,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Fauzn/F_p2Tunjungan.unity
     guid: a80f614473d06ec459279fba7ed0cbdf
+  - enabled: 1
+    path: Assets/Scenes/Fauzn/F_Jembatan Merah.unity
+    guid: 0eb98cfc5798272489a262317d96c839
+  - enabled: 1
+    path: Assets/Scenes/Fauzn/F_Rajawali.unity
+    guid: 0510dc0987da88149913ae079b3ba92d
+  - enabled: 1
+    path: Assets/Scenes/Fauzn/F_TanjungPerak.unity
+    guid: f9d4ad50c5aa69647aa75aa85b3c5d07
   - enabled: 0
     path: Assets/Scenes/Mallaby.unity
     guid: 743817e5547f8fb42a48f5015f17e08a
