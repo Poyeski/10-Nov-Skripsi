@@ -67,14 +67,14 @@ MonoBehaviour:
     nextDialogueIndexes: 0d0000000f00000012000000
     givesQuest: 010101
     questPerChoice:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
+    - {fileID: 11400000, guid: e4c34c4804340444d8729f166e9188ab, type: 2}
+    - {fileID: 11400000, guid: 0ff2882485cc5454ea1ad5f969724e32, type: 2}
+    - {fileID: 11400000, guid: cc7e4ef49e1df574197c3dd3742ba9fd, type: 2}
     playerResponses: []
     requiredQuestIDPerChoice: []
   questInProgressIndex: 26
   questCompletedIndex: 27
-  quest: {fileID: 0}
+  quest: {fileID: 11400000, guid: e4c34c4804340444d8729f166e9188ab, type: 2}
   displayMode: 0
   npcBiography: Letkol Soengkono adalah seorang perwira TNI yang berani dan gigih
     dalam pertempuran Surabaya pada 10 November 1945. Ia memimpin pasukan Indonesia

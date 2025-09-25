@@ -28440,6 +28440,8 @@ PlayableDirector:
     value: {fileID: 519420033}
   - key: {fileID: 3954087196015678202, guid: a63ea5d9f6af6014c87f0941e0ded7d8, type: 2}
     value: {fileID: 1696948719689589786}
+  - key: {fileID: 1311998793378097233, guid: a63ea5d9f6af6014c87f0941e0ded7d8, type: 2}
+    value: {fileID: 0}
   m_ExposedReferences:
     m_References:
     - 4b4bb6155802411469ec136ceeaa25f9: {fileID: 1201776017}
@@ -28473,6 +28475,8 @@ MonoBehaviour:
   m_Events:
     m_Signals:
     - {fileID: 11400000, guid: a0600cd8b87444049b22fab71f59f07a, type: 2}
+    - {fileID: 11400000, guid: 886031a42c8f28a43b0d45888c43f4b7, type: 2}
+    - {fileID: 11400000, guid: d958c5821b9195940a619b160a35a4db, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -28480,6 +28484,34 @@ MonoBehaviour:
           m_TargetAssemblyTypeName: PosterSpawner, Assembly-CSharp
           m_MethodName: SpawnPosters
           m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 762123491}
+          m_TargetAssemblyTypeName: PauseController, Assembly-CSharp
+          m_MethodName: SetPause
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 762123491}
+          m_TargetAssemblyTypeName: PauseController, Assembly-CSharp
+          m_MethodName: SetPause
+          m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -42444,6 +42476,7 @@ GameObject:
   - component: {fileID: 762123489}
   - component: {fileID: 762123488}
   - component: {fileID: 762123490}
+  - component: {fileID: 762123491}
   m_Layer: 0
   m_Name: LevelController
   m_TagString: Untagged
@@ -42494,6 +42527,18 @@ MonoBehaviour:
   enablePlayer: 1
   enableUI: 1
   enableCombat: 0
+--- !u!114 &762123491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762123487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d1de60c8565e646b50a1b02a9da9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseController
 --- !u!1 &767483012
 GameObject:
   m_ObjectHideFlags: 0

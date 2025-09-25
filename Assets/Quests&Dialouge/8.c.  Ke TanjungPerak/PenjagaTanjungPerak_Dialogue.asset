@@ -41,13 +41,13 @@ MonoBehaviour:
     nextDialogueIndexes: 02000000
     givesQuest: 01
     questPerChoice:
-    - {fileID: 11400000, guid: 8820ed640bc72c14a9e8dc31cd94dae8, type: 2}
+    - {fileID: 11400000, guid: 5e5f101bb3d763f4aa585e786299d9b1, type: 2}
     playerResponses:
     - 
     requiredQuestIDPerChoice: []
   questInProgressIndex: 3
   questCompletedIndex: 4
-  quest: {fileID: 11400000, guid: 8820ed640bc72c14a9e8dc31cd94dae8, type: 2}
+  quest: {fileID: 11400000, guid: 5e5f101bb3d763f4aa585e786299d9b1, type: 2}
   displayMode: 0
   npcBiography: 
   reInteractLines: []

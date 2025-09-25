@@ -33,6 +33,6 @@ MonoBehaviour:
   setFlagValue: 1
   mutuallyExclusiveQuests:
   - {fileID: 11400000, guid: 0ff2882485cc5454ea1ad5f969724e32, type: 2}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: cc7e4ef49e1df574197c3dd3742ba9fd, type: 2}
   cancelType: 0
   hideOnComplete: 0
