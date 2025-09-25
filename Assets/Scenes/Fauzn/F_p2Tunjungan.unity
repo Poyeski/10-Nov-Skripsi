@@ -42830,6 +42830,63 @@ Transform:
   - {fileID: 1314525432}
   m_Father: {fileID: 1136854423}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &858898893
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 41.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 260071611477970914, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7661361010144615710, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
+      propertyPath: m_Name
+      value: PenjagaJembatanMerah
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4ff3dea7cdf4bb64288ac690a7f34b98, type: 3}
 --- !u!1 &861507979
 GameObject:
   m_ObjectHideFlags: 0
@@ -42960,6 +43017,10 @@ PrefabInstance:
     - target: {fileID: 6630645804370583328, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
       propertyPath: m_Name
       value: IntelNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 6630645804370583328, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44998,6 +45059,63 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.0556755, y: 4.9045334}
   m_EdgeRadius: 0
+--- !u!1001 &1205855729
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2445431714103105303, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_Name
+      value: PenjagaRajawali
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 32.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 41.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
 --- !u!1 &1243074462
 GameObject:
   m_ObjectHideFlags: 0
@@ -45174,8 +45292,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b830e50ff320aa248a2e0c7dbdc81453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
-  sceneName: F_Tunjungan
-  spawnId: TunjunganSpawnSouth
+  sceneName: F_TanjungPerak
+  spawnId: Spawn_TanjungPerak_West
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
@@ -46860,6 +46978,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   confinerShape: {fileID: 1507744611}
   isPrimaryBounds: 0
+--- !u!1001 &1511688300
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -35.326344
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 22.07771
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023296689873090674, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628999674525887118, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
+      propertyPath: m_Name
+      value: PenjagaTanjungPerak
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c35de9129e5eabc45b17a9a1f221f6ac, type: 3}
 --- !u!1 &1520085285
 GameObject:
   m_ObjectHideFlags: 0
@@ -46905,15 +47080,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b830e50ff320aa248a2e0c7dbdc81453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
-  sceneName: F_Tunjungan
-  spawnId: TunjunganSpawnSouth
+  sceneName: F_JembatanMerah
+  spawnId: F_JembatanMerahSpawn
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  questSO: {fileID: 11400000, guid: 778bd98c0e054a9448038c4e255010ee, type: 2}
   bypassRequirements: 0
 --- !u!61 &1520085288
 BoxCollider2D:
@@ -90959,3 +91134,6 @@ SceneRoots:
   - {fileID: 1696948719689589784}
   - {fileID: 643339894}
   - {fileID: 76415384}
+  - {fileID: 858898893}
+  - {fileID: 1205855729}
+  - {fileID: 1511688300}

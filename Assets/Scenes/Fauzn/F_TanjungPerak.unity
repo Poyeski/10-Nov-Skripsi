@@ -28514,8 +28514,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd9c02e06ce4004cb8a888347ec9401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnPointID: SpawnTunnelWest
-  id: SpawnTunnelWest
+  spawnPointID: Spawn_TanjungPerak_West
+  id: Spawn_TanjungPerak_West
 --- !u!4 &462554595
 Transform:
   m_ObjectHideFlags: 0

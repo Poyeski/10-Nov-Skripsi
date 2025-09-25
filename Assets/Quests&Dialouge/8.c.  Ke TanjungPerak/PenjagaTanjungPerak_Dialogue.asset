@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
+  m_Name: PenjagaTanjungPerak_Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
+  requiredQuest: {fileID: 11400000, guid: 0ff2882485cc5454ea1ad5f969724e32, type: 2}
+  requirementMode: 1
+  questTalkID: PenjagaRajawali
+  npcName: Penjaga Jalan Rajawali
+  npcPortrait: {fileID: 7500509103958437945, guid: 8564dfd41aea1b145a21922de3686abd, type: 3}
+  dialogueLines:
+  - Apakah kau sudah siap
+  - Untuk ke Jalan Rajawali?
+  - Baiklah, segera bergegas!
+  - TKR akan mendukungmu!
+  - Terima Kasih
+  autoProgressLines: 00
+  endDialogueLines: 00
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Ya!
+    nextDialogueIndexes: 02000000
+    givesQuest: 01
+    questPerChoice:
+    - {fileID: 11400000, guid: 8820ed640bc72c14a9e8dc31cd94dae8, type: 2}
+    playerResponses:
+    - 
+    requiredQuestIDPerChoice: []
+  questInProgressIndex: 3
+  questCompletedIndex: 4
+  quest: {fileID: 11400000, guid: 8820ed640bc72c14a9e8dc31cd94dae8, type: 2}
+  displayMode: 0
+  npcBiography: 
+  reInteractLines: []
+  reInteractVoiceSounds: []
+  reInteractVoicePitch: []
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1
