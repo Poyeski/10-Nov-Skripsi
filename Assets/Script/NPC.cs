@@ -1,12 +1,4 @@
-﻿// todo: dialogueData keganti dengan yang mungkin tadi adalah default dialogue dan reinterract dialogue
-// (ada pada fungsi interract). 
-// Solusi: 
-// * Bikin currentDialogueData sebagai penanda apakah benar benar dialogue yang aktif.
-// (aktif dalam konteks di sini adalah seperti quest)
-
-// note: dialogueData sekarang digunakan sebagai penyimpanan dialogue sebenaranya yang seharusnya temporary
-
-using System.Collections;
+﻿using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;

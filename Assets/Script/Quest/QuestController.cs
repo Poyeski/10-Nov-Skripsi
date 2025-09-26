@@ -35,9 +35,6 @@ public class QuestController : MonoBehaviour
 
     public void AcceptQuest(Quest quest)
     {
-
-        //CheckInventoryForQuests();
-        //questUI.UpdateQuestUI();
         // COMMENT: Guard - jangan accept quest yang sudah hand-in atau sudah dibypass/cancelled
         if (IsQuestHandedIn(quest.questID))
         {
@@ -174,7 +171,7 @@ public class QuestController : MonoBehaviour
 
         return true;
     }
-   
+
     public void CompleteQuest(Quest quest, Quest questCabangDipilih = null)
     {
         QuestProgress toRemove = activateQuests.Find(q => q.QuestID == quest.questID);
@@ -611,8 +608,5 @@ public class QuestController : MonoBehaviour
             }
         }
     }
-
-
-
 }
 

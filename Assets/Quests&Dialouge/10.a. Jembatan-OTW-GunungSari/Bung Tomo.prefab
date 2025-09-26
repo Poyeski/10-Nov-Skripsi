@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bung Tomo
       objectReference: {fileID: 0}
+    - target: {fileID: 1721918955934011857, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
+      propertyPath: npcPortrait
+      value: 
+      objectReference: {fileID: 7356778731547254491, guid: bd50367c3f7d4b34ea61a673f4445661, type: 3}
+    - target: {fileID: 1721918955934011857, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 5108598e2e695a145b7631499f34d4ab, type: 2}
     - target: {fileID: 7263530836526043220, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

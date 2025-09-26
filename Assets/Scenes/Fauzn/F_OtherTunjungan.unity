@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 8510231}
   - component: {fileID: 8510230}
   m_Layer: 0
-  m_Name: F_p3Tunjungan_Spawn_JembatanMerah
+  m_Name: F_OtherTunjungan_Spawn_JembatanMerah
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,8 +148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd9c02e06ce4004cb8a888347ec9401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnPointID: F_p3Tunjungan_Spawn_JembatanMerah
-  id: F_p3Tunjungan_Spawn_JembatanMerah
+  spawnPointID: F_OtherTunjungan_Spawn_JembatanMerah
+  id: F_OtherTunjungan_Spawn_JembatanMerah
 --- !u!4 &8510231
 Transform:
   m_ObjectHideFlags: 0
@@ -324,6 +324,10 @@ PrefabInstance:
     - target: {fileID: 7176503368502817520, guid: abc459ab2355f4840840984fdf109791, type: 3}
       propertyPath: m_Name
       value: Soengkono
+      objectReference: {fileID: 0}
+    - target: {fileID: 7176503368502817520, guid: abc459ab2355f4840840984fdf109791, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12075,7 +12079,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &180415709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12105,12 +12109,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180415708}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.48, y: 46.9, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.29686, y: 50.01298, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1136854423}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &180415711
 MonoBehaviour:
@@ -12860,12 +12864,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 271362083}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -49.56, y: 0.02, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -50.37686, y: 3.1329799, z: 0}
   m_LocalScale: {x: 17.96, y: 17.96, z: 17.96}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1136854423}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &293733571
 PrefabInstance:
@@ -12881,15 +12885,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1174186170269715302, guid: 956ae431f1e29424788d479f1520c415, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8755814502033136026, guid: 956ae431f1e29424788d479f1520c415, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 83.92415
+      value: 25.64
       objectReference: {fileID: 0}
     - target: {fileID: 8755814502033136026, guid: 956ae431f1e29424788d479f1520c415, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.794127
+      value: 21.85
       objectReference: {fileID: 0}
     - target: {fileID: 8755814502033136026, guid: 956ae431f1e29424788d479f1520c415, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13209,6 +13213,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bung Tomo
       objectReference: {fileID: 0}
+    - target: {fileID: 3708756649545715634, guid: c82a898f34fa39e40b4cf7552636367b, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 841126cdd92cc784d97de356224ec895, type: 2}
     - target: {fileID: 4634314383613496887, guid: c82a898f34fa39e40b4cf7552636367b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 25.2176
@@ -28602,7 +28610,7 @@ GameObject:
   - component: {fileID: 651224505}
   - component: {fileID: 651224504}
   m_Layer: 0
-  m_Name: F_p3Tunjungan_Spawn_TanjungPerak
+  m_Name: F_OtherTunjungan_Spawn_TanjungPerak
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28620,8 +28628,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd9c02e06ce4004cb8a888347ec9401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnPointID: F_p3Tunjungan_Spawn_TanjungPerak
-  id: F_p3Tunjungan_Spawn_TanjungPerak
+  spawnPointID: F_OtherTunjungan_Spawn_TanjungPerak
+  id: F_OtherTunjungan_Spawn_TanjungPerak
 --- !u!4 &651224505
 Transform:
   m_ObjectHideFlags: 0
@@ -42547,7 +42555,7 @@ GameObject:
   - component: {fileID: 750022224}
   - component: {fileID: 750022225}
   m_Layer: 0
-  m_Name: F_p3Tunjungan_Spawn
+  m_Name: F_OtherTunjunganSpawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -42580,8 +42588,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd9c02e06ce4004cb8a888347ec9401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnPointID: F_p3Tunjungan
-  id: F_p3Tunjungan
+  spawnPointID: F_OtherTunjungan
+  id: F_OtherTunjungan
 --- !u!1 &762123487
 GameObject:
   m_ObjectHideFlags: 0
@@ -42593,6 +42601,7 @@ GameObject:
   - component: {fileID: 762123489}
   - component: {fileID: 762123488}
   - component: {fileID: 762123490}
+  - component: {fileID: 762123491}
   m_Layer: 0
   m_Name: LevelController
   m_TagString: Untagged
@@ -42643,6 +42652,18 @@ MonoBehaviour:
   enablePlayer: 1
   enableUI: 1
   enableCombat: 0
+--- !u!114 &762123491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762123487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d1de60c8565e646b50a1b02a9da9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseController
 --- !u!1 &767483012
 GameObject:
   m_ObjectHideFlags: 0
@@ -42946,7 +42967,7 @@ PrefabInstance:
     - target: {fileID: 8322231913553560533, guid: 25f5466177ddbd04786ae265b5795105, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 5729767552346631639, guid: 9f513fd68b235a14b848cffed73c581d, type: 3}
+      objectReference: {fileID: 6524058744069597421, guid: 9f513fd68b235a14b848cffed73c581d, type: 3}
     - target: {fileID: 8742029349657909176, guid: 25f5466177ddbd04786ae265b5795105, type: 3}
       propertyPath: m_Name
       value: MobilMallaby 2
@@ -43129,11 +43150,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 63.92799
+      value: 23.49
       objectReference: {fileID: 0}
     - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -11.947827
+      value: 21.89
       objectReference: {fileID: 0}
     - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -43170,6 +43191,10 @@ PrefabInstance:
     - target: {fileID: 6630645804370583328, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
       propertyPath: m_Name
       value: IntelNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 6630645804370583328, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44373,6 +44398,208 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &964085634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 964085635}
+  - component: {fileID: 964085637}
+  - component: {fileID: 964085636}
+  m_Layer: 0
+  m_Name: ToOtherPenyergapan
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &964085635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964085634}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 20.05, y: -6.13, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1740223351}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &964085636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964085634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b830e50ff320aa248a2e0c7dbdc81453, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
+  sceneName: F_OtherPenyergapan
+  spawnId: TunjunganSpawnSouth
+  playerTag: Player
+  useTrigger: 1
+  saveBeforeLoad: 1
+  requireQuest: 1
+  questCheckType: 0
+  questID: 
+  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  bypassRequirements: 0
+--- !u!61 &964085637
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964085634}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.40269852, y: 0.40083838}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.90588, y: 1.2238779}
+  m_EdgeRadius: 0
+--- !u!1 &994843595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 994843596}
+  - component: {fileID: 994843598}
+  - component: {fileID: 994843597}
+  m_Layer: 0
+  m_Name: ToMarkasBosch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &994843596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994843595}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 35.23, y: 0.52, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1740223351}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &994843597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994843595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b830e50ff320aa248a2e0c7dbdc81453, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
+  sceneName: F_MarkasBosch
+  spawnId: TunjunganSpawnSouth
+  playerTag: Player
+  useTrigger: 1
+  saveBeforeLoad: 1
+  requireQuest: 1
+  questCheckType: 0
+  questID: 
+  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  bypassRequirements: 0
+--- !u!61 &994843598
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994843595}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.30132866, y: 0.015824318}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.5538673, y: 2.697935}
+  m_EdgeRadius: 0
 --- !u!1 &1005699984
 GameObject:
   m_ObjectHideFlags: 0
@@ -44871,6 +45098,8 @@ Transform:
   - {fileID: 834960767}
   - {fileID: 313068952}
   - {fileID: 643339894}
+  - {fileID: 180415710}
+  - {fileID: 271362086}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1189508009
@@ -44950,6 +45179,10 @@ PrefabInstance:
     - target: {fileID: 2893602519169396807, guid: 9b8acff84babb2443b73e2d8c70bda3b, type: 3}
       propertyPath: m_Name
       value: Mayjen Moestopo
+      objectReference: {fileID: 0}
+    - target: {fileID: 2893602519169396807, guid: 9b8acff84babb2443b73e2d8c70bda3b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4747162167411221179, guid: 9b8acff84babb2443b73e2d8c70bda3b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -45125,7 +45358,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1203789672
 Transform:
   m_ObjectHideFlags: 0
@@ -45357,7 +45590,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1260426540
 Transform:
   m_ObjectHideFlags: 0
@@ -46500,7 +46733,6 @@ GameObject:
   - component: {fileID: 1429483658}
   - component: {fileID: 1429483660}
   - component: {fileID: 1429483659}
-  - component: {fileID: 1429483661}
   m_Layer: 0
   m_Name: RumahBudi
   m_TagString: Untagged
@@ -46584,19 +46816,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 15.350067, y: 10.8034935}
   m_EdgeRadius: 0
---- !u!114 &1429483661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1429483657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8521d685b6a7ac243b67c1c1e16b7bde, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestLocationTrigger
-  locationID: RumahBudi_P2Tunjungan
 --- !u!1 &1431565619
 GameObject:
   m_ObjectHideFlags: 0
@@ -46608,7 +46827,7 @@ GameObject:
   - component: {fileID: 1431565621}
   - component: {fileID: 1431565620}
   m_Layer: 0
-  m_Name: F_p3Tunjungan_Spawn_Rajawali
+  m_Name: F_OtherTunjungan_Spawn_Rajawali
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47067,6 +47286,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8322231913553560533, guid: 2d688f94b23eb884d9a9b65b11fe973c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1836338388391527670, guid: 9f513fd68b235a14b848cffed73c581d, type: 3}
     - target: {fileID: 8742029349657909176, guid: 2d688f94b23eb884d9a9b65b11fe973c, type: 3}
       propertyPath: m_Name
       value: MobilMallaby 1
@@ -47087,6 +47310,7 @@ GameObject:
   - component: {fileID: 1507744612}
   - component: {fileID: 1507744611}
   - component: {fileID: 1507744613}
+  - component: {fileID: 1507744614}
   m_Layer: 0
   m_Name: Tunjungan
   m_TagString: Untagged
@@ -47174,6 +47398,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   confinerShape: {fileID: 1507744611}
   isPrimaryBounds: 1
+--- !u!114 &1507744614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507744610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8521d685b6a7ac243b67c1c1e16b7bde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestLocationTrigger
+  locationID: Tunjungan_F_OtherTunjungan
 --- !u!1 &1520085285
 GameObject:
   m_ObjectHideFlags: 0
@@ -47191,7 +47428,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1520085286
 Transform:
   m_ObjectHideFlags: 0
@@ -88248,7 +88485,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1657944176
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -88697,6 +88934,9 @@ Transform:
   - {fileID: 1520085286}
   - {fileID: 1260426540}
   - {fileID: 1203789672}
+  - {fileID: 964085635}
+  - {fileID: 2120865525}
+  - {fileID: 994843596}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1758610329
@@ -91024,6 +91264,107 @@ Transform:
   - {fileID: 1568184068}
   m_Father: {fileID: 1243940891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2120865524
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2120865525}
+  - component: {fileID: 2120865527}
+  - component: {fileID: 2120865526}
+  m_Layer: 0
+  m_Name: ToOtherPenyergapan (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2120865525
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120865524}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 31.39, y: -6.13, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1740223351}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2120865526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120865524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b830e50ff320aa248a2e0c7dbdc81453, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
+  sceneName: F_OtherPenyergapan
+  spawnId: TunjunganSpawnSouth
+  playerTag: Player
+  useTrigger: 1
+  saveBeforeLoad: 1
+  requireQuest: 1
+  questCheckType: 0
+  questID: 
+  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  bypassRequirements: 0
+--- !u!61 &2120865527
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120865524}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.40269852, y: 0.40083838}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.90588, y: 1.2238779}
+  m_EdgeRadius: 0
 --- !u!1 &2133248311
 GameObject:
   m_ObjectHideFlags: 0
@@ -91183,6 +91524,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bayangan_Pesawat
       objectReference: {fileID: 0}
+    - target: {fileID: 6478017056436435399, guid: 5f67fea5e38a3d4499f7b3f913429b2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -91270,9 +91615,7 @@ SceneRoots:
   - {fileID: 8510231}
   - {fileID: 1431565621}
   - {fileID: 1136854423}
-  - {fileID: 271362086}
   - {fileID: 1201776018}
-  - {fileID: 180415710}
   - {fileID: 1696948719689589784}
   - {fileID: 76415384}
   - {fileID: 1486818279}

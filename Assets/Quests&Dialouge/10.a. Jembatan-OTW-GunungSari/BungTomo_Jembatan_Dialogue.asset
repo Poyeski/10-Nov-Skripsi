@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b75fdd70712aa449db0d88560bc6e8, type: 3}
+  m_Name: BungTomo_Jembatan_Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  isDefaultDialogue: 0
+  requiredFlag: {fileID: 0}
+  requiredFlagValue: 1
+  setFlagOnStart: {fileID: 0}
+  setFlagValue: 1
+  requiredQuest: {fileID: 0}
+  requirementMode: 0
+  questTalkID: BungTomo
+  npcName: Bung Tomo
+  npcPortrait: {fileID: -8691007493690613948, guid: 448298b84a52f594096a5c759283afa5, type: 3}
+  dialogueLines:
+  - Halo
+  - Mungkin kau sudah kenal dengan diriku
+  - Aku Soetomo, atau biasa dipanggil Bung Tomo
+  - Sebagaimana yang kau ketahui...
+  - '... sekutu sekarng bergerak menuju '
+  - oleh karena itu berdasarkan perintah Brigjen Moestopo
+  - ...kami akan mengungsikan pimpinan TKR terlebih dahulu ke Gunung Sari
+  - Di sana kita bisa lebih aman untuk mengkoordinasi TKR di Surabaya
+  - Benar
+  - Oleh karena itu aku bersama Letkol Soengkono...
+  - ..sekarang sedang mempersiapkan keberangkatan ke Gunung Sari
+  - Ya
+  - Aku ingin kau ikut
+  - Aku sudah lihat kemampuan mu !
+  - walau banyak pimpinan TKR yang meragukanmu
+  - bahkan ada yang menganggapmu antek-antek sekutu
+  - Akan tetapi setelah melihat pertarunganmu dengan Sekutu
+  - Aku yakin kalau kau benar-benar di pihak kita
+  - Oh iya, aku ingin mengatak sesuatu lagi
+  - Strategi mu untuk mencegat sekutu di Jembatan Merah merupakan pilihan yang bagus
+  - Berkatmu sekutu berhasil tertahan di sana
+  - Dan aku mendapat kabar, bahwa fakta kau menahan mereka di jembatan
+  - Membuat sekutu tidak bisa "flanking" pasukan kita
+  - sehingga korban TKR tidak terlalu besar
+  - Oleh karena itu. kita bisa menyisakan lebih banya pasukan TKR
+  - untuk membantu pengawalan pimpinan TKR ini
+  - Aku mewakili seluruh pasukan TKR di Surabaya
+  - Berterima kasih kepadamu!
+  - Hahaha, kau benar
+  - Baiklah tanpa basi basi, apakah kau sudah siap?
+  - Ok, akan kutunggu di dalam Bus
+  - Hah, apa?
+  - Hmm, sudah kuduga kalau mereka akan melakukan hal itu
+  - Baiklah, aku mengizinkanmu untuk pergi terlebih dahulu
+  - Tetap ingat untuk selalu jaga diri dan hati-hati
+  - Terima kasih sudah membantu!
+  - Segera berangkat!
+  - Terima kasih!
+  autoProgressLines: 
+  endDialogueLines: 000000000000000000000000000000000000000000000000000000000000010000000001
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 7
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - Aku Setuju
+    - Tunjungan sekarang sudah tidak aman
+    - Jika area ini diserang sekutu
+    - Aku khawatir pimpinan TKR akan jadi korban
+    - Jika mereka terbunuh, maka perlawan TKR di Surabaya akan chaos
+    - Dan semakin mudah untuk dikalahkan
+    - Kita harus mengungsikan mereka segera
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 10
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - Apa kau butuh bantuan ku??
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 17
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - ....
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 27
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - 'Tidak usah terlalu di pikirkan '
+    - Aku juga melakukkanya karena perintah Brigadir Jendral mu
+    - Sebagai bentuk tanggung jawab
+    requiredQuestIDPerChoice: []
+  - dialogueIndex: 29
+    choices:
+    - Baiklah
+    - Tunggu.....
+    nextDialogueIndexes: 1e0000001f000000
+    givesQuest: 0101
+    questPerChoice:
+    - {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}
+    - {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}
+    playerResponses: []
+    requiredQuestIDPerChoice:
+    - 
+    - Intel
+  - dialogueIndex: 29
+    choices: []
+    nextDialogueIndexes: 
+    givesQuest: 
+    questPerChoice: []
+    playerResponses:
+    - Aku Mendapat Intel Bahwa....
+    - Kolonel Bosch akan menyergap pimpinan TKR
+    - Oleh karena itu, aku ada usul
+    - Untuk mengamankan jalan para pimpinan TKR
+    - Dengan menyerang markas mereka terlebih dahulu
+    requiredQuestIDPerChoice: []
+  questInProgressIndex: 36
+  questCompletedIndex: 37
+  quest: {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}
+  displayMode: 0
+  npcBiography: Bung Tomo adalah tokoh revolusioner di Surabaya
+  reInteractLines: []
+  reInteractVoiceSounds: []
+  reInteractVoicePitch: []
+  questOnDialogueComplete: {fileID: 0}
+  dialogueEndIndex: -1
