@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PenjagaTanjungPerak
       objectReference: {fileID: 0}
+    - target: {fileID: 1721918955934011857, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 947f53b0534c00643bff29df051a7aeb, type: 2}
     - target: {fileID: 7263530836526043220, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

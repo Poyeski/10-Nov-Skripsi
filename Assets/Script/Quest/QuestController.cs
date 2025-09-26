@@ -29,7 +29,7 @@ public class QuestController : MonoBehaviour
         QuestEvents.OnObjectShotObject += HandleObjectShotObject;
         QuestEvents.OnNPCTalked += HandleNPCTalked;
         // 🆕 Tambah event ReachLocation
-       // QuestEvents.OnLocationReached += HandleLocationReached; // ✅ baru
+        QuestEvents.OnLocationReached += HandleLocationReached; // ✅ baru
 
     }
 
@@ -315,6 +315,9 @@ public class QuestController : MonoBehaviour
     private void OnEnable()
     {
         DialogueController.OnDialogueEnded += HandleDialogueEnded;
+        // REVISI: subscribe ke event lokasi (reach location)
+        QuestEvents.OnLocationReached += HandleLocationReached; // REVISI: subscribe event ReachLocation
+    
     }
     private void OnDisable()
     {
@@ -566,35 +569,49 @@ public class QuestController : MonoBehaviour
 
     // 🆕 NEW HANDLER: Reach Location
     // ✅ Fungsi baru untuk objektif ReachLocation
-    public void HandleLocationReached(string locationID)
+    private void HandleLocationReached(string locationID)
     {
-        Debug.Log($"[QuestController] Player mencapai lokasi: {locationID}");
-
         foreach (var quest in activateQuests.ToList())
         {
+            bool anyUpdated = false;
             foreach (var obj in quest.objectives)
             {
                 if (obj.type == ObjectiveType.ReachLocation &&
                     obj.objectiveID == locationID &&
                     !obj.isCompleted)
                 {
-                    obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount); // progress
+                    obj.currentAmount = Mathf.Min(obj.currentAmount + 1, obj.requiredAmount);
                     Debug.Log($"[QuestController] Objective '{obj.description}' progress: {obj.currentAmount}/{obj.requiredAmount}");
+                    anyUpdated = true; // ✅ tandai bahwa ada progress
                 }
             }
 
-            // cek quest completion setelah update
-            if (quest.IsCompleted) // ✅ pakai IsCompleted
+            // kalau ada objektif yang updated, cek status quest
+            if (anyUpdated)
             {
-                if (quest.quest.requireHandIn)
-                    handinQuestIDs.Add(quest.quest.questID);
+                if (quest.IsCompleted)
+                {
+                    if (quest.quest.requireHandIn)
+                    {
+                        // quest butuh di-hand-in, masukkan ke list hand-in
+                        handinQuestIDs.Add(quest.quest.questID);
+                        questUI.UpdateQuestUI();
+                    }
+                    else
+                    {
+                        // quest tidak butuh hand-in, langsung complete & hilang dari UI
+                        CompleteQuest(quest.quest);
+                    }
+                }
                 else
-                    CompleteQuest(quest.quest);
+                {
+                    // kalau belum complete, cukup update UI biar progress kelihatan
+                    questUI.UpdateQuestUI();
+                }
             }
         }
-
-        questUI.UpdateQuestUI();
     }
+
 
 
 }

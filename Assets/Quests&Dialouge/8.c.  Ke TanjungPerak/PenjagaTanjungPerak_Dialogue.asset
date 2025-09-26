@@ -17,14 +17,14 @@ MonoBehaviour:
   requiredFlagValue: 1
   setFlagOnStart: {fileID: 0}
   setFlagValue: 1
-  requiredQuest: {fileID: 11400000, guid: 0ff2882485cc5454ea1ad5f969724e32, type: 2}
+  requiredQuest: {fileID: 11400000, guid: cc7e4ef49e1df574197c3dd3742ba9fd, type: 2}
   requirementMode: 1
-  questTalkID: PenjagaRajawali
-  npcName: Penjaga Jalan Rajawali
+  questTalkID: PenjagaTanjungPerak
+  npcName: Penjaga Tanjung Perak
   npcPortrait: {fileID: 7500509103958437945, guid: 8564dfd41aea1b145a21922de3686abd, type: 3}
   dialogueLines:
   - Apakah kau sudah siap
-  - Untuk ke Jalan Rajawali?
+  - Untuk ke Tanjung Perak?
   - Baiklah, segera bergegas!
   - TKR akan mendukungmu!
   - Terima Kasih

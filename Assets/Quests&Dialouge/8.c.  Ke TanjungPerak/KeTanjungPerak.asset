@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b03e24b78758934b86e9849f520d50a, type: 3}
   m_Name: KeTanjungPerak
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  completionMode: 1
+  completionMode: 0
   questID: KeTanjungPerak
   questName: Ke Tanjung Perak
   description: Pergi Tanjung Perak
   questImage: {fileID: 0}
   objectives:
-  - objectiveID: F_TanjungPerak
+  - objectiveID: JalanKiri_TanjungPerak
     description: Ke Tanjung Perak
     type: 6
     requiredAmount: 1

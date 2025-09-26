@@ -13,6 +13,10 @@ PrefabInstance:
       value: Soengkono
       objectReference: {fileID: 0}
     - target: {fileID: 1721918955934011857, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
+      propertyPath: npcName
+      value: Soengkono
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721918955934011857, guid: c5e519e8d1c00834bbcfab1a3066f628, type: 3}
       propertyPath: dialogueData
       value: 
       objectReference: {fileID: 11400000, guid: 5109c554fa452264999c97a4d56bca23, type: 2}

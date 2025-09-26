@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 11347536}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -110.4, y: 20.3, z: 0}
+  m_LocalPosition: {x: -107.98, y: 36.74, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -42477,6 +42477,7 @@ GameObject:
   - component: {fileID: 762123488}
   - component: {fileID: 762123490}
   - component: {fileID: 762123491}
+  - component: {fileID: 762123492}
   m_Layer: 0
   m_Name: LevelController
   m_TagString: Untagged
@@ -42539,6 +42540,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51d1de60c8565e646b50a1b02a9da9fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseController
+--- !u!114 &762123492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762123487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec15d48a5b7be624683af262a9531c6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestAutoStarter
+  questsToStart:
+  - {fileID: 11400000, guid: dd62b5a3f79b9834c80636e3bb5fc325, type: 2}
 --- !u!1 &767483012
 GameObject:
   m_ObjectHideFlags: 0
@@ -44584,7 +44599,7 @@ Transform:
   m_GameObject: {fileID: 1038594452}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.8, y: 10.53, z: 0}
+  m_LocalPosition: {x: -25.34, y: 26.26, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -44603,7 +44618,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca309cca62a7f3c42b279ec618e835b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapTransition
-  mapBoundary: {fileID: 240839626}
+  mapBoundary: {fileID: 1429483660}
   direction: 4
   TeleportTargetPosition: {fileID: 1418822385}
   additivePos: 0
@@ -44641,7 +44656,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.163414, y: -0.3340435}
+  m_Offset: {x: 0.17482471, y: 0.01971054}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -44651,7 +44666,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.4756784, y: 0.63785934}
+  m_Size: {x: 3.3657665, y: 0.70632553}
   m_EdgeRadius: 0
 --- !u!1 &1123730619
 GameObject:
@@ -45030,7 +45045,7 @@ Transform:
   m_GameObject: {fileID: 1203789671}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -36.94, y: 0.72, z: 0}
+  m_LocalPosition: {x: 35.47, y: 19.68, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -45048,15 +45063,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b830e50ff320aa248a2e0c7dbdc81453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
-  sceneName: F_Tunjungan
-  spawnId: TunjunganSpawnSouth
+  sceneName: F_Rajawali
+  spawnId: F_RajawaliSpawn
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  questSO: {fileID: 11400000, guid: 8820ed640bc72c14a9e8dc31cd94dae8, type: 2}
   bypassRequirements: 0
 --- !u!61 &1203789674
 BoxCollider2D:
@@ -45092,7 +45107,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.3355732, y: -0.091342926}
+  m_Offset: {x: -0.72997856, y: -0.091342926}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -45102,7 +45117,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.0556755, y: 4.9045334}
+  m_Size: {x: 1.752285, y: 4.9045334}
   m_EdgeRadius: 0
 --- !u!1001 &1205855729
 PrefabInstance:
@@ -45319,7 +45334,7 @@ Transform:
   m_GameObject: {fileID: 1260426539}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 34.73, y: 19.52, z: 0}
+  m_LocalPosition: {x: -37.2, y: 0.68, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -45345,7 +45360,7 @@ MonoBehaviour:
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  questSO: {fileID: 11400000, guid: 5e5f101bb3d763f4aa585e786299d9b1, type: 2}
   bypassRequirements: 0
 --- !u!61 &1260426542
 BoxCollider2D:
@@ -46373,7 +46388,7 @@ Transform:
   m_GameObject: {fileID: 1418822384}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 90.84, y: -20.71, z: 0}
+  m_LocalPosition: {x: 107.99, y: -36.87, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
