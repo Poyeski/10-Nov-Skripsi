@@ -266,7 +266,7 @@ public class PlayerAimWeapon : MonoBehaviour
     {
         if (PlayerDeathSignal.Instance != null)
         {
-            PlayerDeathSignal.Instance.OnPlayerDeath();
+            PlayerDeathSignal.Instance.TriggerDeathTimeline(); // ✅ panggil method baru
         }
         else if (GameOverController.Instance != null)
         {
@@ -275,7 +275,6 @@ public class PlayerAimWeapon : MonoBehaviour
 
         gameObject.SetActive(false); // tetap nonaktifkan Player
     }
-
 
     private void UpdateHealthBar()
     {

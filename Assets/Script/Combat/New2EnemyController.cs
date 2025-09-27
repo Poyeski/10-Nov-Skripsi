@@ -120,6 +120,13 @@ public class New2EnemyController : MonoBehaviour
 
     void Update()
     {
+        if (PauseController.IsGamePaused)
+        {
+            animator.SetBool("IsWalking", false); // pastikan anim jalan stop
+            return; // langsung keluar, stop semua logic
+        }
+
+
         if (health <= 0) return;
 
         FindTarget();

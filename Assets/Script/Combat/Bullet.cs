@@ -5,8 +5,16 @@ public class Bullet : MonoBehaviour
     public float damage = 10f;
     public bool isEnemyBullet = false;
 
+    private Rigidbody2D rb;
+    private Vector2 savedVelocity;
+
     [Header("Debug")]
     public bool showDebug = false;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
 
     void Start()
     {
@@ -30,7 +38,25 @@ public class Bullet : MonoBehaviour
             Debug.Log(isEnemyBullet ? "Ini adalah bullet enemy/boss" : "Ini adalah bullet player/ally/VIP");
         }
     }
-
+    void Update()
+    {
+        if (PauseController.IsGamePaused)
+        {
+            if (rb != null && rb.linearVelocity != Vector2.zero)
+            {
+                savedVelocity = rb.linearVelocity;
+                rb.linearVelocity = Vector2.zero; // hentikan gerak
+            }
+        }
+        else
+        {
+            if (rb != null && rb.linearVelocity == Vector2.zero && savedVelocity != Vector2.zero)
+            {
+                rb.linearVelocity = savedVelocity; // lanjutkan gerak
+                savedVelocity = Vector2.zero;      // reset biar gak dobel
+            }
+        }
+    }
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (showDebug)
