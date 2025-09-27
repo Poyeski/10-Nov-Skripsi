@@ -83,6 +83,10 @@ public class QuestController : MonoBehaviour
         }
         activateQuests.Add(progress);
 
+        // 🆕 Play cutscene saat quest aktif (opsional)
+        // sesudah
+        QuestCutsceneTrigger.Instance?.PlayCutscene(quest);
+
         CheckInventoryForQuests();
         questUI.UpdateQuestUI();
     }
@@ -211,6 +215,10 @@ public class QuestController : MonoBehaviour
                 QuestFlagManager.Instance.SetFlag($"quest_{quest.questID}_completed", true);
                 Debug.Log($"[QuestController] Quest {quest.questName} auto-completed tanpa hand-in");
             }
+
+            // 🆕 Play cutscene saat quest complete
+            // sesudah
+            QuestCutsceneTrigger.Instance?.PlayCutscene(quest);
         }
 
 

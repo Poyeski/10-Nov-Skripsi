@@ -264,9 +264,18 @@ public class PlayerAimWeapon : MonoBehaviour
 
     void Die()
     {
-        // Trigger game over
-        gameObject.SetActive(false);
+        if (PlayerDeathSignal.Instance != null)
+        {
+            PlayerDeathSignal.Instance.OnPlayerDeath();
+        }
+        else if (GameOverController.Instance != null)
+        {
+            GameOverController.Instance.TriggerGameOver(); // fallback
+        }
+
+        gameObject.SetActive(false); // tetap nonaktifkan Player
     }
+
 
     private void UpdateHealthBar()
     {
@@ -287,6 +296,13 @@ public class PlayerAimWeapon : MonoBehaviour
     public float GetCurrentHealth()
     {
         return currentHealth;
+    }
+
+    public void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        UpdateHealthBar();
+        Debug.Log("[PlayerAimWeapon] Health di-reset ke penuh saat load scene: " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 }
 

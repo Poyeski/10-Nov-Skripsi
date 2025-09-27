@@ -22,6 +22,13 @@ public class SaveController : MonoBehaviour
 
     [SerializeField] private bool enableDebug = true;
 
+    [SerializeField] private string currentSceneName; // 🔧 simpan nama scene terakhir
+    public string CurrentSceneName   // 🔧 properti publik untuk GameOverController
+    {
+        get => currentSceneName;
+        set => currentSceneName = value;
+    }
+
 
     private void Awake()
     {
@@ -32,6 +39,9 @@ public class SaveController : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // Awal load -> simpan scene aktif
+        currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
