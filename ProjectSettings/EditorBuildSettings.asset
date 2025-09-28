@@ -35,6 +35,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Fauzn/F_JembatanTunjungan.unity
     guid: a63e40d597b2a14459fba52303f998d7
+  - enabled: 1
+    path: Assets/Scenes/Fauzn/F_JembatanPenyergapan.unity
+    guid: 5bf664e1755a7df4bbb3ca42a0396f7c
   - enabled: 0
     path: Assets/Scenes/Mallaby.unity
     guid: 743817e5547f8fb42a48f5015f17e08a
