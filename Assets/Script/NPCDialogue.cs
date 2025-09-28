@@ -1,7 +1,8 @@
-﻿using UnityEngine;
-using System.Collections;
-using UnityEngine.UI;
+﻿using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using static NPCDialogue;
 
 // This script defines a ScriptableObject for NPC dialogue in a Unity game.
 [CreateAssetMenu(fileName = "NewNPCDialogue", menuName = "NPC Dialogue")]
@@ -40,6 +41,20 @@ public class NPCDialogue : ScriptableObject
     public AudioClip voiceSound; // Sound effect played while typing out dialogue
     public float voicePitch = 1.0f; // Pitch of the voice sound effect
 
+    public enum QuestRequirementType
+    {
+        Active,      // Quest harus sedang aktif
+        Completed    // Quest harus sudah di-hand-in
+    }
+
+    [System.Serializable]
+    public class DialogueChoiceRequirement
+    {
+        public Quest requiredQuest; // drag & drop SO
+        public QuestRequirementType requirementType;
+    }
+
+
     public DialogueChoice[] choices; // Array of dialogue choices available to the player
 
     // What does he say while quest is in progress
@@ -66,6 +81,7 @@ public class NPCDialogue : ScriptableObject
     [Header("Quest On Dialogue Complete")]
     public Quest questOnDialogueComplete; // Quest yang diberikan saat dialog selesai
     public int dialogueEndIndex = -1;     // Index line yang dianggap akhir untuk trigger quest
+
 }
 
 public enum CharacterUIDisplayMode
@@ -73,6 +89,8 @@ public enum CharacterUIDisplayMode
     OnInteract,
     OnVisible
 }
+
+
 
 [System.Serializable]
 public class  DialogueChoice
@@ -88,14 +106,16 @@ public class  DialogueChoice
 
     public Quest[] questPerChoice; // Quest spesifik yang diberikan untuk setiap pilihan
 
+    public string[] playerResponses; // Tambahan: jawaban detail Player
+
+    [Header("Requirements Per Choice")]
+    public DialogueChoiceRequirement[] requiredQuests; // 🔹 NEW
+
     //[HideInInspector]
     //public string[] requiredQuestIDPerChoice; // Disembunyikan dari Inspector, nanti kita tampilkan pakai custom drawer
 
-    // Tambahan: jawaban detail Player
-    public string[] playerResponses;
-
     // ⬇️ Tambahan untuk syarat kemunculan tiap pilihan
-    public string[] requiredQuestIDPerChoice;
+    //public string[] requiredQuestIDPerChoice;
 
     public enum CharacterUIDisplayMode
     {

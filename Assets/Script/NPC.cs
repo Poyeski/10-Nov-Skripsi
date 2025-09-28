@@ -451,10 +451,16 @@ public class NPC : MonoBehaviour, IInteractable
                 Quest selectedQuest = (choice.questPerChoice != null && i < choice.questPerChoice.Length) ? choice.questPerChoice[i] : null;
                 string choiceText = choice.choices[i];
 
-                dialogueUI.CreateChoiceButton(
-                    choiceText,
-                    () => ChoiceOption(nextIndex, givesQuest, selectedQuest)
-                );
+
+                // 🔹 NEW: cek requirement sebelum bikin tombol
+                // ✅ SESUDAH: pakai index
+                if (IsChoiceAvailable(choice, i)) // 🔹 REVISI di sini
+                {
+                    dialogueUI.CreateChoiceButton(
+                        choiceText,
+                        () => ChoiceOption(nextIndex, givesQuest, selectedQuest)
+                    );
+                }
             }
         }
         else if (hasPlayerResponses)
@@ -591,4 +597,32 @@ public class NPC : MonoBehaviour, IInteractable
         QuestController.Instance.HandInQuest(quest.questID);
         DebugLog($"Quest {quest.questID} handed in and reward given");
     }
+
+    // 🔹 NEW: cek apakah sebuah pilihan valid
+    // 🔹 REVISI: tambah parameter int choiceIndex, cek requirement per-choice bukan global
+    private bool IsChoiceAvailable(DialogueChoice choice, int choiceIndex)
+    {
+        // ✅ Kalau requiredQuests null atau index melebihi array → tidak ada syarat, selalu true
+        if (choice.requiredQuests == null || choiceIndex >= choice.requiredQuests.Length)
+            return true;
+
+        var req = choice.requiredQuests[choiceIndex];
+        if (req == null || req.requiredQuest == null)
+            return true; // ✅ kalau kosong/null, tetap true
+
+        bool valid = false;
+
+        if (req.requirementType == QuestRequirementType.Active)
+        {
+            valid = QuestController.Instance.IsQuestActive(req.requiredQuest.questID);
+        }
+        else if (req.requirementType == QuestRequirementType.Completed)
+        {
+            valid = QuestController.Instance.IsQuestHandedIn(req.requiredQuest.questID);
+        }
+
+        return valid;
+    }
+
+
 }

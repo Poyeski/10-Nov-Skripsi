@@ -34,7 +34,7 @@ MonoBehaviour:
   - Benar
   - Oleh karena itu aku bersama Letkol Soengkono...
   - ..sekarang sedang mempersiapkan keberangkatan ke Gunung Sari
-  - Ya
+  - Ya, kau benar
   - Aku ingin kau ikut
   - Aku sudah lihat kemampuan mu !
   - walau banyak pimpinan TKR yang meragukanmu
@@ -81,7 +81,7 @@ MonoBehaviour:
     - Jika mereka terbunuh, maka perlawan TKR di Surabaya akan chaos
     - Dan semakin mudah untuk dikalahkan
     - Kita harus mengungsikan mereka segera
-    requiredQuestIDPerChoice: []
+    requiredQuests: []
   - dialogueIndex: 10
     choices: []
     nextDialogueIndexes: 
@@ -89,7 +89,7 @@ MonoBehaviour:
     questPerChoice: []
     playerResponses:
     - Apa kau butuh bantuan ku??
-    requiredQuestIDPerChoice: []
+    requiredQuests: []
   - dialogueIndex: 17
     choices: []
     nextDialogueIndexes: 
@@ -97,7 +97,7 @@ MonoBehaviour:
     questPerChoice: []
     playerResponses:
     - ....
-    requiredQuestIDPerChoice: []
+    requiredQuests: []
   - dialogueIndex: 27
     choices: []
     nextDialogueIndexes: 
@@ -107,7 +107,7 @@ MonoBehaviour:
     - 'Tidak usah terlalu di pikirkan '
     - Aku juga melakukkanya karena perintah Brigadir Jendral mu
     - Sebagai bentuk tanggung jawab
-    requiredQuestIDPerChoice: []
+    requiredQuests: []
   - dialogueIndex: 29
     choices:
     - Baiklah
@@ -116,11 +116,13 @@ MonoBehaviour:
     givesQuest: 0101
     questPerChoice:
     - {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}
-    - {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}
+    - {fileID: 11400000, guid: 5bfd60bd5d6cac14dabe193a789ae169, type: 2}
     playerResponses: []
-    requiredQuestIDPerChoice:
-    - 
-    - Intel
+    requiredQuests:
+    - requiredQuest: {fileID: 0}
+      requirementType: 0
+    - requiredQuest: {fileID: 11400000, guid: 875390d5be5a8f24691a340c91fb3f3e, type: 2}
+      requirementType: 0
   - dialogueIndex: 29
     choices: []
     nextDialogueIndexes: 
@@ -132,7 +134,7 @@ MonoBehaviour:
     - Oleh karena itu, aku ada usul
     - Untuk mengamankan jalan para pimpinan TKR
     - Dengan menyerang markas mereka terlebih dahulu
-    requiredQuestIDPerChoice: []
+    requiredQuests: []
   questInProgressIndex: 36
   questCompletedIndex: 37
   quest: {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}

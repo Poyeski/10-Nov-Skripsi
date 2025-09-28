@@ -1,9 +1,10 @@
 ﻿using UnityEngine;
-using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 
 public class PlayerDeathSignal : MonoBehaviour
 {
-    public PlayableDirector deathTimeline;
+    [Header("Scene Settings")]
+    public string badEndSceneName = "BadEnd"; // ganti sesuai nama scenemu
 
     public static PlayerDeathSignal Instance { get; private set; }
 
@@ -20,15 +21,7 @@ public class PlayerDeathSignal : MonoBehaviour
 
     public void TriggerDeathTimeline()
     {
-        if (deathTimeline != null)
-        {
-            Debug.Log("[PlayerDeathSignal] Trigger timeline cutscene untuk scene: " +
-                       UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
-            deathTimeline.Play();
-        }
-        else
-        {
-            Debug.LogWarning("[PlayerDeathSignal] DeathTimeline belum diassign!");
-        }
+        Debug.Log("[PlayerDeathSignal] Player mati → load scene Bad End");
+        SceneManager.LoadScene(badEndSceneName);
     }
 }

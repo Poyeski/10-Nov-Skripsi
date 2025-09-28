@@ -44365,14 +44365,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   sceneName: F_JembatanPenyergapan
-  spawnId: F_JembatanPenyergapan
+  spawnId: F_JembatanPenyergapan-SpawnPoint
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  questSO: {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}
   bypassRequirements: 0
 --- !u!61 &970435079
 BoxCollider2D:
@@ -45367,14 +45367,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   sceneName: F_JembatanPenyergapan
-  spawnId: F_JembatanPenyergapan
+  spawnId: F_JembatanPenyergapan-SpawnPoint
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  questSO: {fileID: 11400000, guid: d3bf3f80613fdaf45812ef113254431b, type: 2}
   bypassRequirements: 0
 --- !u!61 &1231848864
 BoxCollider2D:
@@ -47404,6 +47404,63 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestLocationTrigger
   locationID: Tunjungan_JembatanTunjungan
+--- !u!1001 &1520080714
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 25.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 22.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3876934923072638428, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6630645804370583328, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
+      propertyPath: m_Name
+      value: IntelNPC 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5fcf7cf459d962c449b7d595a87d33c8, type: 3}
 --- !u!1 &1520085285
 GameObject:
   m_ObjectHideFlags: 0
@@ -88459,67 +88516,6 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
---- !u!1001 &1631573771
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 25.2349
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 22.538898
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3876934923072638428, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6630645804370583328, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_Name
-      value: IntelNPC
-      objectReference: {fileID: 0}
-    - target: {fileID: 6630645804370583328, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 901d1f593a2977d49975245c33a262c3, type: 3}
 --- !u!1 &1657944175
 GameObject:
   m_ObjectHideFlags: 0
@@ -91676,6 +91672,6 @@ SceneRoots:
   - {fileID: 76415384}
   - {fileID: 1486818279}
   - {fileID: 793092196}
-  - {fileID: 1631573771}
   - {fileID: 219867352}
   - {fileID: 1226596711}
+  - {fileID: 1520080714}
