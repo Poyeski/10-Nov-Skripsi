@@ -6,11 +6,13 @@ using System.Linq;
 public class BossController : MonoBehaviour
 {
     [Header("Enemy Settings")]
-    [SerializeField] public string bossID; // isi unik manual di Inspector
+    [SerializeField] public string bossID;
+    private bool isDead = false;
+    public bool IsDead => isDead || health <= 0;
 
     [Header("General Settings")]
     public float moveSpeed = 2f;
-    public float health = 100f; // Boss lebih tebal
+    public float health = 200f; // Boss lebih tebal
     public Transform gunTransform;
     public Transform gunEndPoint;
     public Image healthBarFill;
@@ -19,30 +21,28 @@ public class BossController : MonoBehaviour
     public bool showDebug = false;
 
     [Header("Range Settings")]
-    public float detectionRange = 8f;
-    public float attackRange = 5f;
+    public float detectionRange = 10f;
+    public float attackRange = 6f;
 
     [Header("Animator")]
     public Animator animator;
 
     public enum TargetPriority { PlayerFirst, AllyFirst, VIPFirst, Balance }
-
     [Header("Target Settings")]
     public TargetPriority targetPriority = TargetPriority.PlayerFirst;
-
     private Transform currentTarget;
 
     [Header("Boundaries")]
-    [SerializeField] private GameObject mapBound;
+    public GameObject mapBound;
     private BoxCollider2D currentArea;
 
     [Header("Obstacle Detection")]
     public LayerMask obstacleLayer;
 
     [Header("Weapon Settings")]
-    public int bulletsPerBurst = 1;
-    public float burstCooldown = 1f;
-    public float spreadAngle = 0f;
+    public int bulletsPerBurst = 2;
+    public float burstCooldown = 1.5f;
+    public float spreadAngle = 2f;
     public bool mustStopToShoot = false;
     public bool preferCloseRange = false;
     public bool preferMidRange = false;
@@ -52,28 +52,33 @@ public class BossController : MonoBehaviour
     private Rigidbody2D rb;
     private float fireCooldown;
     private Vector2 lastMoveDir;
+    private SpriteRenderer spriteRenderer;
 
     public enum WeaponType { Sniper, SMG, LMG, BoltAction, AssaultRifle }
     public WeaponType weaponType;
 
-    private SpriteRenderer spriteRenderer;
+    void Awake()
+    {
+        if (string.IsNullOrEmpty(bossID))
+            bossID = $"{gameObject.scene.name}_{gameObject.name}_{System.Guid.NewGuid()}";
+    }
 
     void Start()
     {
+        var bossData = SaveController.Instance?.GetBossState(bossID);
+        if (bossData != null && bossData.isDead)
+        {
+            gameObject.SetActive(false);
+        }
+
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
-        if (gunTransform == null)
-            gunTransform = transform.Find("Gun");
-
-        if (gunEndPoint == null)
-            gunEndPoint = transform.Find("Gun/GunEndPointPosition");
-
-        if (animator == null)
-            animator = GetComponent<Animator>();
+        gunTransform ??= transform.Find("Gun");
+        gunEndPoint ??= transform.Find("Gun/GunEndPointPosition");
+        animator ??= GetComponent<Animator>();
 
         fireCooldown = 0f;
 
@@ -84,7 +89,6 @@ public class BossController : MonoBehaviour
                 if (area.OverlapPoint(transform.position))
                 {
                     currentArea = area;
-                    if (showDebug) Debug.Log("[Boss] Spawn di area: " + area.gameObject.name);
                     break;
                 }
             }
@@ -95,11 +99,11 @@ public class BossController : MonoBehaviour
     {
         if (PauseController.IsGamePaused)
         {
-            animator.SetBool("IsWalking", false); // pastikan anim jalan stop
-            return; // langsung keluar, stop semua logic
+            animator.SetBool("IsWalking", false);
+            return;
         }
 
-        if (health <= 0) return;
+        if (isDead || health <= 0) return;
 
         FindTarget();
 
@@ -111,40 +115,11 @@ public class BossController : MonoBehaviour
 
         float distanceToTarget = Vector2.Distance(currentTarget.position, transform.position);
         Vector2 direction = (currentTarget.position - transform.position).normalized;
-        Vector2 nextPos = (Vector2)transform.position + direction * moveSpeed * Time.deltaTime;
 
-        // Movement preference
-        if (preferCloseRange && distanceToTarget > attackRange * 0.6f)
-        {
-            TryMoveTo(direction, nextPos);
-        }
-        else if (preferMidRange && (distanceToTarget < attackRange * 0.5f || distanceToTarget > attackRange * 1.2f))
-        {
-            Vector2 preferredDir = distanceToTarget < attackRange ? -direction : direction;
-            TryMoveTo(preferredDir, (Vector2)transform.position + preferredDir * moveSpeed * Time.deltaTime);
-        }
-        else if (preferLongRange && distanceToTarget < attackRange * 0.8f)
-        {
-            TryMoveTo(-direction, (Vector2)transform.position - direction * moveSpeed * Time.deltaTime);
-        }
-        else
-        {
-            animator.SetBool("IsWalking", false);
-        }
+        HandlePreferredRangeMovement(distanceToTarget, direction);
 
-        // Gun Rotation
-        if (gunTransform != null)
-        {
-            Vector2 aimDir = (currentTarget.position - gunTransform.position).normalized;
-            float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
-            gunTransform.rotation = Quaternion.Euler(0, 0, angle);
+        RotateGun();
 
-            SpriteRenderer gunSprite = gunTransform.GetComponent<SpriteRenderer>();
-            if (gunSprite != null)
-                gunSprite.flipY = (angle > 90 || angle < -90);
-        }
-
-        // Shooting
         float effectiveAttackRange = attackRange * 1.25f;
         if (distanceToTarget <= effectiveAttackRange)
         {
@@ -153,7 +128,7 @@ public class BossController : MonoBehaviour
                 fireCooldown -= Time.deltaTime;
                 if (fireCooldown <= 0f)
                 {
-                    if (!mustStopToShoot || (mustStopToShoot && animator.GetBool("IsWalking") == false))
+                    if (!mustStopToShoot || (mustStopToShoot && !animator.GetBool("IsWalking")))
                     {
                         StartCoroutine(BurstFire());
                         fireCooldown = burstCooldown;
@@ -167,64 +142,74 @@ public class BossController : MonoBehaviour
         }
     }
 
+    void HandlePreferredRangeMovement(float distance, Vector2 direction)
+    {
+        Vector2 movement = Vector2.zero;
+        if (preferCloseRange && distance > attackRange * 0.6f)
+            movement = direction;
+        else if (preferMidRange && (distance < attackRange * 0.5f || distance > attackRange * 1.2f))
+            movement = distance < attackRange ? -direction : direction;
+        else if (preferLongRange && distance < attackRange * 0.8f)
+            movement = -direction;
+
+        if (movement != Vector2.zero)
+        {
+            Vector2 nextPos = (Vector2)transform.position + movement * moveSpeed * Time.deltaTime;
+            TryMoveTo(movement, nextPos);
+        }
+        else
+        {
+            animator.SetBool("IsWalking", false);
+        }
+    }
+
     void FindTarget()
     {
         Transform player = GameObject.FindGameObjectWithTag("Player")?.transform;
         GameObject[] allies = GameObject.FindGameObjectsWithTag("Ally");
         GameObject[] vips = GameObject.FindGameObjectsWithTag("VIP");
 
-        Transform closestAlly = allies
-            .Select(a => a.transform)
-            .Where(a => currentArea != null && currentArea.OverlapPoint(a.position))
+        Transform closestAlly = allies.Select(a => a.transform)
+            .Where(a => currentArea == null || currentArea.OverlapPoint(a.position))
             .OrderBy(t => Vector2.Distance(transform.position, t.position))
             .FirstOrDefault();
 
-        Transform closestVIP = vips
-            .Select(v => v.transform)
-            .Where(v => currentArea != null && currentArea.OverlapPoint(v.position))
+        Transform closestVIP = vips.Select(v => v.transform)
+            .Where(v => currentArea == null || currentArea.OverlapPoint(v.position))
             .OrderBy(t => Vector2.Distance(transform.position, t.position))
             .FirstOrDefault();
 
-        bool playerInArea = player != null && currentArea != null && currentArea.OverlapPoint(player.position);
-        float playerDist = player != null && playerInArea ? Vector2.Distance(transform.position, player.position) : Mathf.Infinity;
+        bool playerInArea = player != null && (currentArea == null || currentArea.OverlapPoint(player.position));
+        float playerDist = playerInArea ? Vector2.Distance(transform.position, player.position) : Mathf.Infinity;
         float allyDist = closestAlly != null ? Vector2.Distance(transform.position, closestAlly.position) : Mathf.Infinity;
         float vipDist = closestVIP != null ? Vector2.Distance(transform.position, closestVIP.position) : Mathf.Infinity;
 
         switch (targetPriority)
         {
             case TargetPriority.PlayerFirst:
-                if (player != null && playerDist <= detectionRange) currentTarget = player;
-                else if (closestAlly != null && allyDist <= detectionRange) currentTarget = closestAlly;
-                else if (closestVIP != null && vipDist <= detectionRange) currentTarget = closestVIP;
+                if (playerDist <= detectionRange) currentTarget = player;
+                else if (allyDist <= detectionRange) currentTarget = closestAlly;
+                else if (vipDist <= detectionRange) currentTarget = closestVIP;
                 else currentTarget = null;
                 break;
-
             case TargetPriority.AllyFirst:
-                if (closestAlly != null && allyDist <= detectionRange) currentTarget = closestAlly;
-                else if (player != null && playerDist <= detectionRange) currentTarget = player;
-                else if (closestVIP != null && vipDist <= detectionRange) currentTarget = closestVIP;
+                if (allyDist <= detectionRange) currentTarget = closestAlly;
+                else if (playerDist <= detectionRange) currentTarget = player;
+                else if (vipDist <= detectionRange) currentTarget = closestVIP;
                 else currentTarget = null;
                 break;
-
             case TargetPriority.VIPFirst:
-                if (closestVIP != null && vipDist <= detectionRange) currentTarget = closestVIP;
-                else if (player != null && playerDist <= detectionRange) currentTarget = player;
-                else if (closestAlly != null && allyDist <= detectionRange) currentTarget = closestAlly;
+                if (vipDist <= detectionRange) currentTarget = closestVIP;
+                else if (playerDist <= detectionRange) currentTarget = player;
+                else if (allyDist <= detectionRange) currentTarget = closestAlly;
                 else currentTarget = null;
                 break;
-
             case TargetPriority.Balance:
                 float minDist = Mathf.Min(playerDist, allyDist, vipDist);
-                if (minDist <= detectionRange)
-                {
-                    if (minDist == playerDist) currentTarget = player;
-                    else if (minDist == allyDist) currentTarget = closestAlly;
-                    else currentTarget = closestVIP;
-                }
-                else
-                {
-                    currentTarget = null;
-                }
+                if (minDist == playerDist && playerDist <= detectionRange) currentTarget = player;
+                else if (minDist == allyDist && allyDist <= detectionRange) currentTarget = closestAlly;
+                else if (minDist == vipDist && vipDist <= detectionRange) currentTarget = closestVIP;
+                else currentTarget = null;
                 break;
         }
     }
@@ -249,21 +234,20 @@ public class BossController : MonoBehaviour
 
         GameObject bullet = Instantiate(bulletPrefab, gunEndPoint.position, bulletRotation);
         Rigidbody2D rbBullet = bullet.GetComponent<Rigidbody2D>();
-        if (rbBullet != null)
-            rbBullet.linearVelocity = bullet.transform.right * 10f;
+        if (rbBullet != null) rbBullet.linearVelocity = bullet.transform.right * 10f;
 
         Bullet bulletScript = bullet.GetComponent<Bullet>();
         if (bulletScript != null)
         {
             bulletScript.isEnemyBullet = true;
-
             float baseDamage = GetWeaponDamage();
+
             if (reduceDamageByDistance)
             {
                 float distance = Vector2.Distance(currentTarget.position, transform.position);
                 baseDamage *= Mathf.Clamp01(1f - (distance / attackRange));
             }
-            bulletScript.damage = baseDamage;
+            bulletScript.damage = baseDamage * 1.5f; // boss lebih sakit
         }
 
         Destroy(bullet, 3f);
@@ -273,12 +257,12 @@ public class BossController : MonoBehaviour
     {
         return weaponType switch
         {
-            WeaponType.Sniper => 40f,
-            WeaponType.SMG => 6f,
-            WeaponType.LMG => 8f,
-            WeaponType.BoltAction => 15f,
-            WeaponType.AssaultRifle => 10f,
-            _ => 10f
+            WeaponType.Sniper => 60f,
+            WeaponType.SMG => 10f,
+            WeaponType.LMG => 15f,
+            WeaponType.BoltAction => 25f,
+            WeaponType.AssaultRifle => 20f,
+            _ => 15f
         };
     }
 
@@ -305,53 +289,47 @@ public class BossController : MonoBehaviour
         return hit.collider == null;
     }
 
-    //public void TakeDamage(float damage)
-    //{
-    //    health -= damage;
-    //    if (healthBarFill != null)
-    //        healthBarFill.fillAmount = health / 100f;
-
-    //    StartCoroutine(FlashRed());
-
-    //    if (health <= 0)
-    //        Destroy(gameObject);
-    //}
-
     public void TakeDamage(float damage)
     {
+        if (isDead) return;
+
         health -= damage;
+        if (healthBarFill != null)
+            healthBarFill.fillAmount = health / 200f;
+
         if (health <= 0)
         {
+            isDead = true;
+            SaveController.Instance?.RegisterEnemyDeath(bossID);
+
             QuestEvents.BossDefeated(gameObject.name);
-            Destroy(gameObject);
-        }
-    }
-
-
-    IEnumerator FlashRed()
-    {
-        if (spriteRenderer != null)
-        {
-            Color originalColor = spriteRenderer.color;
-            spriteRenderer.color = Color.red;
-            yield return new WaitForSeconds(0.1f);
-            spriteRenderer.color = originalColor;
+            gameObject.SetActive(false);
         }
     }
 
     bool IsInsideMapBound(Vector2 pos)
     {
-        if (currentArea == null) return true;
-        return currentArea.OverlapPoint(pos);
+        return currentArea == null || currentArea.OverlapPoint(pos);
     }
 
     bool IsLineOfSightClear(Transform target)
     {
-        if (target == null) return false;
-
         Vector2 dir = (target.position - transform.position).normalized;
         float dist = Vector2.Distance(transform.position, target.position);
         return !Physics2D.Raycast(transform.position, dir, dist, obstacleLayer);
+    }
+
+    void RotateGun()
+    {
+        if (currentTarget == null || gunTransform == null) return;
+
+        Vector2 direction = (currentTarget.position - gunTransform.position).normalized;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        gunTransform.rotation = Quaternion.Euler(0, 0, angle);
+
+        SpriteRenderer gunSprite = gunTransform.GetComponent<SpriteRenderer>();
+        if (gunSprite != null)
+            gunSprite.flipY = angle > 90f || angle < -90f;
     }
 
     void MoveToUnblockView(Transform target)
@@ -380,8 +358,8 @@ public class BossController : MonoBehaviour
                 }
             }
         }
-
         animator.SetBool("IsWalking", false);
     }
 }
+
 

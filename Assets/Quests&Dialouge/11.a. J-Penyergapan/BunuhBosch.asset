@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Bunuh Kolonel Bosch dan lindungi Bus TKR
   questImage: {fileID: 0}
   objectives:
-  - objectiveID: AR_Boss
+  - objectiveID: Bosch
     description: Bunuh Bosch
     type: 2
     requiredAmount: 1

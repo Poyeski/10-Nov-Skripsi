@@ -82186,7 +82186,6 @@ GameObject:
   - component: {fileID: 1707667558}
   - component: {fileID: 1707667557}
   - component: {fileID: 1707667556}
-  - component: {fileID: 1707667559}
   m_Layer: 0
   m_Name: LevelController
   m_TagString: Untagged
@@ -82237,19 +82236,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1707667559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1707667555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec15d48a5b7be624683af262a9531c6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestAutoStarter
-  questsToStart: []
 --- !u!1 &1741846641
 GameObject:
   m_ObjectHideFlags: 0
@@ -82389,7 +82375,6 @@ GameObject:
   - component: {fileID: 1752212956}
   - component: {fileID: 1752212955}
   - component: {fileID: 1752212957}
-  - component: {fileID: 1752212958}
   m_Layer: 0
   m_Name: J-GoodEnd-Penyergapan-Timeline
   m_TagString: Untagged
@@ -82451,18 +82436,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestCutsceneBinder
   quest: {fileID: 11400000, guid: 57ac064ebb8c1b64e8da4e65889089ae, type: 2}
   timeline: {fileID: 1752212955}
---- !u!114 &1752212958
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1752212954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28bc76fb044978b458d47ec8edc5ef0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestCutsceneTrigger
 --- !u!1 &1757259626
 GameObject:
   m_ObjectHideFlags: 0

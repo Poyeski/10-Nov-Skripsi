@@ -68034,8 +68034,6 @@ GameObject:
   m_Component:
   - component: {fileID: 388437203}
   - component: {fileID: 388437202}
-  - component: {fileID: 388437205}
-  - component: {fileID: 388437204}
   m_Layer: 0
   m_Name: J-BadEnd-Penyergapan-Timeline
   m_TagString: Untagged
@@ -68081,31 +68079,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &388437204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 388437201}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df6a252e6918cbb4e813720ebd48f267, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathSignal
-  badEndSceneName: BadEnd
---- !u!114 &388437205
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 388437201}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28bc76fb044978b458d47ec8edc5ef0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestCutsceneTrigger
 --- !u!1 &396890319
 GameObject:
   m_ObjectHideFlags: 0

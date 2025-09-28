@@ -28,6 +28,8 @@ public class SaveData
 
     // 🔹 Tambahan: daftar musuh
     public List<EnemySaveData> enemyStates = new List<EnemySaveData>();
+    // 🔹 Tambahan untuk boss
+    public List<BossSaveData> bossStates = new List<BossSaveData>();
 }
 
 [System.Serializable]
@@ -44,3 +46,12 @@ public class EnemySaveData
     public bool isDead;
     public Vector3 position; //comment: simpan posisi musuh
 }
+
+[System.Serializable]
+public class BossSaveData
+{
+    public string bossID;
+    public bool isDead;
+    public Vector3 position; // opsional kalau mau simpan posisi
+}
+

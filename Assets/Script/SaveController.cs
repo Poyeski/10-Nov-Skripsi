@@ -143,7 +143,16 @@ public class SaveController : MonoBehaviour
                 sceneBuildIndex = SceneManager.GetActiveScene().buildIndex,
 
 
-                knownNPCNames = CharacterUIController.Instance.GetKnownNPCNames() // <-- ini ditambahkan
+                knownNPCNames = CharacterUIController.Instance.GetKnownNPCNames(), // <-- ini ditambahkan
+
+                 bossStates = FindObjectsOfType<BossController>().Select(b => new BossSaveData
+                 {
+                     bossID = b.bossID,
+                     isDead = b.IsDead, // asumsi kamu punya flag ini di BossController
+                     position = b.transform.position
+                 }).ToList()
+
+
             };
 
             // restore musuh
@@ -161,6 +170,23 @@ public class SaveController : MonoBehaviour
                     enemy.gameObject.SetActive(true); //comment: default aktif jika tidak ada di save
                 }
             }
+
+            // 🔹 REVISI: restore musuh sudah ada di bawah, sekarang tambah restore boss
+            BossController[] bosses = FindObjectsOfType<BossController>();
+            foreach (var boss in bosses)
+            {
+                var bossData = currentData.bossStates.FirstOrDefault(b => b.bossID == boss.bossID);
+                if (bossData != null)
+                {
+                    boss.gameObject.SetActive(!bossData.isDead);
+                    boss.transform.position = bossData.position;
+                }
+                else
+                {
+                    boss.gameObject.SetActive(true);
+                }
+            }
+
 
             Debug.Log($"[SaveGame] Inventory items saved: {InventoryController.Instance.GetInventoryItems().Count}");
             foreach (var data in InventoryController.Instance.GetInventoryItems())
@@ -304,6 +330,22 @@ public class SaveController : MonoBehaviour
                     enemy.gameObject.SetActive(true); //comment: default aktif jika tidak ada di save
                 }
             }
+
+            // 🔹 REVISI: restore boss
+            BossController[] bosses = FindObjectsOfType<BossController>();
+            foreach (var boss in bosses)
+            {
+                var bossData = currentData.bossStates.FirstOrDefault(b => b.bossID == boss.bossID);
+                if (bossData != null)
+                {
+                    boss.gameObject.SetActive(!bossData.isDead);
+                    boss.transform.position = bossData.position;
+                }
+                else
+                {
+                    boss.gameObject.SetActive(true);
+                }
+            }
         }
         else
         {
@@ -383,5 +425,23 @@ public class SaveController : MonoBehaviour
         SaveGame(); // langsung save biar aman
     }
 
+    public BossSaveData GetBossState(string bossID) // 🔹 REVISI
+    {
+        return currentData.bossStates.FirstOrDefault(b => b.bossID == bossID);
+    }
 
+    public void RegisterBossDeath(string bossID) // 🔹 REVISI
+    {
+        var existing = currentData.bossStates.FirstOrDefault(b => b.bossID == bossID);
+        if (existing == null)
+        {
+            currentData.bossStates.Add(new BossSaveData { bossID = bossID, isDead = true });
+        }
+        else
+        {
+            existing.isDead = true;
+        }
+
+        SaveGame(); // langsung save biar aman
+    }
 }
