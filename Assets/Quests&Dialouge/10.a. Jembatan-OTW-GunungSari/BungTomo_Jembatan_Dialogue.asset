@@ -111,7 +111,7 @@ MonoBehaviour:
   - dialogueIndex: 29
     choices:
     - Baiklah
-    - Tunggu.....
+    - Secret End
     nextDialogueIndexes: 1e0000001f000000
     givesQuest: 0101
     questPerChoice:
