@@ -9,6 +9,8 @@ public class New2EnemyController : MonoBehaviour
     [Header("Enemy Settings")]
     [SerializeField] public string enemyID; // isi unik manual di Inspector
     private bool isDead = false;
+    public bool IsDead => health <= 0;
+
 
     [Header("General Settings")]
     public float moveSpeed = 2f;

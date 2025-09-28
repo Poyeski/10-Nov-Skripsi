@@ -15,8 +15,6 @@ public class SaveData
     public List<QuestProgress> cancelledQuestData; // ⬅ quest yang dibatalkan/bypassed
     public List<string> handinQuestIDs;
 
-
-
     //tambahan dari fauzan
     public string sceneName;
     public int sceneBuildIndex;
@@ -30,6 +28,12 @@ public class SaveData
     public List<EnemySaveData> enemyStates = new List<EnemySaveData>();
     // 🔹 Tambahan untuk boss
     public List<BossSaveData> bossStates = new List<BossSaveData>();
+    // 🔹 Tambahan untuk Ally
+    public List<AllySaveData> allyStates = new List<AllySaveData>();
+
+    // 🔹 Tambahan untuk VIP
+    public List<VIPSaveData> vipStates = new List<VIPSaveData>();
+
 }
 
 [System.Serializable]
@@ -53,5 +57,21 @@ public class BossSaveData
     public string bossID;
     public bool isDead;
     public Vector3 position; // opsional kalau mau simpan posisi
+}
+
+[System.Serializable]
+public class AllySaveData
+{
+    public string allyID;
+    public bool isDead;
+    public Vector3 position; // kalau mau simpan posisi terakhir juga
+}
+
+[System.Serializable]
+public class VIPSaveData
+{
+    public string vipID;
+    public bool isDead;
+    public Vector3 position; // kalau mau simpan posisi terakhir juga
 }
 

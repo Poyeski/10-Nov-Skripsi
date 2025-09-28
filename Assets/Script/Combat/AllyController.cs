@@ -5,8 +5,10 @@ using System.Linq;
 
 public class AllyController : MonoBehaviour
 {
-    [Header("Enemy Settings")]
+    [Header("Ally Settings")]
     [SerializeField] public string allyID; // isi unik manual di Inspector
+    private bool isDead = false;
+    public bool IsDead => isDead || health <= 0;
 
     [Header("General Settings")]
     public float moveSpeed = 2f;
@@ -69,19 +71,101 @@ public class AllyController : MonoBehaviour
     private Color originalColor;
     private bool isFlashing = false;
 
+    //void Start()
+    //{
+    //    rb = GetComponent<Rigidbody2D>();
+    //    rb.gravityScale = 0f;
+    //    rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+
+    //    spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+    //    if (animator == null) animator = GetComponent<Animator>();
+
+    //    gunTransform ??= transform.Find("Gun");
+    //    gunEndPoint ??= transform.Find("Gun/GunEndPointPosition");
+
+    //    fireCooldown = 0f;
+
+    //    if (useBoundaryDetection && mapBound != null)
+    //    {
+    //        foreach (BoxCollider2D area in mapBound.GetComponentsInChildren<BoxCollider2D>())
+    //        {
+    //            if (area.OverlapPoint(transform.position))
+    //            {
+    //                currentArea = area;
+    //                break;
+    //            }
+    //        }
+    //    }
+    //    if (spriteRenderer != null)
+    //        originalColor = spriteRenderer.color;
+    //}
+
+    //void Update()
+    //{
+    //    if (PauseController.IsGamePaused)
+    //    {
+    //        animator.SetBool("IsWalking", false); // pastikan anim jalan stop
+    //        return; // langsung keluar, stop semua logic
+    //    }
+
+    //    if (health <= 0 || player == null) return;
+
+    //    FindTarget();
+
+    //    if (currentTarget == null)
+    //    {
+    //        FollowPlayerMovement();
+    //        return;
+    //    }
+
+    //    float distance = Vector2.Distance(transform.position, currentTarget.position);
+    //    Vector2 direction = (currentTarget.position - transform.position).normalized;
+
+    //    HandlePreferredRangeMovement(distance, direction);
+
+    //    float effectiveAttackRange = attackRange * 1.25f;
+    //    if (distance <= effectiveAttackRange && IsLineOfSightClear(currentTarget))
+    //    {
+    //        fireCooldown -= Time.deltaTime;
+    //        if (fireCooldown <= 0f)
+    //        {
+    //            StartCoroutine(BurstFire());
+    //            fireCooldown = burstCooldown;
+    //        }
+    //    }
+    //    else
+    //    {
+    //        MoveToUnblockView(currentTarget);
+    //    }
+
+    //    RotateGun();
+    //}
+
+    void Awake()
+    {
+        if (string.IsNullOrEmpty(allyID))
+            allyID = $"{gameObject.scene.name}_{gameObject.name}_{System.Guid.NewGuid()}";
+    }
+
     void Start()
     {
+        var allyData = SaveController.Instance?.GetAllyState(allyID);
+        if (allyData != null && allyData.isDead)
+        {
+            gameObject.SetActive(false);
+        }
+
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
-
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (animator == null) animator = GetComponent<Animator>();
+        if (gunTransform == null) gunTransform = transform.Find("Gun");
+        if (gunEndPoint == null) gunEndPoint = transform.Find("Gun/GunEndPointPosition");
 
-        gunTransform ??= transform.Find("Gun");
-        gunEndPoint ??= transform.Find("Gun/GunEndPointPosition");
-
+        if (spriteRenderer != null) originalColor = spriteRenderer.color;
         fireCooldown = 0f;
 
         if (useBoundaryDetection && mapBound != null)
@@ -95,19 +179,17 @@ public class AllyController : MonoBehaviour
                 }
             }
         }
-        if (spriteRenderer != null)
-            originalColor = spriteRenderer.color;
     }
 
     void Update()
     {
         if (PauseController.IsGamePaused)
         {
-            animator.SetBool("IsWalking", false); // pastikan anim jalan stop
-            return; // langsung keluar, stop semua logic
+            animator.SetBool("IsWalking", false);
+            return;
         }
 
-        if (health <= 0 || player == null) return;
+        if (isDead || health <= 0 || player == null) return;
 
         FindTarget();
 
@@ -121,6 +203,7 @@ public class AllyController : MonoBehaviour
         Vector2 direction = (currentTarget.position - transform.position).normalized;
 
         HandlePreferredRangeMovement(distance, direction);
+        RotateGun();
 
         float effectiveAttackRange = attackRange * 1.25f;
         if (distance <= effectiveAttackRange && IsLineOfSightClear(currentTarget))
@@ -128,16 +211,17 @@ public class AllyController : MonoBehaviour
             fireCooldown -= Time.deltaTime;
             if (fireCooldown <= 0f)
             {
-                StartCoroutine(BurstFire());
-                fireCooldown = burstCooldown;
+                if (!mustStopToShoot || (mustStopToShoot && !animator.GetBool("IsWalking")))
+                {
+                    StartCoroutine(BurstFire());
+                    fireCooldown = burstCooldown;
+                }
             }
         }
         else
         {
             MoveToUnblockView(currentTarget);
         }
-
-        RotateGun();
     }
 
     void FollowPlayerMovement()
@@ -344,25 +428,54 @@ public class AllyController : MonoBehaviour
         return currentArea == null || currentArea.OverlapPoint(pos);
     }
 
+    //public void TakeDamage(float damage)
+    //{
+    //    health -= damage;
+    //    if (healthBarFill != null)
+    //        healthBarFill.fillAmount = health / 50f;
+
+    //    StartCoroutine(FlashRed());
+    //    if (health <= 0) Destroy(gameObject);
+    //}
     public void TakeDamage(float damage)
     {
+        if (isDead) return;
+
         health -= damage;
         if (healthBarFill != null)
             healthBarFill.fillAmount = health / 50f;
 
         StartCoroutine(FlashRed());
-        if (health <= 0) Destroy(gameObject);
+        if (health <= 0)
+        {
+            isDead = true;
+            SaveController.Instance?.RegisterAllyDeath(allyID);
+            gameObject.SetActive(false);
+        }
     }
+    //IEnumerator FlashRed()
+    //{
+    //    if (isFlashing) yield break; // 🔹 cegah tumpang tindih
+    //    isFlashing = true;
 
+    //    if (spriteRenderer != null)
+    //    {
+    //        spriteRenderer.color = Color.red;
+    //        yield return new WaitForSeconds(0.1f); // durasi flash
+    //        spriteRenderer.color = originalColor;
+    //    }
+
+    //    isFlashing = false;
+    //}
     IEnumerator FlashRed()
     {
-        if (isFlashing) yield break; // 🔹 cegah tumpang tindih
+        if (isFlashing) yield break;
         isFlashing = true;
 
         if (spriteRenderer != null)
         {
             spriteRenderer.color = Color.red;
-            yield return new WaitForSeconds(0.1f); // durasi flash
+            yield return new WaitForSeconds(0.1f);
             spriteRenderer.color = originalColor;
         }
 

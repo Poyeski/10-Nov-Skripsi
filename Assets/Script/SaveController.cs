@@ -145,14 +145,26 @@ public class SaveController : MonoBehaviour
 
                 knownNPCNames = CharacterUIController.Instance.GetKnownNPCNames(), // <-- ini ditambahkan
 
-                 bossStates = FindObjectsOfType<BossController>().Select(b => new BossSaveData
+                enemyStates = FindObjectsOfType<New2EnemyController>().Select(b => new EnemySaveData
+                {
+                    enemyID = b.enemyID,
+                    isDead = b.health <= 0, // pakai health dari New2EnemyController
+                    position = b.transform.position
+                }).ToList(),
+
+                bossStates = FindObjectsOfType<BossController>().Select(b => new BossSaveData
                  {
                      bossID = b.bossID,
                      isDead = b.IsDead, // asumsi kamu punya flag ini di BossController
                      position = b.transform.position
-                 }).ToList()
+                 }).ToList(),
 
-
+                 allyStates = FindObjectsOfType<AllyController>().Select(a => new AllySaveData
+                 {
+                     allyID = a.allyID,
+                     isDead = a.IsDead,
+                     position = a.transform.position
+                 }).ToList(),
             };
 
             // restore musuh
@@ -186,6 +198,23 @@ public class SaveController : MonoBehaviour
                     boss.gameObject.SetActive(true);
                 }
             }
+
+            // 🔹 Restore Ally
+            AllyController[] allies = FindObjectsOfType<AllyController>();
+            foreach (var ally in allies)
+            {
+                var allyData = currentData.allyStates.FirstOrDefault(a => a.allyID == ally.allyID);
+                if (allyData != null)
+                {
+                    ally.gameObject.SetActive(!allyData.isDead);
+                    ally.transform.position = allyData.position;
+                }
+                else
+                {
+                    ally.gameObject.SetActive(true);
+                }
+            }
+
 
 
             Debug.Log($"[SaveGame] Inventory items saved: {InventoryController.Instance.GetInventoryItems().Count}");
@@ -346,6 +375,23 @@ public class SaveController : MonoBehaviour
                     boss.gameObject.SetActive(true);
                 }
             }
+
+            // 🔹 Restore Ally
+            AllyController[] allies = FindObjectsOfType<AllyController>();
+            foreach (var ally in allies)
+            {
+                var allyData = currentData.allyStates.FirstOrDefault(a => a.allyID == ally.allyID);
+                if (allyData != null)
+                {
+                    ally.gameObject.SetActive(!allyData.isDead);
+                    ally.transform.position = allyData.position;
+                }
+                else
+                {
+                    ally.gameObject.SetActive(true);
+                }
+            }
+
         }
         else
         {
@@ -443,5 +489,25 @@ public class SaveController : MonoBehaviour
         }
 
         SaveGame(); // langsung save biar aman
+    }
+
+    public AllySaveData GetAllyState(string allyID)
+    {
+        return currentData.allyStates.FirstOrDefault(a => a.allyID == allyID);
+    }
+
+    public void RegisterAllyDeath(string allyID)
+    {
+        var existing = currentData.allyStates.FirstOrDefault(a => a.allyID == allyID);
+        if (existing == null)
+        {
+            currentData.allyStates.Add(new AllySaveData { allyID = allyID, isDead = true });
+        }
+        else
+        {
+            existing.isDead = true;
+        }
+
+        SaveGame();
     }
 }
