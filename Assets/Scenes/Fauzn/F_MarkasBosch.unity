@@ -41135,7 +41135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   targetQuestSO: {fileID: 11400000, guid: 57ac064ebb8c1b64e8da4e65889089ae, type: 2}
-  sceneName: F_GoodEnd
+  sceneName: F_SecretEnd
 --- !u!114 &1707667561
 MonoBehaviour:
   m_ObjectHideFlags: 0
