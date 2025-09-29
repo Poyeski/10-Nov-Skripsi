@@ -16921,8 +16921,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02cbf017823fb9442a5ac515f2df898a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  nextSceneName: F_p3Tunjungan_Spawn_JembatanMerah
-  nextSpawnId: F_p3Tunjungan_Spawn_JembatanMerah
+  nextSceneName: F_JembatanTunjungan
+  nextSpawnId: F_JembatanTunjungan_Spawn_JembatanMerah
   targetLayerName: Target
 --- !u!114 &1425059997
 MonoBehaviour:

@@ -44442,7 +44442,7 @@ MonoBehaviour:
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: 927b3ffd01de0d94fa815e65740af7cc, type: 2}
+  questSO: {fileID: 11400000, guid: c3bef1b50af4ba945aa702813b58acbc, type: 2}
   bypassRequirements: 0
 --- !u!61 &964085637
 BoxCollider2D:
@@ -44536,7 +44536,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   sceneName: F_MarkasBosch
-  spawnId: TunjunganSpawnSouth
+  spawnId: F_MarkasBosch-SpawnPoint
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
@@ -91307,7 +91307,7 @@ MonoBehaviour:
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  questSO: {fileID: 11400000, guid: c3bef1b50af4ba945aa702813b58acbc, type: 2}
   bypassRequirements: 0
 --- !u!61 &2120865527
 BoxCollider2D:

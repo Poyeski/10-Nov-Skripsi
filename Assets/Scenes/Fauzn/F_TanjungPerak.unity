@@ -36353,7 +36353,7 @@ GameObject:
   - component: {fileID: 1359453612}
   - component: {fileID: 1359453611}
   m_Layer: 0
-  m_Name: To_P3TunjunganFauzan
+  m_Name: To_OtherTunjungan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36371,8 +36371,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b830e50ff320aa248a2e0c7dbdc81453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
-  sceneName: F_p3Tunjungan
-  spawnId: F_p3Tunjungan_Spawn_TanjungPerak
+  sceneName: F_OtherTunjungan
+  spawnId: F_OtherTunjungan_Spawn_TanjungPerak
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1

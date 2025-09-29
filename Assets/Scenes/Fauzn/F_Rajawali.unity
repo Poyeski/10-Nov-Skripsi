@@ -17268,8 +17268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02cbf017823fb9442a5ac515f2df898a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LastWaveSceneLoader
-  nextSceneName: F_p3Tunjungan_Spawn_Rajawali
-  nextSpawnId: F_p3Tunjungan_Spawn_Rajawali
+  nextSceneName: F_OtherTunjungan
+  nextSpawnId: F_OtherTunjungan_Spawn_Rajawali
   targetLayerName: Target
 --- !u!1 &1440048549
 GameObject:

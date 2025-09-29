@@ -88902,14 +88902,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   sceneName: F_MarkasBosch
-  spawnId: TunjunganSpawnSouth
+  spawnId: F_MarkasBosch-SpawnPoint
   playerTag: Player
   useTrigger: 1
   saveBeforeLoad: 1
   requireQuest: 1
   questCheckType: 0
   questID: 
-  questSO: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
+  questSO: {fileID: 11400000, guid: 5bfd60bd5d6cac14dabe193a789ae169, type: 2}
   bypassRequirements: 0
 --- !u!61 &1674691217
 BoxCollider2D:

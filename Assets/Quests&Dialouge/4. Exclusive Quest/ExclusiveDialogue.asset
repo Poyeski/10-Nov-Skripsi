@@ -23,8 +23,17 @@ MonoBehaviour:
   npcName: ExclusiveNPC
   npcPortrait: {fileID: -6158701302202823355, guid: aaa493fb7d4c60943b35f1a65e8005b9, type: 3}
   dialogueLines:
-  - Halo, untuk misi selanjutnya....
-  - ....Temui Intel atau TKR!
+  - Apakah Kau Bayu?
+  - Kau bisa panggil aku Bejo
+  - Aku di sini sebagai kurir pengantar informasi
+  - Dan sepertinya kau akan mendapatkan masalah
+  - Para pimpinan TKR sekarang sedang mencari mu.
+  - Ku sarankan kau segera bergegas
+  - Oh ya, sebagai tambahan...
+  - Sepertinya ada seseorang dari Jakarta yang ingin menemui
+  - 'Melihat situasinya, sepertinya tidak mungkin kau bisa menemui mereka berdua '
+  - Di saat bersamaan
+  - Kusarankan kau memilih salah satu
   - Ok.. Bergegaslah!
   - hmm, baiklah. Kutunggu
   - Segera temui intel atau TKR!
@@ -36,19 +45,17 @@ MonoBehaviour:
   voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
   voicePitch: 1
   choices:
-  - dialogueIndex: 1
+  - dialogueIndex: 10
     choices:
     - Siap
-    - nanti
-    nextDialogueIndexes: 0200000003000000
-    givesQuest: 0100
+    nextDialogueIndexes: 0b000000
+    givesQuest: 01
     questPerChoice:
     - {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
-    - {fileID: 0}
     playerResponses: []
-    requiredQuestIDPerChoice: []
-  questInProgressIndex: 4
-  questCompletedIndex: 5
+    requiredQuests: []
+  questInProgressIndex: 13
+  questCompletedIndex: 14
   quest: {fileID: 11400000, guid: eec50dcd6edcc5a40ba9d864b51ad389, type: 2}
   displayMode: 0
   npcBiography: Orang ini membantumu dengan memberikan pilihan mau ke Intel atau
