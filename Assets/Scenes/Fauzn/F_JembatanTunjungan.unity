@@ -42650,7 +42650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneSettings
   enablePlayer: 1
   enableUI: 1
-  enableCombat: 0
+  enableCombat: 1
 --- !u!1 &767483012
 GameObject:
   m_ObjectHideFlags: 0

@@ -13273,7 +13273,7 @@ PrefabInstance:
     - target: {fileID: 3708756649545715634, guid: c82a898f34fa39e40b4cf7552636367b, type: 3}
       propertyPath: dialogueData
       value: 
-      objectReference: {fileID: 11400000, guid: 841126cdd92cc784d97de356224ec895, type: 2}
+      objectReference: {fileID: 11400000, guid: bc0a483cce031d049923522fbb0495e7, type: 2}
     - target: {fileID: 4634314383613496887, guid: c82a898f34fa39e40b4cf7552636367b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 25.2176
@@ -42708,7 +42708,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneSettings
   enablePlayer: 1
   enableUI: 1
-  enableCombat: 0
+  enableCombat: 1
 --- !u!114 &762123491
 MonoBehaviour:
   m_ObjectHideFlags: 0

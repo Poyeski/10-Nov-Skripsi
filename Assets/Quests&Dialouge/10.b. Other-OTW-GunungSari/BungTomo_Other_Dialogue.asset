@@ -23,7 +23,7 @@ MonoBehaviour:
   npcName: Bung Tomo
   npcPortrait: {fileID: -8691007493690613948, guid: 448298b84a52f594096a5c759283afa5, type: 3}
   dialogueLines:
-  - Halo
+  - Halo Bayu
   - Mungkin kau sudah kenal dengan diriku
   - Aku Soetomo, atau biasa dipanggil Bung Tomo
   - Sebagaimana yang kau ketahui...
@@ -34,7 +34,7 @@ MonoBehaviour:
   - Benar
   - Oleh karena itu aku bersama Letkol Soengkono...
   - ..sekarang sedang mempersiapkan keberangkatan ke Gunung Sari
-  - Ya
+  - Ya benar
   - Aku ingin kau ikut
   - Aku sudah lihat kemampuan mu !
   - walau banyak pimpinan TKR yang meragukanmu
