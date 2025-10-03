@@ -177,8 +177,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4222657}
   - component: {fileID: 4222656}
+  - component: {fileID: 4222658}
   m_Layer: 0
-  m_Name: T1
+  m_Name: Rajawali
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -248,6 +249,19 @@ Transform:
   - {fileID: 156395483}
   m_Father: {fileID: 1577242883}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4222658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4222655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8521d685b6a7ac243b67c1c1e16b7bde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestLocationTrigger
+  locationID: F_Rajawali
 --- !u!1 &9213335
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,7 +1137,7 @@ Transform:
   m_GameObject: {fileID: 70146621}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.2063553, y: -0.1258092, z: -5}
+  m_LocalPosition: {x: -1.9752445, y: -0.1258092, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
