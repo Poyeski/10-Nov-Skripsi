@@ -61,6 +61,7 @@ MonoBehaviour:
       - rid: 9162794926772060161
       - rid: 9162794926772060162
       - rid: 9162794926772060163
+      - rid: 7811576116743766016
     m_RuntimeSettings:
       m_List: []
   m_AssetVersion: 8
@@ -292,6 +293,10 @@ MonoBehaviour:
         m_ExportShaderVariants: 1
         m_ShaderVariantLogLevel: 0
         m_StripRuntimeDebugShaders: 1
+    - rid: 7811576116743766016
+      type: {class: RenderingDebuggerRuntimeResources, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Core.Runtime}
+      data:
+        m_version: 0
     - rid: 9162794926772060160
       type: {class: PostProcessData/ShaderResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
