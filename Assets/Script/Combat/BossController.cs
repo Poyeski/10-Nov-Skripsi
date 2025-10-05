@@ -32,6 +32,9 @@ public class BossController : MonoBehaviour
     public TargetPriority targetPriority = TargetPriority.PlayerFirst;
     private Transform currentTarget;
 
+    [Header("Hit Effect")]
+    [SerializeField] private HitFlashCombat hitFlash; // tambahkan ini
+
     [Header("Boundaries")]
     public GameObject mapBound;
     private BoxCollider2D currentArea;
@@ -294,6 +297,10 @@ public class BossController : MonoBehaviour
         if (isDead) return;
 
         health -= damage;
+
+        // panggil flash merah
+        hitFlash?.Flash();
+
         if (healthBarFill != null)
             healthBarFill.fillAmount = health / 200f;
 

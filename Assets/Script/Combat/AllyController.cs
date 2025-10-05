@@ -156,6 +156,20 @@ public class AllyController : MonoBehaviour
             gameObject.SetActive(false);
         }
 
+        // Ambil Player otomatis dari Core
+        if (followPlayer && player == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null)
+            {
+                player = p.transform;
+            }
+            else
+            {
+                Debug.LogWarning($"{gameObject.name} gagal menemukan Player di scene!");
+            }
+        }
+
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -223,6 +237,50 @@ public class AllyController : MonoBehaviour
             MoveToUnblockView(currentTarget);
         }
     }
+    //void Update()
+    //{
+    //    if (PauseController.IsGamePaused)
+    //    {
+    //        animator.SetBool("IsWalking", false);
+    //        return;
+    //    }
+
+    //    if (isDead || health <= 0) return; // ❌ jangan cek player kalau followPlayer = false
+
+    //    FindTarget();
+
+    //    if (currentTarget == null)
+    //    {
+    //        if (followPlayer && player != null)
+    //            FollowPlayerMovement();
+    //        return;
+    //    }
+
+    //    float distance = Vector2.Distance(transform.position, currentTarget.position);
+    //    Vector2 direction = (currentTarget.position - transform.position).normalized;
+
+    //    HandlePreferredRangeMovement(distance, direction);
+    //    RotateGun();
+
+    //    float effectiveAttackRange = attackRange * 1.25f;
+    //    if (distance <= effectiveAttackRange && IsLineOfSightClear(currentTarget))
+    //    {
+    //        fireCooldown -= Time.deltaTime;
+    //        if (fireCooldown <= 0f)
+    //        {
+    //            if (!mustStopToShoot || (mustStopToShoot && !animator.GetBool("IsWalking")))
+    //            {
+    //                StartCoroutine(BurstFire());
+    //                fireCooldown = burstCooldown;
+    //            }
+    //        }
+    //    }
+    //    else
+    //    {
+    //        MoveToUnblockView(currentTarget);
+    //    }
+    //}
+
 
     void FollowPlayerMovement()
     {

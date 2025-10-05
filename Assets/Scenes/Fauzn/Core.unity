@@ -25365,6 +25365,10 @@ MonoBehaviour:
     musicClip: {fileID: 8300000, guid: 9a40fedd150e4c4459ca6250168a9a79, type: 3}
   - sceneName: F_Tunjungan
     musicClip: {fileID: 8300000, guid: 02b31396f9e4b7e4aa601149b3a5a031, type: 3}
+  - sceneName: F_JembatanMerah
+    musicClip: {fileID: 8300000, guid: a005887ca6d2e794f875453761dde186, type: 3}
+  - sceneName: F_JembatanPenyergapan
+    musicClip: {fileID: 8300000, guid: 9d32b891d45d05d4ca932ca225767510, type: 3}
 --- !u!1 &1767418444
 GameObject:
   m_ObjectHideFlags: 0

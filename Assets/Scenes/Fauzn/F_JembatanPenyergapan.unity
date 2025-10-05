@@ -68146,7 +68146,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1682499124810571097, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -4.064171
+      value: -0.93417096
       objectReference: {fileID: 0}
     - target: {fileID: 1682499124810571097, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -68167,6 +68167,22 @@ PrefabInstance:
     - target: {fileID: 1735968786449367365, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
       propertyPath: m_Name
       value: LMG_Ally (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: mapBound
+      value: 
+      objectReference: {fileID: 401686428}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: followPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: targetPriority
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: useBoundaryDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -69022,7 +69038,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1682499124810571097, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -4.1867695
+      value: -1.0567696
       objectReference: {fileID: 0}
     - target: {fileID: 1682499124810571097, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -69043,6 +69059,22 @@ PrefabInstance:
     - target: {fileID: 1735968786449367365, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
       propertyPath: m_Name
       value: LMG_Ally
+      objectReference: {fileID: 0}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: mapBound
+      value: 
+      objectReference: {fileID: 401686428}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: followPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: targetPriority
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7635052363575700340, guid: 43e6a833c0ba6ff44bac091ab97daec5, type: 3}
+      propertyPath: useBoundaryDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -69119,7 +69151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3480319248832952888, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -2.1843147
+      value: 0.9456852
       objectReference: {fileID: 0}
     - target: {fileID: 3480319248832952888, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -69140,6 +69172,22 @@ PrefabInstance:
     - target: {fileID: 4540338198200591908, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
       propertyPath: m_Name
       value: BoltRifle_Ally (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: mapBound
+      value: 
+      objectReference: {fileID: 401686428}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: followPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: targetPriority
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: useBoundaryDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -69273,7 +69321,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 477599544178871167, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.20326614
+      value: 3.333266
       objectReference: {fileID: 0}
     - target: {fileID: 477599544178871167, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -69294,6 +69342,22 @@ PrefabInstance:
     - target: {fileID: 715738237459355491, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
       propertyPath: m_Name
       value: SMG_Ally (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: mapBound
+      value: 
+      objectReference: {fileID: 401686428}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: followPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: targetPriority
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: useBoundaryDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -82354,7 +82418,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 477599544178871167, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.10665274
+      value: 3.0233471
       objectReference: {fileID: 0}
     - target: {fileID: 477599544178871167, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -82375,6 +82439,22 @@ PrefabInstance:
     - target: {fileID: 715738237459355491, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
       propertyPath: m_Name
       value: SMG_Ally
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: mapBound
+      value: 
+      objectReference: {fileID: 401686428}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: followPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: targetPriority
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650449406920326482, guid: a22ea1bb622efff4abaec3be75bacaf5, type: 3}
+      propertyPath: useBoundaryDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -82513,7 +82593,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3480319248832952888, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -2
+      value: 1.13
       objectReference: {fileID: 0}
     - target: {fileID: 3480319248832952888, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -82534,6 +82614,22 @@ PrefabInstance:
     - target: {fileID: 4540338198200591908, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
       propertyPath: m_Name
       value: BoltRifle_Ally
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: mapBound
+      value: 
+      objectReference: {fileID: 401686428}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: followPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: targetPriority
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683758564111715349, guid: c4e02fa200eb46f41a76e75f8dbab640, type: 3}
+      propertyPath: useBoundaryDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
