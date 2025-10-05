@@ -39,7 +39,7 @@ MonoBehaviour:
   - Segera temui intel atau TKR!
   - Terima kasih!
   autoProgressLines: 
-  endDialogueLines: 000001010101
+  endDialogueLines: 000000000000000000000001010101
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}

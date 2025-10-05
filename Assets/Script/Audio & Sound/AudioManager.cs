@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
@@ -46,10 +46,21 @@ public class AudioManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
+    // 🔹 Fungsi tambahan untuk stop musik lama
+    public void StopMusic()
+    {
+        if (musicSource.isPlaying)
+        {
+            musicSource.Stop();
+            musicSource.clip = null;
+        }
+    }
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // 🔹 Stop musik lama dulu sebelum play musik scene baru
+        StopMusic();
         PlaySceneMusic(scene.name);
+       
     }
 
     public void PlaySceneMusic(string sceneName)

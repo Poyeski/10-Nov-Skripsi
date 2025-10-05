@@ -12,6 +12,9 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private Button btnSettings;
     [SerializeField] private Button btnExit;
 
+    [Header("UI Panels")]
+    [SerializeField] private GameObject settingsUI; // 👈 drag SettingsUI di Inspector
+
     [Header("Scene Names")]
     [SerializeField] private string coreSceneName = "Core";       // nama scene Core
     [SerializeField] private string firstLevelScene;  // scene gameplay pertama
@@ -25,11 +28,36 @@ public class MainMenuUI : MonoBehaviour
     {
         // Optional: matikan tombol Load jika belum ada save
         if (btnLoadGame) btnLoadGame.interactable = File.Exists(SavePath);
+
+        // sambungkan tombol ke fungsi (kalau belum di Inspector)
+        if (btnSettings) btnSettings.onClick.AddListener(OnSettings);
+    }
+
+    // === SETTINGS ===
+    public void OnSettings()
+    {
+        if (settingsUI != null)
+        {
+            settingsUI.SetActive(true); // aktifkan panel
+            Debug.Log("[MainMenuUI] Settings UI dibuka.");
+        }
+    }
+
+    public void CloseSettings()
+    {
+        if (settingsUI != null)
+        {
+            settingsUI.SetActive(false); // sembunyikan panel
+            Debug.Log("[MainMenuUI] Settings UI ditutup.");
+        }
     }
 
     // === NEW GAME ===
     public void OnNewGame()
     {
+        // Stop musik menu dulu
+        if (AudioManager_MainMenu.Instance != null)
+            AudioManager_MainMenu.Instance.StopAllMusic();
         // Sebelum Load scene firstLevelScene
         // pastikan hapus player atau enemy yang DDOL lama
         CleanupPersistentObjects();
@@ -65,6 +93,10 @@ public class MainMenuUI : MonoBehaviour
     // === LOAD GAME ===
     public void OnLoadGame()
     {
+        // Stop musik menu dulu
+        if (AudioManager_MainMenu.Instance != null)
+            AudioManager_MainMenu.Instance.StopAllMusic();
+
         StartCoroutine(LoadGameRoutine());
     }
 
