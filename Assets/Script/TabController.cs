@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class TabController : MonoBehaviour
@@ -38,7 +38,7 @@ public class TabController : MonoBehaviour
             if (menuCanvas != null)
             {
                 menuCanvas.SetActive(!menuCanvas.activeSelf);
-                Debug.Log("Tombol TAB ditekan - MenuCanvas toggle");
+                Debug.Log("🔹 DEBUG: Toggle menuCanvas, sekarang: " + menuCanvas.activeSelf); // 🔹 DEBUG
             }
         }
 
@@ -57,45 +57,60 @@ public class TabController : MonoBehaviour
 
     }
 
-    //public void ActivateTab(int tabNo)
-    //{
-    //    //for (int i = 0; i < pages.transform.childCount; i++)
-    //    //{
-    //    //    GameObject page = pages.transform.GetChild(i).gameObject;
-    //    //    page.SetActive(false);
-    //    //    tabImages[i].color = Color.gray;
-    //    //}
-
-    //    for (int i = 0; i < pages.Length; i++)
-    //    {
-    //        pages[i].SetActive(false); // Deactivate all pages
-    //        tabImages[i].color = Color.gray; // Set all tab images to gray
-    //    }
-    //    pages[tabNo].SetActive(true); // Activate the selected tab's page
-    //    //pages.transform.GetChild(tabNo).gameObject.SetActive(true);
-    //    tabImages[tabNo].color = Color.white;
-    //}
-
     public void ActivateTab(int tabNo)
     {
-        // Deactivate semua page dulu
+        Debug.Log("🔹 DEBUG: ActivateTab dipanggil dengan index = " + tabNo); // 🔹 DEBUG
+
+        // Deactivate semua page
         for (int i = 0; i < tabPages.Length; i++)
         {
-            if (tabPages[i].leftPage != null) tabPages[i].leftPage.SetActive(false);
-            if (tabPages[i].rightPage != null) tabPages[i].rightPage.SetActive(false);
+            if (tabPages[i].leftPage != null)
+            {
+                tabPages[i].leftPage.SetActive(false);
+                Debug.Log($"🔹 DEBUG: Nonaktifkan leftPage {i} = {tabPages[i].leftPage.name}"); // 🔹 DEBUG
+            }
+
+            if (tabPages[i].rightPage != null)
+            {
+                tabPages[i].rightPage.SetActive(false);
+                Debug.Log($"🔹 DEBUG: Nonaktifkan rightPage {i} = {tabPages[i].rightPage.name}"); // 🔹 DEBUG
+            }
 
             if (i < tabImages.Length)
+            {
                 tabImages[i].color = Color.gray;
+                Debug.Log($"🔹 DEBUG: Set tabImages[{i}] ({tabImages[i].name}) jadi GRAY"); // 🔹 DEBUG
+            }
         }
 
-        // Aktifkan hanya yang dipilih
-        if (tabPages[tabNo].leftPage != null)
-            tabPages[tabNo].leftPage.SetActive(true);
+        // Aktifkan tab yang dipilih
+        if (tabNo < tabPages.Length)
+        {
+            if (tabPages[tabNo].leftPage != null)
+            {
+                tabPages[tabNo].leftPage.SetActive(true);
+                Debug.Log($"🔹 DEBUG: Aktifkan leftPage {tabNo} = {tabPages[tabNo].leftPage.name}"); // 🔹 DEBUG
+            }
 
-        if (tabPages[tabNo].rightPage != null)
-            tabPages[tabNo].rightPage.SetActive(true);
+            if (tabPages[tabNo].rightPage != null)
+            {
+                tabPages[tabNo].rightPage.SetActive(true);
+                Debug.Log($"🔹 DEBUG: Aktifkan rightPage {tabNo} = {tabPages[tabNo].rightPage.name}"); // 🔹 DEBUG
+            }
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ DEBUG: tabNo di luar range tabPages!");
+        }
 
         if (tabNo < tabImages.Length)
+        {
             tabImages[tabNo].color = Color.white;
+            Debug.Log($"🔹 DEBUG: Set tabImages[{tabNo}] ({tabImages[tabNo].name}) jadi WHITE"); // 🔹 DEBUG
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ DEBUG: tabNo di luar range tabImages!");
+        }
     }
 }

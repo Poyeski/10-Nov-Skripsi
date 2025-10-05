@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
+      propertyPath: ID
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -5787083353399144071, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: Icon
       value: 
       objectReference: {fileID: 4319395737909131107, guid: d019ad5d332ca264abcab637d8197c40, type: 3}
@@ -50,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2682363361178843927, guid: 13be8b4d80530fb428ce2ba7ccff8575, type: 3}
       propertyPath: m_SortingOrder

@@ -2606,8 +2606,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7e3bf50004a8130499a6ae0e92321f47, type: 2}
   - {fileID: 11400000, guid: 94d4448b93912244791a544642846384, type: 2}
   - {fileID: 11400000, guid: 5a76dcaa2cb391b42a5cf2b754e3a10a, type: 2}
+  - {fileID: 11400000, guid: 7f7a3f98c5b7bc74791e5406d77e06a2, type: 2}
   - {fileID: 11400000, guid: 4c7f8a41638005f4b838f5348e46acdc, type: 2}
+  - {fileID: 11400000, guid: 4456d9c79732b4a40bcaf5f4838883c2, type: 2}
+  - {fileID: 11400000, guid: bac5342b9ace62f42a7c56f1565f9fee, type: 2}
+  - {fileID: 11400000, guid: 173677b36d557984cb8cfb376df27d3a, type: 2}
   - {fileID: 11400000, guid: 99d7a6dcfbeb9e74b9c3a5fdc5a5fbb1, type: 2}
+  - {fileID: 11400000, guid: 9e6b30f50e4fadc48858fb5244d549fd, type: 2}
   questionText: {fileID: 1457719000}
   questionImage: {fileID: 490468785}
   answerButtons:

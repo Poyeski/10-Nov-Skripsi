@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 598e8490417571741919863c1cf50fc1, type: 3}
   m_Name: 5.
   m_EditorClassIdentifier: Assembly-CSharp::QuizQuestionSO
-  questionText: 5. Kenapa Pimpinan TKR diungsikan ke Gunung Sari?
+  questionText: 5. Apa peran Mallaby dalam sejarah pertempuran 10 november?
   questionImage: {fileID: 0}
   answers:
-  - Perintah dari Jakarta
-  - Serangan mata-mata
-  - Pasukan Belanda mendekat ke Tunjungan
-  - 'Pasukan Sekutu mendekat ke Tunjungan '
-  correctAnswerIndex: 0
+  - Komandan TKR
+  - Komandan NICA
+  - Komandan Sekutu (Inggris)
+  - Komandan Jepang
+  correctAnswerIndex: 2

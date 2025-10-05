@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 598e8490417571741919863c1cf50fc1, type: 3}
   m_Name: 3.
   m_EditorClassIdentifier: Assembly-CSharp::QuizQuestionSO
-  questionText: Siapakah orang ini?
+  questionText: 3. Siapakah orang ini?
   questionImage: {fileID: -4048377170448078307, guid: 2b8b95f6908c13d468fd78b7f8db3fc3, type: 3}
   answers:
   - Letkol Soepomo

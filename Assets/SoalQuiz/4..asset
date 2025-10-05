@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 598e8490417571741919863c1cf50fc1, type: 3}
   m_Name: 4.
   m_EditorClassIdentifier: Assembly-CSharp::QuizQuestionSO
-  questionText: 2. Apa peran Mallaby dalam sejarah pertempuran 10 november?
+  questionText: 4. Apa sebutan untuk pasukan Indonesia saat 10 November terjadi?
   questionImage: {fileID: 0}
   answers:
-  - Komandan TKR
-  - Komandan NICA
-  - Komandan Sekutu (Inggris)
-  - Komandan Jepang
-  correctAnswerIndex: 0
+  - Tentara Nasional Indonesia
+  - Tentara Keamanan Rakyat
+  - Tentara Keamanan Indonesia
+  - Tentara Pembela Rakyat
+  correctAnswerIndex: 1
