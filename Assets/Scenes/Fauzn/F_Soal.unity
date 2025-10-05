@@ -2892,14 +2892,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3090566, g: 0.4415095, b: 0.31481543, a: 1}
+  m_Color: {r: 0.43357846, g: 0.44313726, b: 0.30980393, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -4353596928011418989, guid: f95ce7b5d24e39c419b430e345944ef0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3643,6 +3643,7 @@ MonoBehaviour:
   btnLoadGame: {fileID: 1539326108}
   btnSettings: {fileID: 932891162}
   btnExit: {fileID: 932891162}
+  settingsUI: {fileID: 0}
   coreSceneName: Core
   firstLevelScene: F_Mallaby
   firstSpawnId: 
