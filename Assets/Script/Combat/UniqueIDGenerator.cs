@@ -17,7 +17,9 @@ public class UniqueIDGenerator : MonoBehaviour
         if (enemy != null && string.IsNullOrEmpty(enemy.enemyID))
         {
             enemy.enemyID = $"{gameObject.scene.name}_{gameObject.name}_{System.Guid.NewGuid()}";
+#if UNITY_EDITOR
             MarkDirty(enemy, "Enemy");
+#endif
         }
 
         // ==============================
@@ -27,7 +29,9 @@ public class UniqueIDGenerator : MonoBehaviour
         if (boss != null && string.IsNullOrEmpty(boss.bossID))
         {
             boss.bossID = $"{gameObject.scene.name}_{gameObject.name}_{System.Guid.NewGuid()}";
+#if UNITY_EDITOR
             MarkDirty(boss, "Boss");
+#endif
         }
 
         // ==============================
@@ -37,7 +41,9 @@ public class UniqueIDGenerator : MonoBehaviour
         if (ally != null && string.IsNullOrEmpty(ally.allyID))
         {
             ally.allyID = $"{gameObject.scene.name}_{gameObject.name}_{System.Guid.NewGuid()}";
+#if UNITY_EDITOR
             MarkDirty(ally, "Ally");
+#endif
         }
 
         // ==============================
@@ -47,7 +53,9 @@ public class UniqueIDGenerator : MonoBehaviour
         if (vip != null && string.IsNullOrEmpty(vip.vipID))
         {
             vip.vipID = $"{gameObject.scene.name}_{gameObject.name}_{System.Guid.NewGuid()}";
+#if UNITY_EDITOR
             MarkDirty(vip, "VIP");
+#endif
         }
     }
 
@@ -60,4 +68,3 @@ public class UniqueIDGenerator : MonoBehaviour
     }
 #endif
 }
-
