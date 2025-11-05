@@ -21,9 +21,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: e0c4c867e33fd3946aac43d4fc749bf2, type: 2}
     - target: {fileID: 1721918955934011857, guid: 39bed10db9bcc03439502dd8ee98643d, type: 3}
+      propertyPath: introTrigger
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721918955934011857, guid: 39bed10db9bcc03439502dd8ee98643d, type: 3}
       propertyPath: defaultDialogue
       value: 
       objectReference: {fileID: 11400000, guid: 9a23e875d95eb474f8fcd6a0000a2ca0, type: 2}
+    - target: {fileID: 1721918955934011857, guid: 39bed10db9bcc03439502dd8ee98643d, type: 3}
+      propertyPath: characterIntroData
+      value: 
+      objectReference: {fileID: 11400000, guid: dcce041720373924f8048247e30035dd, type: 2}
     - target: {fileID: 7263530836526043220, guid: 39bed10db9bcc03439502dd8ee98643d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

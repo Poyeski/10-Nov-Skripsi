@@ -11,6 +11,21 @@ public class NPC : MonoBehaviour, IInteractable
     public string npcName = "Default Name";
     public Sprite npcPortrait;
 
+    [Header("Character Intro UI")]
+    public CharacterIntroData characterIntroData; // 🔹 NEW: drag & drop ScriptableObject
+    public enum CharacterIntroTrigger
+    {
+        OnSceneStart,
+        OnFirstInteract,
+        AfterDialogueLine,
+        AfterDialogueComplete
+    }
+
+    public CharacterIntroTrigger introTrigger = CharacterIntroTrigger.OnFirstInteract;
+    public int triggerDialogueLine = 0; // pakai ini kalau triggerAfterDialogueLine
+    private bool hasShownIntro = false; // supaya tidak muncul berkali-kali
+
+
     [Header("Dialogue & Quest")]
     //baru
     public NPCDialogue dialogueData;
@@ -43,6 +58,11 @@ public class NPC : MonoBehaviour, IInteractable
     {
         dialogueUI = DialogueController.Instance;
 
+        if (introTrigger == CharacterIntroTrigger.OnSceneStart && !hasShownIntro)
+        {
+            ShowCharacterIntro(); // 🔹 NEW: tampilkan intro karakter saat scene start
+        }
+
         // Inisialisasi currentDialogueData ke data inspector default
         currentDialogueData = dialogueData;
 
@@ -64,7 +84,12 @@ public class NPC : MonoBehaviour, IInteractable
     {
         if ((PauseController.IsGamePaused && !isDialogueActive))
             return;
-      
+
+        if (introTrigger == CharacterIntroTrigger.OnFirstInteract && !hasShownIntro)
+        {
+            ShowCharacterIntro(); // 🔹 NEW: tampilkan intro saat pertama kali interact
+        }
+
         //lebih baru
         // revisi: dapatkan activeDialogue dulu
         NPCDialogue activeDialogue = GetActiveDialogue();
@@ -354,6 +379,15 @@ public class NPC : MonoBehaviour, IInteractable
 
     void DisplayCurrentLine()
     {
+        // 🔹 NEW: trigger intro setelah line tertentu
+        if (introTrigger == CharacterIntroTrigger.AfterDialogueLine && !hasShownIntro)
+        {
+            if (dialogueIndex == triggerDialogueLine)
+            {
+                ShowCharacterIntro(); // 🔹 tampilkan intro sesuai line
+            }
+        }
+
         if (currentDialogueData == null || dialogueIndex >= currentDialogueData.dialogueLines.Length)
         {
             EndDialogue();
@@ -543,6 +577,12 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void EndDialogue()
     {
+        // 🔹 NEW: tampilkan intro setelah dialog selesai
+        if (introTrigger == CharacterIntroTrigger.AfterDialogueComplete && !hasShownIntro)
+        {
+            ShowCharacterIntro();
+        }
+
         // Hanya set main dialogue sebagai finished
         if (!isReInteract) hasFinishedDialogue = true;
 
@@ -622,6 +662,17 @@ public class NPC : MonoBehaviour, IInteractable
         }
 
         return valid;
+    }
+
+    // 🔹 NEW: fungsi untuk menampilkan Character Intro UI
+    private void ShowCharacterIntro()
+    {
+        if (characterIntroData == null || CharacterIntroUI.Instance == null) return;
+
+        hasShownIntro = true; // supaya tidak muncul berkali-kali
+
+        CharacterIntroUI.Instance.ShowIntro(characterIntroData);
+        DebugLog($"Character intro shown: {characterIntroData.title}");
     }
 
 
