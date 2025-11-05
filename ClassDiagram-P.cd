@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="NPC" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="0.5" Width="2.25" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Enum Name="NPC.QuestState" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Script\NPC.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>BAAIBSQJD2AIABCAIBAABgAEIBQIAAGQaABEAAGACCg=</HashCode>
+      <FileName>Assets\Script\NPC.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="NPCDialogue">
+    <Position X="5.75" Y="0.5" Width="2.25" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Enum Name="NPCDialogue.QuestRequirementMode" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Script\NPCDialogue.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+      <Enum Name="NPCDialogue.QuestRequirementType" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Script\NPCDialogue.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+      <Class Name="NPCDialogue.DialogueChoiceRequirement" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Script\NPCDialogue.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>MAQAQCQIBCAEEEAUAAAYAYAABAAIABAQKEQBAAAAAAA=</HashCode>
+      <FileName>Assets\Script\NPCDialogue.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DialogueChoice">
+    <Position X="8.5" Y="2" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Enum Name="DialogueChoice.CharacterUIDisplayMode" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Script\NPCDialogue.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAIAQAIAAAMAAAAAAAAAAAAAAAAAAAAABAAAQAAAAA=</HashCode>
+      <FileName>Assets\Script\NPCDialogue.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="CharacterUIDisplayMode" Collapsed="true">
+    <Position X="8.25" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Script\NPCDialogue.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

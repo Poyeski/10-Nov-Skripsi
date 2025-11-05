@@ -19,8 +19,8 @@ MonoBehaviour:
   setFlagValue: 1
   requiredQuest: {fileID: 11400000, guid: e5c508f339ccd8d4186180f09d2bf85d, type: 2}
   requirementMode: 0
-  questTalkID: ExclusiveNPC
-  npcName: ExclusiveNPC
+  questTalkID: Bejo
+  npcName: Bejo
   npcPortrait: {fileID: -6158701302202823355, guid: aaa493fb7d4c60943b35f1a65e8005b9, type: 3}
   dialogueLines:
   - Apakah Kau Bayu?

@@ -29,7 +29,7 @@ MonoBehaviour:
   - TKR akan mendukungmu!
   - Terima Kasih
   autoProgressLines: 00
-  endDialogueLines: 00
+  endDialogueLines: 0000010101
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 8300000, guid: 1fb174df900449f4386ef7357d77da18, type: 3}
@@ -44,7 +44,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 778bd98c0e054a9448038c4e255010ee, type: 2}
     playerResponses:
     - 
-    requiredQuestIDPerChoice: []
+    requiredQuests: []
   questInProgressIndex: 3
   questCompletedIndex: 4
   quest: {fileID: 11400000, guid: 778bd98c0e054a9448038c4e255010ee, type: 2}

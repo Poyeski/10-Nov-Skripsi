@@ -45584,6 +45584,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PenjagaRajawali
       objectReference: {fileID: 0}
+    - target: {fileID: 4255553287230915694, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: b140c73f17d56374396bb0a882f0f34d, type: 2}
     - target: {fileID: 5198985549971146219, guid: 454192f2c098dc64bb10cd5da7e2de50, type: 3}
       propertyPath: m_LocalPosition.x
       value: 32.27

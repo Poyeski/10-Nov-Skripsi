@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Pergi Tanjung Perak
   questImage: {fileID: 0}
   objectives:
-  - objectiveID: JalanKiri_TanjungPerak
+  - objectiveID: F_TanjungPerak
     description: Ke Tanjung Perak
     type: 6
     requiredAmount: 1
