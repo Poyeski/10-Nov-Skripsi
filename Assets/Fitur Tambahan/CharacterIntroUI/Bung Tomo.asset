@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f375899df918c4cbad6a577493e9c4, type: 3}
+  m_Name: Bung Tomo
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterIntroData
+  title: Bung Tomo
+  realLifeImage: {fileID: -8691007493690613948, guid: 6b16dd7b59a57f44a8126326ce11a40a, type: 3}
+  description: "Pangkat\u2003: \u2014\nJob\u2003\u2003\u2003: Pemimpin dan Orator
+    Perjuangan Rakyat Surabaya\nTokoh karismatik yang membangkitkan semangat juang
+    rakyat Surabaya melalui pidato-pidatonya yang membara.  Perannya sebagai penyemangat
+    perjuangan membuat moral pasukan dan rakyat tetap teguh menghadapi serangan Sekutu."

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f375899df918c4cbad6a577493e9c4, type: 3}
+  m_Name: Gunung Sari Intro
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterIntroData
+  title: Gunung Sari
+  realLifeImage: {fileID: 3769865205393771592, guid: 7824026ada4eddf489b1e88ac571e125, type: 3}
+  description: "Fungsi\u2003: Pos pertahanan dan jalur strategis menuju pusat kota
+    Surabaya. (Gambar = Reka adegan TKR mundur ke Gunung Sari)\nGunung Sari menjadi
+    salah satu titik penting dalam sistem pertahanan TKR selama pertempuran 10 November
+    1945. Wilayah ini digunakan sebagai posisi strategis untuk memantau Gunung Sari
+    juga dikenal sebagai garis pertahanan terakhir kota Surabaya sebelum pasukan
+    TKR mundur."

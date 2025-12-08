@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class QuestFlagManager : MonoBehaviour
@@ -12,6 +12,17 @@ public class QuestFlagManager : MonoBehaviour
 
     private void Awake()
     {
+        //// ✅ Tambahan: buat QuestFlagManager tidak hancur saat ganti scene
+        //if (Instance == null)
+        //{
+        //    Instance = this;
+        //    DontDestroyOnLoad(gameObject); // <-- Tambahan baru
+        //}
+        //else
+        //{
+        //    Destroy(gameObject);
+        //}
+
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);

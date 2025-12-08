@@ -2626,6 +2626,7 @@ MonoBehaviour:
   - {fileID: 2063227083}
   - {fileID: 1333959114}
   nextButton: {fileID: 613131143}
+  autoNextDelay: 3
 --- !u!1 &1596632068
 GameObject:
   m_ObjectHideFlags: 0
@@ -3647,6 +3648,10 @@ MonoBehaviour:
   coreSceneName: Core
   firstLevelScene: F_Mallaby
   firstSpawnId: 
+  creditUI: {fileID: 0}
+  btnCredit: {fileID: 0}
+  btnCreditBack: {fileID: 0}
+  playerNameInput: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

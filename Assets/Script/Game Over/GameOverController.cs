@@ -89,17 +89,27 @@ public class GameOverController : MonoBehaviour
         hasGameOver = false;
         if (deathUI != null) deathUI.SetActive(false);
 
-        if (SaveController.Instance != null)
+        // ✅ Ambil nama scene aktif saat ini
+        string currentScene = SceneManager.GetActiveScene().name;
+
+        // 🧩 Jika SaveController ada dan punya data, pakai itu
+        if (SaveController.Instance != null && !string.IsNullOrEmpty(SaveController.Instance.CurrentSceneName))
         {
-            // 🔧 Pastikan SaveController punya CurrentSceneName
-            string lastScene = SaveController.Instance.CurrentSceneName;
-            Debug.Log("[GameOverController] Restart level → " + lastScene);
-            SaveController.Instance.PrepareTeleport(lastScene);
+            Debug.Log("[GameOverController] Restart level → " + SaveController.Instance.CurrentSceneName);
+            SaveController.Instance.PrepareTeleport(SaveController.Instance.CurrentSceneName);
         }
         else
         {
-            Debug.LogWarning("[GameOverController] SaveController belum ada, fallback reload scene aktif!");
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            // ✅ Fallback: reload scene aktif langsung
+            Debug.LogWarning("[GameOverController] SaveController tidak ditemukan atau belum menyimpan — reload scene aktif.");
+            SceneManager.LoadScene(currentScene);
+        }
+
+        // set nextSpawnPoint kosong → pakai spawn default scene
+        if (SaveController.Instance != null)
+        {
+            SaveController.Instance.nextSpawnPoint = "";
+            SaveController.Instance.PrepareTeleport(SaveController.Instance.CurrentSceneName);
         }
     }
 

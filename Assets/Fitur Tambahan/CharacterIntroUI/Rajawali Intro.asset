@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f375899df918c4cbad6a577493e9c4, type: 3}
+  m_Name: Rajawali Intro
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterIntroData
+  title: Jalan Rajawali
+  realLifeImage: {fileID: 3633045068306470448, guid: 570ab82c5bc9b3b44aab2a4fe7e7b9f0, type: 3}
+  description: "Fungsi\u2003: Jalur utama penghubung kawasan pelabuhan dan pusat
+    kota Surabaya\nJalan Rajawali menjadi salah satu titik pertempuran antara pejuang
+    Surabaya dan pasukan Sekutu yang berusaha menguasai jalur menuju pelabuhan. Letaknya
+    yang strategis membuat jalan ini krusial dalam mempertahankan akses ke wilayah
+    utara kota."

@@ -45314,6 +45314,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mayjen Moestopo
       objectReference: {fileID: 0}
+    - target: {fileID: 3659469589658886974, guid: 9b8acff84babb2443b73e2d8c70bda3b, type: 3}
+      propertyPath: introTrigger
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3659469589658886974, guid: 9b8acff84babb2443b73e2d8c70bda3b, type: 3}
+      propertyPath: characterIntroData
+      value: 
+      objectReference: {fileID: 11400000, guid: e17d0cdd1f0f1b442bda6c7058776b5a, type: 2}
     - target: {fileID: 4747162167411221179, guid: 9b8acff84babb2443b73e2d8c70bda3b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 43.006363
@@ -46682,6 +46690,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   npcName: Default Name
   npcPortrait: {fileID: 0}
+  characterIntroData: {fileID: 0}
+  introTrigger: 1
+  triggerDialogueLine: 0
   dialogueData: {fileID: 11400000, guid: 6b23f9b5eecb29d40af86dbf228b93f5, type: 2}
   defaultDialogue: {fileID: 0}
   enableDebug: 1
@@ -88714,6 +88725,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   npcName: Default Name
   npcPortrait: {fileID: 0}
+  characterIntroData: {fileID: 0}
+  introTrigger: 1
+  triggerDialogueLine: 0
   dialogueData: {fileID: 11400000, guid: 238edaa68cfad9244998a9536a2bec39, type: 2}
   defaultDialogue: {fileID: 0}
   enableDebug: 1

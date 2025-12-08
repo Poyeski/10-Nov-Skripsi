@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f375899df918c4cbad6a577493e9c4, type: 3}
+  m_Name: Soengkono
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterIntroData
+  title: Letkol Soengkono
+  realLifeImage: {fileID: -4048377170448078307, guid: 2b8b95f6908c13d468fd78b7f8db3fc3, type: 3}
+  description: "Pangkat\u2003: Letkol (Letnan Kolonel)\nJob\u2003\u2003\u2003: Komandan
+    Pertahanan Wilayah Surabaya Selatan\nLetkol Soengkono merupakan perwira TKR yang 
+    memimpin pasukannya dengan disiplin tinggi dan strategi gerilya untuk menghadang
+    pasukan Sekutu. Kepemimpinannya membantu menjaga kekuatan perlawanan rakyat tetap
+    terkoordinasi."

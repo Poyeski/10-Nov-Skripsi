@@ -22,6 +22,16 @@ public class MainMenuUI : MonoBehaviour
     [Header("Spawn (Optional)")]
     [SerializeField] private string firstSpawnId; // harus sama dg SpawnPoint.id di firstLevelScene (boleh kosong)
 
+    [Header("Credit UI")]
+    [SerializeField] private GameObject creditUI; // drag panel CreditUI ke sini di Inspector
+
+    [SerializeField] private Button btnCredit; // tombol Credit di Main Menu
+    [SerializeField] private Button btnCreditBack; // tombol Back di dalam CreditUI
+
+    [Header("🔹 Input Nama (Integrasi dengan PlayerNameInput)")]
+    [SerializeField] private PlayerNameInput playerNameInput; // drag PlayerNameInput (GameObject) ke sini di Inspector
+
+
     private string SavePath => Path.Combine(Application.persistentDataPath, "saveData.json");
 
     private void Awake()
@@ -32,6 +42,14 @@ public class MainMenuUI : MonoBehaviour
         // sambungkan tombol ke fungsi (kalau belum di Inspector)
         if (btnSettings) btnSettings.onClick.AddListener(OnSettings);
     }
+
+    private void Start()
+    {
+        // Hubungkan tombol credit & back
+        if (btnCredit) btnCredit.onClick.AddListener(OnCredit);
+        if (btnCreditBack) btnCreditBack.onClick.AddListener(CloseCredit);
+    }
+
 
     // === SETTINGS ===
     public void OnSettings()
@@ -55,12 +73,31 @@ public class MainMenuUI : MonoBehaviour
     // === NEW GAME ===
     public void OnNewGame()
     {
+        Debug.Log("[MainMenuUI] Tombol New Game ditekan.");
+
         // Stop musik menu dulu
         if (AudioManager_MainMenu.Instance != null)
             AudioManager_MainMenu.Instance.StopAllMusic();
         // Sebelum Load scene firstLevelScene
         // pastikan hapus player atau enemy yang DDOL lama
         CleanupPersistentObjects();
+        StartCoroutine(NewGameRoutine());
+
+        // 🔹 Jika ada sistem input nama, munculkan panel dulu
+        if (playerNameInput != null)
+        {
+            playerNameInput.ShowNamePanelAndThenStartGame(StartNewGameSequence);
+        }
+        else
+        {
+            // Kalau tidak ada sistem nama, langsung mulai game
+            StartCoroutine(NewGameRoutine());
+        }
+    }
+
+    // 🔹 Fungsi ini dipanggil setelah pemain isi nama dan klik "Mulai!"
+    private void StartNewGameSequence()
+    {
         StartCoroutine(NewGameRoutine());
     }
 
@@ -141,6 +178,24 @@ public class MainMenuUI : MonoBehaviour
         {
             Debug.LogWarning("[MainMenu] Saved scene not found. Loading first level as fallback.");
             yield return SceneManager.LoadSceneAsync(firstLevelScene, LoadSceneMode.Single);
+        }
+    }
+
+    public void OnCredit()
+    {
+        if (creditUI != null)
+        {
+            creditUI.SetActive(true);
+            Debug.Log("[MainMenuUI] Credit UI dibuka.");
+        }
+    }
+
+    public void CloseCredit()
+    {
+        if (creditUI != null)
+        {
+            creditUI.SetActive(false);
+            Debug.Log("[MainMenuUI] Credit UI ditutup.");
         }
     }
 

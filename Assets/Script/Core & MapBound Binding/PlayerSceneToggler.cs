@@ -86,6 +86,9 @@ public class PlayerSceneToggler : MonoBehaviour
 
         SetActiveIfChanged(aimRoot, settings.enableCombat, $"Aim UI in '{scene.name}'");
         SetActiveIfChanged(healthBarRoot, settings.enableCombat, $"HealthBar UI in '{scene.name}'");
+
+        // 🔹 Tambahkan ini supaya Player teleport ke spawn point setiap scene load
+        MovePlayerToSpawn(scene);
     }
 
     private bool AssertRefs()
@@ -111,5 +114,30 @@ public class PlayerSceneToggler : MonoBehaviour
             Debug.Log($"[PlayerSceneToggler] {label} → no change (already {go.activeSelf})");
         }
     }
+
+    private void MovePlayerToSpawn(Scene scene)
+    {
+        if (player == null) return;
+
+        // Cari SpawnPoint di scene (asumsi punya script SpawnPoint)
+        var spawnPoints = FindObjectsOfType<SpawnPoint>();
+        if (spawnPoints.Length == 0) return;
+
+        // Default: spawn pertama di scene
+        SpawnPoint spawn = spawnPoints[0];
+
+        // 🔹 Jika SaveController punya nextSpawnPoint, gunakan itu
+        if (SaveController.Instance != null && !string.IsNullOrEmpty(SaveController.Instance.nextSpawnPoint))
+        {
+            spawn = spawnPoints.FirstOrDefault(sp => sp.spawnPointID == SaveController.Instance.nextSpawnPoint) ?? spawn;
+            SaveController.Instance.nextSpawnPoint = null; // reset
+        }
+
+        player.transform.position = spawn.transform.position;
+
+        if (logVerbose)
+            Debug.Log($"[PlayerSceneToggler] Player dipindahkan ke SpawnPoint '{spawn.spawnPointID}' di scene '{scene.name}'");
+    }
+
 }
 

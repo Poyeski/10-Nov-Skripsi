@@ -28582,6 +28582,52 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.23261929, y: 2.9327521}
   m_EdgeRadius: 0
+--- !u!1 &425348643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 425348644}
+  - component: {fileID: 425348645}
+  m_Layer: 0
+  m_Name: SceneIntroTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &425348644
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425348643}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -46.46699, y: -0.44559, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1223836465}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &425348645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425348643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea48f63003bc3fc4399885b635cfd361, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneIntroTrigger
+  introData: {fileID: 11400000, guid: b371016d7d16e2d4ca59f029b37dcb68, type: 2}
+  showOnce: 1
 --- !u!1 &462554593
 GameObject:
   m_ObjectHideFlags: 0
@@ -35448,7 +35494,8 @@ Transform:
   m_LocalPosition: {x: -4.88131, y: 0.87485, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 425348644}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1223836466
@@ -36634,6 +36681,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   npcName: Default Name
   npcPortrait: {fileID: 0}
+  characterIntroData: {fileID: 0}
+  introTrigger: 1
+  triggerDialogueLine: 0
   dialogueData: {fileID: 11400000, guid: 6b23f9b5eecb29d40af86dbf228b93f5, type: 2}
   defaultDialogue: {fileID: 0}
   enableDebug: 1
@@ -38849,6 +38899,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   npcName: Default Name
   npcPortrait: {fileID: 0}
+  characterIntroData: {fileID: 0}
+  introTrigger: 1
+  triggerDialogueLine: 0
   dialogueData: {fileID: 11400000, guid: 238edaa68cfad9244998a9536a2bec39, type: 2}
   defaultDialogue: {fileID: 0}
   enableDebug: 1

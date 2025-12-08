@@ -899,7 +899,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &63413162
 RectTransform:
   m_ObjectHideFlags: 0
@@ -917,7 +917,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -18, y: 110}
+  m_AnchoredPosition: {x: -18, y: 54}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &63413163
@@ -18765,11 +18765,23 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 1205668750680872560, guid: cdfad93e3267abf47baf34a6df5029a6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1605449107753520386, guid: cdfad93e3267abf47baf34a6df5029a6, type: 3}
       propertyPath: m_Name
       value: Death
       objectReference: {fileID: 0}
     - target: {fileID: 1605449107753520386, guid: cdfad93e3267abf47baf34a6df5029a6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2479956968990900745, guid: cdfad93e3267abf47baf34a6df5029a6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 487
+      objectReference: {fileID: 0}
+    - target: {fileID: 4297164366524178234, guid: cdfad93e3267abf47baf34a6df5029a6, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -25288,7 +25300,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -18, y: -168}
+  m_AnchoredPosition: {x: -18, y: -14}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1724787185
@@ -26185,7 +26197,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1819584992
 RectTransform:
   m_ObjectHideFlags: 0
@@ -29220,12 +29232,24 @@ PrefabInstance:
       value: -16.000011
       objectReference: {fileID: 0}
     - target: {fileID: 7994719064579130970, guid: cf5968b4fb857da48891215d6aeecb32, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 558.6489
+      objectReference: {fileID: 0}
+    - target: {fileID: 7994719064579130970, guid: cf5968b4fb857da48891215d6aeecb32, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 54.324413
+      objectReference: {fileID: 0}
+    - target: {fileID: 7994719064579130970, guid: cf5968b4fb857da48891215d6aeecb32, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 59
       objectReference: {fileID: 0}
     - target: {fileID: 8610690934522557419, guid: cf5968b4fb857da48891215d6aeecb32, type: 3}
       propertyPath: m_fontSize
       value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8610690934522557419, guid: cf5968b4fb857da48891215d6aeecb32, type: 3}
+      propertyPath: m_margin.z
+      value: 2.9277039
       objectReference: {fileID: 0}
     - target: {fileID: 8610690934522557419, guid: cf5968b4fb857da48891215d6aeecb32, type: 3}
       propertyPath: m_fontSizeBase

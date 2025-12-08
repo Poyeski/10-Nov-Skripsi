@@ -45276,6 +45276,14 @@ PrefabInstance:
       propertyPath: dialogueData
       value: 
       objectReference: {fileID: 11400000, guid: 5108598e2e695a145b7631499f34d4ab, type: 2}
+    - target: {fileID: 3708756649545715634, guid: c82a898f34fa39e40b4cf7552636367b, type: 3}
+      propertyPath: introTrigger
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3708756649545715634, guid: c82a898f34fa39e40b4cf7552636367b, type: 3}
+      propertyPath: characterIntroData
+      value: 
+      objectReference: {fileID: 11400000, guid: 237c802bfa7df4242b0adf36d7c27e78, type: 2}
     - target: {fileID: 4634314383613496887, guid: c82a898f34fa39e40b4cf7552636367b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 25.2176
@@ -46471,6 +46479,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   npcName: Default Name
   npcPortrait: {fileID: 0}
+  characterIntroData: {fileID: 0}
+  introTrigger: 1
+  triggerDialogueLine: 0
   dialogueData: {fileID: 11400000, guid: 6b23f9b5eecb29d40af86dbf228b93f5, type: 2}
   defaultDialogue: {fileID: 0}
   enableDebug: 1
@@ -88623,6 +88634,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   npcName: Default Name
   npcPortrait: {fileID: 0}
+  characterIntroData: {fileID: 0}
+  introTrigger: 1
+  triggerDialogueLine: 0
   dialogueData: {fileID: 11400000, guid: 238edaa68cfad9244998a9536a2bec39, type: 2}
   defaultDialogue: {fileID: 0}
   enableDebug: 1

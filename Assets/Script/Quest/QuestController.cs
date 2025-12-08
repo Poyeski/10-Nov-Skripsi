@@ -14,6 +14,20 @@ public class QuestController : MonoBehaviour
 
     private void Awake()
     {
+        //if (Instance == null)
+        //{
+        //    Instance = this;
+
+        //    // ✅ Tambahan baru: menjaga agar QuestController tidak hancur saat pindah scene
+        //    DontDestroyOnLoad(gameObject);
+        //}
+        //else
+        //{
+        //    Destroy(gameObject);
+        //    return; // ✅ Pastikan berhenti di sini agar event tidak dobel
+        //}
+
+
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
 

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Moestopo
   m_EditorClassIdentifier: Assembly-CSharp::CharacterIntroData
   title: Mayjen Moestopo
-  realLifeImage: {fileID: 0}
+  realLifeImage: {fileID: 21300000, guid: 320fb006595b4d14d8e5c59bf28bc602, type: 3}
   description: "Pangkat\u2003: Mayjen (Mayor Jenderal)\nJob\u2003\u2003\u2003: Pemimpin
     Tertinggi TKR di Surabaya\nMayjen Moestopo adalah tokoh militer dan dokter gigi
     yang berperan besar dalam mempertahankan Surabaya dari pasukan Sekutu. Ia memimpin
-    rakyat Surabaya serta mengatur strategi pertahanan kota. Kepemimpinannya membuat
-    perjuangan rakyat Surabaya menjadi lebih terorganisasi dan bersemangat."
+    rakyat Surabaya serta mengatur strategi pertahanan kota. "

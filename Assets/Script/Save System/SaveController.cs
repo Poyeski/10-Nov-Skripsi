@@ -41,7 +41,11 @@ public class SaveController : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         // Awal load -> simpan scene aktif
+       
         currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+        // 🆕 Tambah listener untuk update scene otomatis
+        SceneManager.sceneLoaded += OnSceneChanged; // <-- tambahkan baris ini
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -510,4 +514,24 @@ public class SaveController : MonoBehaviour
 
         SaveGame();
     }
+
+    // 🆕 Tambahan baru
+    private void OnSceneChanged(Scene scene, LoadSceneMode mode)
+    {
+        // Abaikan scene yang merupakan Core atau Main Menu
+        if (scene.name == "Main Menu" || scene.name.Contains("Core")) return;
+
+        // Update scene gameplay terakhir
+        currentSceneName = scene.name;
+
+        if (enableDebug)
+            Debug.Log($"[SaveController] Scene gameplay aktif diperbarui → {currentSceneName}");
+    }
+
+    // 🆕 Tambahan baru
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneChanged; // lepas listener biar nggak dobel
+    }
+
 }
