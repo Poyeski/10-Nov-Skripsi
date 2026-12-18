@@ -1,2 +1,2 @@
-# 10-Nov-Test2
+# 10-Nov-Skripsi
 Skripsi Gim 10 november
