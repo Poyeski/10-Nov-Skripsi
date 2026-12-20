@@ -10,7 +10,7 @@
 
 ## Ringkasan singkat (untuk semua pembaca)
 
-Banyak siswa menganggap pelajaran sejarah sulit diingat. Proyek ini mencoba menjawabnya dengan gim: pemain menelusuri peristiwa seputar 10 November di Surabaya, mengambil keputusan lewat dialog bercabang yang memengaruhi alur cerita, bertempur, lalu mempertahankan garis pertahanan di minigame strategi.
+Banyak siswa menganggap pelajaran sejarah sulit diingat dan tidak mengasikkan. Proyek ini mencoba menjawab tantangan ini dengan gim, yang mana pemain akan menelusuri peristiwa seputar 10 November di Surabaya, mengambil keputusan lewat dialog bercabang yang memengaruhi alur cerita, melakukan *combat*, lalu mempertahankan garis pertahanan di minigame strategi *tower defense*.
 
 | Hal | Isi |
 |---|---|
@@ -51,7 +51,8 @@ Data post-test tidak berdistribusi normal (uji Shapiro-Wilk), sehingga dipakai u
 | *Branching narrative* | 4,06 | 0,861-0,906 | 0,867 |
 | Minigame *lane tower defense* | 3,94 | 0,701-0,901 | 0,722 |
 
-**Catatan keterbatasan (dicantumkan agar hasil dibaca secara jujur).** Penelitian memakai satu kelompok tanpa kelompok pembanding, jumlah sampel kecil (25 siswa dari satu kelas), dan nilai post-test mendekati batas atas skala. Karena itu, kenaikan nilai menunjukkan perbaikan sesudah bermain, tetapi belum bisa dipastikan berasal dari gim saja. Skor fitur juga berupa persepsi pemain, bukan pengukuran dampak langsung. Pengujian pada kelompok yang lebih besar dan dengan kelompok pembanding adalah langkah lanjutan yang masuk akal.
+**Catatan keterbatasan.** 
+Penelitian memakai satu kelompok primer tanpa kelompok pembanding, jumlah sampel kecil (25 siswa dari satu kelas), dan nilai post-test mendekati batas atas skala. Karena itu, kenaikan nilai menunjukkan perbaikan sesudah bermain, tetapi belum bisa dipastikan berasal dari gim saja. Skor fitur juga berupa persepsi pemain, bukan pengukuran dampak langsung. Pengujian pada kelompok yang lebih besar dan dengan kelompok pembanding adalah langkah lanjutan yang masuk akal.
 
 ---
 
@@ -65,19 +66,19 @@ Data post-test tidak berdistribusi normal (uji Shapiro-Wilk), sehingga dipakai u
 
 ## Mekanik permainan
 
-Gim memadukan dua mode yang saling melengkapi: **petualangan RPG-shooter** untuk bercerita dan menjelajah, serta **tower defense** untuk menegangkan momen pertahanan.
+Gim memadukan dua mode yang saling melengkapi: **petualangan RPG-shooter** untuk *story mode* dan *explore*, serta **tower defense** untuk menambah variasi *gameplay* dengan mekanik pertahanan baru yang berbeda dengan mekanik utama.
 
 ### 1. Petualangan RPG-shooter (mode utama cerita)
 
-Pemain bergerak di peta 2D dari atas, membidik dengan mouse, dan menembak. Di antara pertempuran, pemain berbicara dengan tokoh, menerima misi, dan menentukan pilihan.
+Pemain bergerak di scene 2d berbentuk dungeon mirip gim *Soul Knight*, dan pemain bisa membidik dan menembak dengan mouse. Selain *combat shooter* ini, pemain akan berbicara dengan tokoh sejarah, menerima misi, dan menentukan pilihan yang mana akan berefek pada ending cerita.
 
-- **Kontrol dan tempur:** bergerak, membidik dengan mouse, menembak. Tersedia senjata dengan damage dan laju tembak berbeda. Beberapa senjata punya pengaturan tembakan beruntun (*burst*) dan sebaran peluru. Berdasarkan kode, damage berkurang semakin jauh titik bidik dari pemain.
-- **Musuh, sekutu, dan boss:** musuh punya jangkauan deteksi dan serang berbeda. Boss memiliki lebih banyak HP dan prioritas target yang dapat diatur (pemain, sekutu, atau tokoh yang harus dilindungi). Ada tokoh sekutu dan tokoh VIP yang harus dijaga.
-- **Misi (*quest*):** misi memiliki tujuan, hadiah, syarat misi sebelumnya, dan dapat saling meniadakan. Penyelesaian misi memicu bendera cerita (*flag*).
-- **Dialog bercabang:** pilihan dialog dan bendera cerita menentukan percakapan berikutnya dan arah cerita. Terdapat beberapa akhir cerita (baik, buruk, dan rahasia).
+- **Kontrol dan combat:** bergerak dengan keyboard, membidik dan menembak dengan mouse. Tersedia senjata dengan damage dan laju tembak berbeda, tetapi pada saat terakhir gim ini dikembangkan, pemain hanya bisa menggunakan pistol saja. Beberapa senjata punya pengaturan tembakan beruntun (*burst*) dan sebaran peluru (*spread*). Berdasarkan kode yang dikembangkan, ada senjata seperti SMG, yang damagenya berkurang semakin jauh peluru dari senjata character setelah ditembakkan.
+- **Musuh, sekutu, dan boss:** musuh punya jangkauan deteksi dan serang berbeda. Boss memiliki lebih banyak HP dan prioritas target yang dapat diatur (pemain, sekutu, atau tokoh yang harus dilindungi). Selain itu, ada tokoh sekutu dan tokoh VIP yang harus dijaga oleh pemain.
+- **Misi (*quest*):** misi memiliki tujuan, hadiah, syarat misi sebelumnya, dan dapat saling meniadakan. Penyelesaian misi akan memicu bendera cerita (*flag*) sebagai penanda misi selesai yang mana akan digunakan sebagai acuan untuk scene, misi, dan dialog selanjutnya.
+- **Dialog bercabang:** pilihan dialog dan bendera cerita menentukan percakapan dan arah cerita berikutnya. Di game ini, terdapat beberapa akhir cerita / *ending* (*good, bad,* dan *secret ending*).
 - **Inventori dan penyimpanan:** inventori, *hotbar*, peti, status musuh dan boss, serta kemajuan misi dapat disimpan.
-- **Adegan sinematik:** cutscene memakai Unity Timeline; perpindahan antar peta memakai portal dan titik kemunculan.
-- **Kuis:** adegan kuis pilihan ganda (4 jawaban) dengan penilaian skor.
+- **Adegan sinematik:** cutscene memakai Unity Timeline; perpindahan antar peta / *scene* memakai sistem portal dan titik kemunculan (*spawn point*).
+- **Kuis:** adegan kuis pilihan ganda (4 jawaban) dengan penilaian skor setelah pemain mendapatkan *ending*.
 
 ### 2. Minigame lane tower defense
 
@@ -121,12 +122,12 @@ Angka di atas diambil langsung dari prefab dan aset gim.
 
 Selain membangun gim, saya menganalisis keseimbangan minigame tower defense dari data aslinya. Rinciannya ada di spreadsheet [`docs/Analisis_Balancing_Tower_Defense.xlsx`](docs/Analisis_Balancing_Tower_Defense.xlsx) yang berisi perhitungan DPS, efisiensi biaya, duel unit melawan musuh, simulasi ekonomi sun, dan daftar temuan.
 
-Beberapa temuan utama (hasil perhitungan dari data, belum diuji ke pemain):
+Beberapa temuan utama (hasil perhitungan dari data):
 
-- **Sniper jauh lebih efisien daripada Rifle** per sun yang dikeluarkan (sekitar 2,7 kali lebih baik), sehingga Rifle kurang punya alasan dipilih.
+- **Sniper memberikan DPS lebih tinggi dari rifle, tapi reload lama**. Walaupun dari tingkat keefektifan per sun yang dikeluarkan, sniper(*TKR_Sniper*) memiliki *return value* yang lebih baik (sekitar 2,7 kali lebih baik), tetapi karena harganya murah, pemain biasanya akan membeli rifleman (*TKR_Rifle*) terlebih dulu terutama di early game. Akan tetapi, di late game, kegunaan rifle biasanya akan mulai digantikan oleh sniper yang mana lebih efektif, apalagi jika ada unit pembantu lainnya seperti, Shielder (*TKR_Shield*)
 - **Interval tembak ketiga unit sama (1 detik).** Komponen lama yang dinonaktifkan memakai interval berbeda (Sniper 4 detik, Rifle dan Shield 2,5 detik), yang mengisyaratkan angka sekarang mungkin belum disetel.
 - **Jangkauan Rifle dan Sniper (15) melebihi semua musuh (maksimum 10)**, sehingga unit bisa menembak lebih dulu tanpa dibalas.
-- **Ekonomi Letnan cepat balik modal** (sekitar 14 detik), sehingga tekanan ekonomi pemain rendah.
+- **Ekonomi (yang digenerate) Letnan cepat balik modal** (sekitar 14 detik), sehingga tekanan ekonomi yang diberikan pemain rendah, yang mana tidak ada hal yang memaksa pemain untuk memikirkan management ekonomi mereka.
 
 Temuan ini menjadi catatan desain dan bahan pengujian lanjutan, bukan klaim bahwa gim sudah seimbang.
 
@@ -140,7 +141,10 @@ Temuan ini menjadi catatan desain dan bahan pengujian lanjutan, bukan klaim bahw
 
 1. Buka proyek dengan Unity Hub memakai versi 6000.2.6f2 (atau yang kompatibel).
 2. Buka adegan `Assets/Scenes/Fauzn/Main Menu.unity` lalu jalankan di editor.
-3. Adegan tower defense: `Assets/Scenes/Fauzn/F_JembatanMerah.unity` dan `F_Rajawali.unity`.
+3. Adegan tower defense: `Assets/Scenes/Fauzn/F_JembatanMerah.unity` dan `F_Rajawali.unity` 
+
+**Catatan**:
+Jangan *Play*, scene ini ataupun selain main menu karena akan menyebabkan error.
 
 **Struktur utama**
 
@@ -161,16 +165,16 @@ Temuan ini menjadi catatan desain dan bahan pengujian lanjutan, bukan klaim bahw
 - Komponen `BasicShooter` pada prefab unit TKR dinonaktifkan; yang aktif adalah `PlantShooter`.
 - `Zombie.Hit` memanggil `WaveManager.OnZombieKilled` dua kali per musuh mati; perlu dirapikan.
 - `GameManager.refundRate` dan efek `Freeze` belum dipakai.
-- Nama kelas memakai istilah dari kerangka awal ("Plant", "Zombie", "Sun") sebagai warisan dari referensi mekanik genre; dalam gim, maknanya adalah unit TKR, musuh Sekutu, dan sumber daya.
+- Nama kelas memakai istilah dari kerangka awal ("Plant", "Zombie", "Sun") sebagai warisan dari referensi mekanik genre (yaitu dari gim PVZ); dalam gim 10 November ini, dalam prefab, namanya sudah diganti jadi unit TKR, musuh Sekutu, dan sumber daya walau memang di code masih menggunakan penamaan dari PVZ (untuk memudahkan coding).
 - Repositori berisi folder `_Recovery` dan `Scenes/Backup` (cadangan adegan) serta file `.zip` aset yang bisa dibersihkan.
 
 ---
 
 ## Kredit dan lisensi aset
 
-Sebagian besar aset visual berasal dari asset gratis di itch.io. Setiap aset tetap tunduk pada lisensi dan ketentuan sumber aslinya. Repositori ini belum menetapkan lisensi kode.
+Sebagian besar aset visual berasal dari asset gratis di itch.io. Setiap aset tetap tunduk pada lisensi dan ketentuan sumber aslinya. Repositori ini belum menetapkan lisensi kode. Lisensi code bisa dilihat di Main Menu saat di play (ada tombol untuk menampilkan credit)
 
 ## Penulis
 
 **Alif Wisam Desanta Fitrianto** - Sarjana Informatika, UPN Veteran Jawa Timur
-Email: alifbisnis757@gmail.com | GitHub: [Poyeski](https://github.com/Poyeski) | LinkedIn: Alif Wisam Desanta
+Email: alifbisnis757@gmail.com | GitHub: [Poyeski](https://github.com/Poyeski) | LinkedIn: Alif Wisam Desanta Fitrianto
