@@ -95,15 +95,15 @@ Pasukan dibeli memakai *sun*. Sun jatuh dari langit secara acak (8-16 detik) dan
 | TKR Rifle | 100 | 5 | 2 | 1 dtk | 15 | Penembak standar |
 | TKR Sniper | 150 | 5 | 8 | 1 dtk | 15 | Penembak jarak jauh, damage tinggi |
 
-**Musuh (Sekutu)**
+**Unit (Pasukan sekutu & Unit TKR)**
 
-| Musuh | HP | Jangkauan tembak | Interval | Damage |
+| Unit | HP | Jangkauan tembak | Interval | Damage |
 |---|---|---|---|---|
 | Pistol | 10 | 5 | 1,5 dtk | 1 |
 | Rifle | 10 | 10 | 1,5 dtk | 2 |
 | Shield | 10 | 5 | 1,5 dtk | 1 |
 
-Musuh juga menyerang jarak dekat (damage 1 per detik) bila bertemu unit di depannya. Kecepatan gerak semua musuh 0,1 satuan per detik.
+Musuh juga menyerang jarak dekat (damage 1 per detik) bila bertemu unit di depannya yang mana mengsimulasikan *melee attack* (walau belum ada animasinya). Kecepatan gerak semua musuh 0,1 satuan per detik.
 
 **Gelombang musuh (level Jembatan Merah dan Rajawali)**
 
